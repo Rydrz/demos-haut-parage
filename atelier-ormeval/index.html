@@ -187,6 +187,13 @@ footer p{margin:0}
 .demo a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .hp .hpa{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px}
 .hp .hpa a{color:#17130f;font-weight:600;text-underline-offset:3px}
+
+/* zones tactiles et petits ecrans */
+.hpb{display:inline-block;padding-block:13px;margin-block:-13px}
+.tel{padding-block:9px;margin-block:-9px}
+.acts a:not([class]){display:inline-block;padding-block:9px;margin-block:-9px}
+@media (max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:370px){.door{font-size:11.5vw}}
 </style>
 </head>
 <body>

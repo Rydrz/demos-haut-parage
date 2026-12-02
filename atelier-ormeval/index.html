@@ -46,9 +46,13 @@ img{display:block;max-width:100%}
 .doors li.on span{opacity:1;transform:none}
 .lead{font-size:clamp(18px,1.5vw,21px);max-width:27em;margin:0 0 20px}
 .acts{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.btn{display:inline-block;background:var(--yellow);color:var(--ink);border:2px solid var(--ink);font-weight:800;padding:14px 22px;text-decoration:none;box-shadow:5px 5px 0 var(--ink);transition:transform .12s,box-shadow .12s}
-.btn:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--ink)}
-.btn:active{transform:translate(5px,5px);box-shadow:none}
+.btn{position:relative;display:inline-block;background:#fff;color:var(--ink);border:2px solid var(--ink);font:inherit;font-weight:800;padding:13px 30px 21px;text-decoration:none;cursor:pointer;transition:background-color .15s,color .15s}
+.btn::before{content:"";position:absolute;left:14px;right:14px;bottom:11px;height:2px;background:var(--red);transition:left .18s,right .18s,background-color .15s}
+.btn::after{content:"";position:absolute;left:10px;right:10px;bottom:6px;height:12px;background:linear-gradient(115deg,transparent calc(50% - 1.2px),var(--red) calc(50% - 1.2px),var(--red) calc(50% + 1.2px),transparent calc(50% + 1.2px)) left/9px 100% no-repeat,linear-gradient(115deg,transparent calc(50% - 1.2px),var(--red) calc(50% - 1.2px),var(--red) calc(50% + 1.2px),transparent calc(50% + 1.2px)) right/9px 100% no-repeat;transition:left .18s,right .18s}
+.btn:hover{background:var(--red);color:#fff}
+.btn:hover::before{left:9px;right:9px;background:#fff}
+.btn:hover::after{left:5px;right:5px;filter:brightness(0) invert(1)}
+.btn:active{transform:translateY(1px)}
 .shots{position:relative;overflow:hidden;border-left:2px solid var(--ink);background:#d8d0c0}
 .shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .5s,transform 1.2s cubic-bezier(.2,.8,.2,1)}
 .shots img.on{opacity:1;transform:none}
@@ -129,10 +133,10 @@ legend i{font-style:normal;display:inline-block;width:1.5em;height:1.5em;line-he
 .zone span{margin-top:54px}
 footer{border-top:2px solid var(--ink);padding:34px clamp(18px,4vw,60px) 90px;display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;font-size:15px}
 footer p{margin:0}
-.dock{position:fixed;z-index:19;left:18px;bottom:18px;display:flex;align-items:center;gap:0;transform:translateY(160%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.dock.on{transform:none}
-.dock a{display:block;border:2px solid var(--ink);padding:11px 16px;font-weight:800;text-decoration:none;background:var(--yellow)}
-.dock a+a{background:var(--dust);border-left:0}
+.dock{position:fixed;z-index:19;left:18px;bottom:18px;display:flex;align-items:center;gap:0;transform:translateY(160%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s .35s}
+.dock.on{transform:none;visibility:visible;transition-delay:0s}
+.dock a{display:block;border:2px solid var(--ink);padding:11px 16px;font-weight:800;text-decoration:none;background:var(--red);color:#fff}
+.dock a+a{background:var(--dust);color:var(--ink);border-left:0}
 
 @media (max-width:900px){
  :root{--rule:16px}
@@ -158,7 +162,7 @@ footer p{margin:0}
  .quote,.row{grid-template-columns:1fr}
  .bar::after{width:44px;height:44px;margin:-22px}
 }
-@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation:none!important;scroll-behavior:auto!important}}
 
 /* ---- calque Haut Parage (hors du site fictif) ---- */
 .hpb{font:inherit;color:inherit;background:none;border:0;padding:0 0 0 .5em;text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap}
@@ -186,14 +190,14 @@ footer p{margin:0}
 </style>
 </head>
 <body>
-<div class="demo"><span class="hpl">Site de démonstration. L’Atelier Ormeval est une entreprise inventée&nbsp;; les photos sont générées par IA. Conçu par <a href="https://www.hautparage.fr/">Haut Parage</a>.</span><span class="hps">Démonstration&nbsp;: entreprise inventée, photos générées par IA.</span><button class="hpb" id="hpB" type="button">Les choix de ce site</button></div>
+<div class="demo" role="region" aria-label="À propos de cette démonstration"><span class="hpl">Site de démonstration. L’Atelier Ormeval est une entreprise inventée&nbsp;; les photos sont générées par IA. Conçu par <a href="https://www.hautparage.fr/">Haut Parage</a>.</span><span class="hps">Démonstration&nbsp;: entreprise inventée, photos générées par IA.</span><button class="hpb" id="hpB" type="button">Les choix de ce site</button></div>
 <div class="rule" aria-hidden="true"><div class="tape" id="tape"></div></div>
 <div class="mark" aria-hidden="true"><b id="read">0,00 m</b></div>
 
 <header class="hero" id="haut">
   <div class="left">
     <div class="top">
-      <a class="brand" href="#haut">Atelier Ormeval<small>Menuiserie sur mesure, fabriquée à l’atelier</small></a>
+      <h1 style="margin:0;font:inherit"><a class="brand" href="#haut">Atelier Ormeval<small>Menuiserie sur mesure, fabriquée à l’atelier</small></a></h1>
       <a class="tel" href="tel:+33261910000">02 61 91 00 00</a>
     </div>
     <nav aria-label="Nos trois métiers">
@@ -276,7 +280,7 @@ footer p{margin:0}
 <section id="devis">
   <div class="wrap">
     <h2>Un devis en trois questions.</h2>
-    <p class="intro">Réponse sous 48 heures, par la personne qui fabriquera.</p>
+    <p class="intro">Réponse en deux jours ouvrés, par la personne qui fabriquera.</p>
     <div class="quote">
       <form id="form" novalidate>
         <fieldset><legend><i>1</i>Quel projet ?</legend><div class="ch">
@@ -285,7 +289,7 @@ footer p{margin:0}
         <fieldset><legend><i>3</i>Pour quand ?</legend><div class="ch">
           <label><input type="radio" name="q" value="dès que possible" checked><span>Dès que possible</span></label><label><input type="radio" name="q" value="dans trois mois"><span>Dans trois mois</span></label><label><input type="radio" name="q" value="plus tard"><span>Plus tard, je me renseigne</span></label></div></fieldset>
         <div class="row"><label class="f">Votre nom<input type="text" id="nm" autocomplete="name"></label><label class="f">Téléphone ou e-mail<input type="text" id="ct"></label></div>
-        <p style="margin:22px 0 0"><button class="btn">Recevoir mon devis sous 48 h</button></p>
+        <p style="margin:22px 0 0"><button class="btn">Recevoir mon devis <span class="jj">en deux jours</span></button></p>
         <p class="note" id="note" role="status"></p>
       </form>
       <aside class="trust">
@@ -306,9 +310,13 @@ footer p{margin:0}
   <p><b>Atelier Ormeval</b><br>Ouvert du lundi au vendredi, 8 h – 18 h<br>02 61 91 00 00</p>
   <p>Entreprise, projets, prix et numéro inventés pour la démonstration.<br>Site d’exemple conçu par Haut Parage.</p>
 </footer>
-<div class="dock" id="dock"><a href="#devis">Devis sous 48 h</a><a href="tel:+33261910000">02 61 91 00 00</a></div>
+<nav class="dock" id="dock" aria-label="Devis et téléphone"><a href="#devis">Devis <span class="jj">en deux jours</span></a><a href="tel:+33261910000">02 61 91 00 00</a></nav>
 
 <script>
+/* le délai devient une date : deux jours ouvrés à partir d’aujourd’hui */
+(function(){var d=new Date(),n=0;while(n<2){d.setDate(d.getDate()+1);if(d.getDay()!==0&&d.getDay()!==6)n++}
+ var j=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'][d.getDay()];
+ [].forEach.call(document.querySelectorAll('.jj'),function(e){e.textContent='d’ici '+j})})();
 (function(){
 var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
 // trois portes : le survol change l'image

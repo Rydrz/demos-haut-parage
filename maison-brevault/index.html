@@ -6,62 +6,110 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <title>Maison Brévault — démonstration boutique en ligne, par Haut Parage</title>
+<link rel="preload" as="image" href="img/champ-fraise.webp" media="(min-width:761px)">
+<link rel="preload" as="image" href="img/champ-fraise-s.webp" media="(max-width:760px)">
+<link rel="preload" as="font" type="font/woff2" href="fonts/bricolage.woff2" crossorigin>
 <style>
 @font-face{font-family:"Bricolage";src:url(fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
-:root{--bg:#F0344F;--ink:#FFF4E6;--word:#D81E3F;--btn:#FFF4E6;--btn-ink:#7D0518;--jam:#7D0518;--cream:#FFF6E6;--brown:#241510;--copper:#B5632F}
+:root{--bg:#D62440;--fg:#FFF4E6;--word:#BD1734;--cream:#FFF6E6;--brown:#241510;--copper:#9A4A1C;--copper-d:#7C3A14;--line:#DCCDB6;--soft:#665242;--bar:31px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:"Bricolage",system-ui,sans-serif;font-size:17px;line-height:1.45;color:var(--brown);background:var(--cream);-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;cursor:pointer}
 a{color:inherit}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
-.demo{background:#14100e;color:#f3ece2;font-size:13px;text-align:center;padding:6px 14px}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.demo{background:#14100e;color:#f3ece2;font-size:13px;text-align:center;padding:6px 14px;min-height:var(--bar)}
 .demo a{text-underline-offset:3px}
+.demo .hps{display:none}
 
-/* ---------- premier écran : le pot ---------- */
-.hero{position:relative;min-height:calc(100vh - 31px);min-height:calc(100svh - 31px);background:var(--bg);color:var(--ink);overflow:hidden;transition:background-color .6s ease,color .6s ease;display:grid;grid-template-rows:auto 1fr auto}
-.top{display:flex;align-items:center;justify-content:space-between;padding:22px clamp(18px,4vw,56px);position:relative;z-index:5}
+/* ---------- premier écran : le pot dans son paysage ---------- */
+.hero{--tx:calc(clamp(18px,4vw,56px) + min(30vw,400px));--H:max(560px,calc(100vh - var(--bar)));--SW:min(max(100vw,calc(var(--H) * 1.5)),calc(var(--H) * 2.02));position:relative;height:var(--H);overflow:hidden;color:#fff;background:#2b2a1c}
+.hero :focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 7px var(--brown)}
+.back{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(28px) brightness(.8)}
+.scene{position:absolute;left:50%;top:50%;width:var(--SW);aspect-ratio:3/2;transform:translate(-50%,-50%);transform-origin:50% 52%}
+.scene.live{animation:approche 26s ease-in-out infinite alternate}
+@supports (height:100svh){.hero{--H:max(560px,calc(100svh - var(--bar)))}}
+@keyframes approche{from{transform:translate(-50%,-50%) scale(1)}to{transform:translate(-50%,-50%) scale(1.075)}}
+.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease;-webkit-user-drag:none;user-select:none}
+.ph.on{opacity:1}
+#lab{position:absolute;mix-blend-mode:multiply;opacity:0;transition:opacity .35s ease;pointer-events:none}
+#lab.on{opacity:.93}
+.grab{position:absolute;touch-action:pan-y;cursor:grab;border-radius:10px}
+.grab:active{cursor:grabbing}
+.veil{position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(180deg,rgba(18,11,6,.62) 0,rgba(18,11,6,.5) 11%,rgba(18,11,6,0) 25%),
+  radial-gradient(60% 46% at 0% 100%,rgba(18,11,6,.6) 0,rgba(18,11,6,0) 100%),
+  linear-gradient(90deg,rgba(18,11,6,.6) 0,rgba(18,11,6,.52) var(--tx),rgba(18,11,6,0) calc(var(--tx) + 6vw))}
+.top{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:20px clamp(18px,4vw,56px);z-index:5}
 .brand{font-weight:800;font-stretch:75%;font-size:30px;letter-spacing:-.01em;text-decoration:none;line-height:1}
 .brand small{display:block;font-weight:500;font-stretch:100%;font-size:11px;letter-spacing:.24em;margin-bottom:3px}
 .nav{display:flex;gap:26px;align-items:center;font-weight:500}
-.nav a{text-decoration:none;border-bottom:2px solid transparent;padding-bottom:2px}
+.nav a{text-decoration:none;border-bottom:2px solid transparent;padding-bottom:2px;text-shadow:0 1px 10px rgba(18,11,6,.55)}
 .nav a:hover{border-color:currentColor}
-.cart{border:2px solid currentColor;background:transparent;border-radius:999px;padding:8px 16px;font-weight:600}
-.cart b{display:inline-block;min-width:1.5em;text-align:center;background:var(--ink);color:var(--bg);border-radius:999px;margin-left:6px;transition:background-color .6s,color .6s}
-.stage{position:relative;display:grid;place-items:center;min-height:0}
-.word{position:absolute;left:50%;top:50%;transform:translate(-50%,-56%);font-weight:800;font-stretch:75%;line-height:.8;letter-spacing:-.03em;color:var(--word);white-space:nowrap;user-select:none;transition:color .6s;z-index:1}
-.word span{display:block;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .35s}
-.word.out span{transform:translateY(-18%);opacity:0}
-.word.in span{transform:translateY(18%);opacity:0;transition:none}
-.jar{position:relative;z-index:2;height:min(66vh,620px);aspect-ratio:4/5;touch-action:pan-y;cursor:grab;border-radius:12px}
-.jar:active{cursor:grabbing}
-.jar img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;-webkit-user-drag:none;user-select:none;pointer-events:none;transition:opacity .3s,transform .5s cubic-bezier(.2,.9,.3,1.2)}
-.jar.swap img{opacity:0;transform:scale(.94) rotate(-3deg)}
-.jar img.fruit{inset:auto;left:50%;bottom:7.5%;width:152%;height:auto;transform:translateX(-50%);object-fit:fill}
-.jar.swap img.fruit{opacity:0;transform:translateX(-50%) translateY(5%) scale(.95)}
-.jar::after{content:"";position:absolute;left:14%;right:14%;bottom:3.5%;height:7%;background:radial-gradient(closest-side,rgba(20,8,4,.38),rgba(20,8,4,0));z-index:-1;filter:blur(6px)}
-.turn{position:absolute;z-index:3;left:50%;bottom:calc(50% - min(33vh,310px) - 34px);transform:translateX(-50%);background:transparent;border:0;font-size:14px;font-weight:500;text-decoration:underline;text-underline-offset:4px;padding:6px 10px;white-space:nowrap}
-.info{position:absolute;z-index:3;left:clamp(18px,4vw,56px);bottom:8px;max-width:300px}
-.info h1{margin:0 0 8px;font-size:15px;font-weight:500;letter-spacing:.02em}
-.info h1 b{display:block;font-size:44px;font-weight:800;font-stretch:75%;line-height:.95;letter-spacing:-.01em}
-.info p{margin:0;font-size:16px}
-.info .meta{margin-top:10px;font-size:14px;font-weight:600}
-.buy{position:absolute;z-index:3;right:clamp(18px,4vw,56px);bottom:8px;text-align:right;max-width:340px}
-.btn{display:inline-block;border:0;border-radius:999px;background:var(--btn);color:var(--btn-ink);font-weight:700;font-size:18px;padding:17px 26px;transition:background-color .6s,color .6s,transform .15s;text-decoration:none}
-.btn:hover{transform:translateY(-2px)}
+.cart{border:0;background:var(--cream);color:var(--brown);border-radius:4px;padding:9px 14px;font-weight:600}
+.cart b{display:inline-block;min-width:1.5em;text-align:center;background:var(--brown);color:var(--cream);border-radius:3px;margin-left:6px}
+.info{position:absolute;z-index:3;left:clamp(18px,4vw,56px);top:46%;transform:translateY(-50%);width:min(30vw,400px)}
+.info h1{margin:0 0 14px;font-size:19px;font-weight:500;letter-spacing:.01em}
+.info h1 b{display:block;font-size:calc(clamp(64px,8.6vw,128px) * var(--k,1));font-weight:800;font-stretch:75%;line-height:.84;letter-spacing:-.02em;margin-top:6px;text-shadow:0 2px 24px rgba(18,11,6,.35)}
+.info p{margin:0;font-size:19px;max-width:330px;text-shadow:0 1px 12px rgba(18,11,6,.5)}
+.info .meta{margin-top:10px;font-size:15px;opacity:.92}
+.lieu{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-size:14px;font-weight:500}
+.lieu::before{content:"";width:28px;height:1.5px;background:currentColor}
+.buy{position:absolute;z-index:3;right:clamp(18px,4vw,56px);top:50%;transform:translateY(-46%);width:min(26vw,300px);background:var(--cream);color:var(--brown);border-radius:5px;padding:20px 20px 16px;box-shadow:0 22px 50px -18px rgba(18,11,6,.7)}
+.buy :focus-visible,.bar :focus-visible{outline:3px solid var(--brown);outline-offset:3px;box-shadow:none}
+.price{display:flex;align-items:baseline;gap:10px;margin:2px 0 14px;padding-bottom:12px;border-bottom:1.5px dashed var(--line)}
+.price b{font-size:44px;font-weight:800;font-stretch:75%;line-height:1;letter-spacing:-.01em}
+.price span{font-size:14px;color:var(--soft)}
+.btn{display:block;width:100%;border:0;border-radius:4px;background:var(--copper);color:#FFF6E6;font-weight:700;font-size:18px;padding:15px 16px;text-align:center;text-decoration:none;transition:background-color .2s}
+.btn:hover{background:var(--copper-d)}
 .btn:active{transform:translateY(1px)}
-.buy small{display:block;margin-top:10px;font-size:14px}
-.notify{display:none;gap:8px;justify-content:flex-end;margin-top:10px}
-.notify input{font:inherit;border:2px solid currentColor;background:transparent;color:inherit;border-radius:999px;padding:10px 16px;width:190px}
-.notify input::placeholder{color:inherit;opacity:.7}
-.notify button{border:2px solid currentColor;background:transparent;border-radius:999px;padding:10px 14px;font-weight:600}
-.out .notify{display:flex}
-.flavours{position:relative;z-index:4;display:flex;justify-content:center;gap:clamp(10px,2.4vw,34px);padding:18px 16px 26px}
-.fl{background:transparent;border:0;display:grid;justify-items:center;gap:12px;font-weight:600;font-size:15px;padding:4px 6px;border-radius:14px}
-.fl i{width:44px;height:44px;border-radius:50%;border:3px solid var(--ink);box-shadow:inset 0 -6px 0 rgba(0,0,0,.18);transition:transform .25s,border-color .6s}
-.fl[aria-pressed="true"] i{transform:scale(1.22);box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),0 0 0 4px var(--bg),0 0 0 7px var(--ink)}
-.fl:hover i{transform:scale(1.12)}
-.fl[aria-pressed="true"]:hover i{transform:scale(1.22)}
+.ship{display:block;margin:10px 0 0;font-size:14px;color:var(--soft)}
+.notify{display:none;gap:8px}
+.notify input{flex:1;min-width:0;font:inherit;font-size:16px;color:var(--brown);background:#fff;border:1.5px solid var(--brown);border-radius:4px;padding:12px 12px}
+.notify button{border:0;border-radius:4px;background:var(--copper);color:#FFF6E6;font-weight:700;padding:12px 14px;white-space:nowrap}
+.notify button:hover{background:var(--copper-d)}
+.buy.out .btn{display:none}.buy.out .notify{display:flex}
+.seals{display:grid;grid-template-columns:1fr;gap:10px;margin:16px 0 0;padding-top:14px;border-top:1.5px dashed var(--line)}
+.seal{display:flex;align-items:center;gap:9px;font-size:13px;line-height:1.25}
+.seal svg{flex:none;width:44px;height:44px}
+.seal b{display:block;font-weight:700}
+.sealnote{margin:10px 0 0;font-size:12px;color:var(--soft)}
+.turn{position:absolute;z-index:4;left:50%;top:min(calc(50% + var(--SW) * .255),calc(100% - 48px));transform:translateX(-50%);border:0;background:rgba(18,11,6,.72);color:#fff;border-radius:4px;font-size:14px;font-weight:500;padding:8px 13px 8px 10px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.turn svg{width:18px;height:18px;transition:transform .7s cubic-bezier(.3,.8,.2,1)}
+.turn[aria-pressed="true"] svg{transform:rotate(180deg)}
+.flavours{position:absolute;z-index:4;left:calc(clamp(18px,4vw,56px) - 12px);bottom:18px;display:flex;gap:2px}
+.fl{border:0;background:transparent;color:#fff;padding:6px 10px;display:grid;justify-items:center;gap:6px;font-size:14px;font-weight:500;border-radius:6px;min-width:88px;text-shadow:0 1px 8px rgba(18,11,6,.6)}
+.fl i{display:block;width:58px;height:58px;border-radius:50%;background-size:cover;background-position:center;box-shadow:0 0 0 2px rgba(255,255,255,.55);transition:box-shadow .25s,transform .25s}
+.fl[aria-pressed="true"] i{box-shadow:0 0 0 3px var(--cream),0 0 0 5px rgba(18,11,6,.85);transform:scale(1.06)}
+.fl[aria-pressed="true"]{font-weight:700}
+.fl small{display:block;font-size:12px;font-weight:400;opacity:.9;margin-top:-4px}
+@media (max-width:1040px){.hero{--tx:calc(clamp(18px,4vw,56px) + min(31vw,310px))}.info{width:min(31vw,310px)}.buy{width:min(28vw,270px)}}
+@media (max-width:760px){
+ .demo .hpl{display:none}.demo .hps{display:inline}
+ .hero{height:auto;overflow:visible;background:var(--cream);color:var(--brown);display:flex;flex-direction:column;--H:max(220px,min(50vh,calc(100vh - 340px)));--SW:calc(var(--H) * 1.5)}
+ .back{display:none}
+ .stage{position:relative;overflow:hidden;color:#fff;background:#2b2a1c;height:var(--H)}
+ .veil{background:linear-gradient(180deg,rgba(18,11,6,.72) 0,rgba(18,11,6,.5) 14%,rgba(18,11,6,0) 30%)}
+ .top{padding:14px 16px}
+ .brand{font-size:24px}.brand small{font-size:9.5px}
+ .nav a{display:none}
+ .turn{top:auto;bottom:10px;font-size:13px;padding:7px 11px 7px 9px}
+ .flavours{position:static;justify-content:space-between;gap:0;padding:12px 10px 2px}
+ .fl{color:var(--brown);min-width:0;flex:1;padding:4px 2px;text-shadow:none}
+ .fl i{width:46px;height:46px;box-shadow:0 0 0 1.5px var(--line)}
+ .fl[aria-pressed="true"] i{box-shadow:0 0 0 2px var(--cream),0 0 0 4px var(--brown)}
+ .info{position:static;transform:none;width:auto;padding:10px 18px 0}
+ .info h1{font-size:15px;margin:0 0 6px}
+ .info h1 b{display:inline;font-size:40px;line-height:1;text-shadow:none;margin:0}
+ .info p{font-size:16px;text-shadow:none;max-width:none}
+ .info .meta,.lieu{display:none}
+ .buy{position:static;transform:none;width:auto;margin:12px 18px 0;padding:0 0 26px;background:transparent;box-shadow:none}
+ .price{display:none}
+ .seals{grid-template-columns:1fr 1fr}
+}
+@supports (height:100svh){@media (max-width:760px){.hero{--H:max(220px,min(50svh,calc(100svh - 340px)))}}}
+@media (min-width:761px){.stage{display:contents}.btn .p{display:none}}
 
 /* ---------- la saison ---------- */
 .sec{padding:clamp(64px,9vw,128px) clamp(18px,4vw,56px)}
@@ -73,101 +121,44 @@ h2{font-weight:800;font-stretch:75%;font-size:clamp(40px,6.4vw,92px);line-height
 .months span{font-size:13px;font-weight:600;text-align:center;padding-bottom:8px;border-bottom:2px solid var(--brown)}
 .months span.now{background:var(--brown);color:var(--cream);border-radius:6px 6px 0 0}
 .row{min-height:58px;border-bottom:1px solid rgba(36,21,16,.18)}
-.row .n{font-weight:800;font-stretch:75%;font-size:26px}
-.row .bar{display:block;height:26px;border-radius:999px;grid-row:1;min-width:10px}
-.row .n{grid-row:1;grid-column:1}
-.row .st{grid-row:1}
-.row .st{font-size:14px;font-weight:600;text-align:right;grid-column:14}
+.row .n{font-weight:800;font-stretch:75%;font-size:26px;grid-row:1;grid-column:1}
+.row .mo{display:block;height:26px;border-radius:999px;grid-row:1;min-width:10px}
+.row .st{grid-row:1;font-size:14px;font-weight:600;text-align:right;grid-column:14}
 .row .st.no{font-weight:500;text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:0}
 .calnote{margin-top:22px;font-size:15px;max-width:44em}
 
-/* ---------- le coffret ---------- */
+/* ---------- le coffret : une vraie boîte sur la table de l'atelier ---------- */
 .box-sec{background:var(--brown);color:var(--cream)}
-.box-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,6vw,90px);align-items:center;margin-top:48px}
-.box{position:relative;background:#C9A26B;border-radius:10px;aspect-ratio:3/1.25;padding:5.5% 5%;display:grid;grid-template-columns:repeat(3,1fr);gap:5%;box-shadow:0 30px 50px -20px rgba(0,0,0,.6),inset 0 0 0 10px #B88F58}
-.slot{border-radius:50%;aspect-ratio:1;align-self:center;background:#8F6C3E;box-shadow:inset 0 10px 18px rgba(0,0,0,.45);position:relative;border:0;padding:0}
-.slot .lid{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#E19A63,#B5632F 55%,#7E3F18);display:grid;place-items:center;transform:scale(0);transition:transform .35s cubic-bezier(.2,1.4,.4,1)}
-.slot.full .lid{transform:scale(1)}
-.slot .lid::after{content:attr(data-n);width:62%;aspect-ratio:1;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800;font-stretch:75%;font-size:clamp(11px,1.5vw,19px);text-shadow:0 1px 2px rgba(0,0,0,.35)}
-.slot.full:hover .lid{filter:brightness(1.08)}
-.pick{display:grid;gap:10px}
-.pick button{display:grid;grid-template-columns:34px 1fr auto;gap:14px;align-items:center;text-align:left;background:transparent;border:1.5px solid rgba(255,246,230,.35);border-radius:14px;padding:12px 16px;font-size:18px;font-weight:600;transition:background-color .2s,border-color .2s}
+.box-grid{display:block;margin-top:40px}
+.box{position:relative;aspect-ratio:3/2;max-width:920px;margin:0 auto;overflow:hidden;border-radius:6px;background:#4a3524}
+.box .bx{position:absolute;inset:0}
+.box .bl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none}
+.box .bj{opacity:0;transform:translateY(-16%);transition:transform .5s cubic-bezier(.2,1.25,.4,1),opacity .18s}
+.box .bj.in{opacity:1;transform:none}
+.box .bj:not([src]){display:none}
+.slot{position:absolute;top:34.5%;bottom:26.5%;background:none;border:0;padding:0;border-radius:8px;cursor:pointer}
+.slot:nth-of-type(1){left:21.52%;width:18.98%}.slot:nth-of-type(2){left:40.61%;width:19.43%}.slot:nth-of-type(3){left:60.00%;width:19.09%}
+.slot::before{content:"+";position:absolute;left:50%;top:52%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(36,21,16,.8);border:2px dashed var(--cream);color:var(--cream);display:grid;place-items:center;font-size:28px;line-height:1;font-weight:500}
+.slot.full::before{display:none}
+.slot.full:hover::after,.slot.full:focus-visible::after{content:"Retirer";position:absolute;left:50%;top:-9%;transform:translateX(-50%);background:var(--cream);color:var(--brown);font-size:13px;font-weight:700;padding:4px 10px;border-radius:4px}
+.slot:focus-visible{outline:3px solid var(--cream);outline-offset:2px}
+.box-grid>div:last-child{max-width:920px;margin:34px auto 0;display:grid;grid-template-columns:1fr auto;gap:26px 44px;align-items:end}
+.pick{display:grid;gap:10px;grid-column:1/-1;grid-template-columns:repeat(4,1fr)}
+.pick button{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;text-align:left;background:transparent;border:1.5px solid rgba(255,246,230,.4);border-radius:5px;padding:12px 14px;font-size:17px;font-weight:600;transition:background-color .2s,border-color .2s}
 .pick button:hover:not(:disabled){background:rgba(255,246,230,.08);border-color:var(--cream)}
-.pick button:disabled{opacity:.4;cursor:not-allowed}
+.pick button:disabled{opacity:.45;cursor:not-allowed}
 .pick i{width:34px;height:34px;border-radius:50%}
-.pick span{font-size:15px;font-weight:500;opacity:.85}
-.msg{margin-top:16px;display:grid;gap:6px;font-size:15px}
-.msg input{font:inherit;background:transparent;border:0;border-bottom:1.5px solid rgba(255,246,230,.5);color:inherit;padding:8px 0}
-.msg input::placeholder{color:inherit;opacity:.55}
-.boxbuy{margin-top:24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.boxbuy .btn{background:var(--cream);color:var(--brown)}
-.boxbuy .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.pick span{font-size:14px;font-weight:500;opacity:.9}
+.msg{display:grid;gap:6px;font-size:15px}
+.msg input{font:inherit;background:var(--cream);color:var(--brown);border:0;border-radius:3px;padding:14px 16px;transform:rotate(-.6deg);box-shadow:0 10px 22px -12px rgba(0,0,0,.7)}
+.msg input::placeholder{color:var(--brown);opacity:.55}
+.boxbuy{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.boxbuy .btn{width:auto;background:var(--cream);color:var(--brown);padding:15px 22px}
+.boxbuy .btn:hover:not(:disabled){background:#fff}
+.boxbuy .btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .boxbuy p{margin:0;font-size:15px}
 
 /* ---------- la bassine ---------- */
-.pan-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,6vw,90px);align-items:center}
-.pan{position:relative;aspect-ratio:1;max-width:520px;width:100%;margin:0 auto}
-.pan .cu{position:absolute;inset:23%;border-radius:50%;background:radial-gradient(circle at 34% 30%,#F0B27E,#B5632F 58%,#7E3F18);box-shadow:0 18px 30px -12px rgba(36,21,16,.5)}
-.pan .ja{position:absolute;inset:27.5%;border-radius:50%;background:radial-gradient(circle at 40% 34%,rgba(255,255,255,.28),rgba(255,255,255,0) 42%),var(--jam);transition:background-color .6s}
-.pan .po{position:absolute;left:50%;top:50%;width:11%;aspect-ratio:1;margin:-5.5% 0 0 -5.5%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#E19A63,#B5632F 60%,#7E3F18);transform:rotate(calc(var(--i)*30deg)) translateY(-415%)}
-.steps{list-style:none;margin:34px 0 0;padding:0;display:grid;gap:26px;counter-reset:s}
-.steps li{display:grid;grid-template-columns:64px 1fr;gap:18px;align-items:start;counter-increment:s}
-.steps li::before{content:counter(s);font-weight:800;font-stretch:75%;font-size:64px;line-height:.8;color:var(--copper)}
-.steps b{display:block;font-size:22px;font-weight:700}
-.steps p{margin:4px 0 0}
-
-/* ---------- pratique et pied ---------- */
-.facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--brown);border-bottom:2px solid var(--brown)}
-.facts div{padding:28px 24px}
-.facts div+div{border-left:2px solid var(--brown)}
-.facts b{display:block;font-weight:800;font-stretch:75%;font-size:30px;line-height:1}
-.foot{background:var(--bg);color:var(--ink);transition:background-color .6s,color .6s;padding:60px clamp(18px,4vw,56px) 0;overflow:hidden}
-.foot .cols{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;font-size:15px;max-width:1180px;margin:0 auto}
-.foot .big{font-weight:800;font-stretch:75%;font-size:27vw;line-height:.72;letter-spacing:-.03em;text-align:center;margin:40px 0 -4vw;color:var(--word);transition:color .6s}
-
-/* ---------- panier ---------- */
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,92vw);background:var(--cream);color:var(--brown);z-index:50;transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);padding:26px;display:flex;flex-direction:column;visibility:hidden}
-.drawer.open{transform:none;visibility:visible;box-shadow:-20px 0 50px rgba(0,0,0,.25)}
-.drawer h3{font-weight:800;font-stretch:75%;font-size:36px;margin:0 0 16px;display:flex;justify-content:space-between;align-items:center}
-.drawer h3 button{border:0;background:transparent;font-size:16px;font-weight:600;text-decoration:underline}
-.drawer ul{list-style:none;margin:0;padding:0;flex:1;overflow:auto}
-.drawer li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid rgba(36,21,16,.2)}
-.drawer .tot{display:flex;justify-content:space-between;font-weight:800;font-size:22px;padding:16px 0}
-.drawer .btn{background:var(--brown);color:var(--cream);text-align:center;width:100%}
-.drawer .note{font-size:14px;margin:12px 0 0}
-.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,calc(100% + 60px));visibility:hidden;background:var(--brown);color:var(--cream);padding:12px 20px;border-radius:999px;font-weight:600;z-index:60;transition:transform .35s cubic-bezier(.2,.9,.3,1.1);max-width:90vw;text-align:center}
-.toast.on{transform:translate(-50%,0);visibility:visible}
-.bar{display:none}
-
-@media (max-width:860px){
- .nav a{display:none}
- .hero{min-height:0}
- .stage{display:block;padding-top:8px}
- .word{top:calc(8px + min(74vw,360px)*.64);transform:translate(-50%,-50%)}
- .jar{height:auto;width:min(74vw,360px);margin:0 auto}
- .turn{position:static;transform:none;display:block;margin:0 auto}
- .info,.buy{position:static;max-width:none;text-align:left;padding:14px clamp(18px,4vw,56px) 0}
- .buy .btn{display:block;width:100%;text-align:center}
- .buy{padding-bottom:6px}
- .notify{justify-content:flex-start}
- .flavours{overflow-x:auto;justify-content:flex-start;padding-bottom:18px}
- .months,.row{grid-template-columns:86px repeat(12,1fr)}
- .row .st{grid-column:1/-1;grid-row:2;text-align:left;padding:0 0 10px 86px}
- .row .n{font-size:20px}
- .months span{font-size:11px}
- .box-grid,.pan-grid{grid-template-columns:1fr}
- .facts{grid-template-columns:1fr}
- .facts div+div{border-left:0;border-top:2px solid var(--brown)}
- .bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bg);color:var(--ink);padding:10px 14px;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 -8px 24px rgba(0,0,0,.18);transition:background-color .6s,color .6s,transform .3s;transform:translateY(110%)}
- .bar.on{transform:none}
- .bar b{font-weight:800;font-stretch:75%;font-size:22px}
- .bar .btn{font-size:16px;padding:12px 18px}
- .toast{bottom:84px}
- body{padding-bottom:0}
-}
-@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}}
-
-/* ---- v2 : fabrication en photos, coffret en volume, famille ---- */
 .fab{list-style:none;margin:46px 0 0;padding:0;display:grid;grid-template-columns:1fr 1.36fr;gap:26px clamp(18px,2.6vw,36px);counter-reset:s}
 .fab li{counter-increment:s;display:flex;min-width:0}
 .fab .f3{grid-column:2;grid-row:1/3}
@@ -178,40 +169,66 @@ h2{font-weight:800;font-stretch:75%;font-size:clamp(40px,6.4vw,92px);line-height
 .fab figcaption::before{content:counter(s);grid-row:1/3;font-weight:800;font-stretch:75%;font-size:58px;line-height:.82;color:var(--copper)}
 .fab b{font-size:22px;font-weight:700;line-height:1.2}
 .fab span{grid-column:2}
-.box-grid{display:block;margin-top:40px}
-.box{position:relative;aspect-ratio:1282/477;max-width:920px;margin:0 auto;background:none;padding:0;display:block;border-radius:0;box-shadow:none}
-.box .bl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none}
-.box .bj{opacity:0;transform:translateY(-18%);transition:transform .5s cubic-bezier(.2,1.25,.4,1),opacity .18s}
-.box .bj.in{opacity:1;transform:none}
-.box .bj:not([src]){display:none}
-.slot{position:absolute;top:0;bottom:0;aspect-ratio:auto;align-self:auto;background:none;box-shadow:none;border-radius:8px;cursor:pointer}
-.slot:nth-of-type(1){left:10.22%;width:24.49%}.slot:nth-of-type(2){left:38.3%;width:23.4%}.slot:nth-of-type(3){left:65.29%;width:24.49%}
-.slot::before{content:"+";position:absolute;left:50%;top:58%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;border:2px dashed rgba(36,21,16,.7);color:var(--brown);display:grid;place-items:center;font-size:28px;line-height:1;font-weight:500}
-.slot.full::before{display:none}
-.slot.full:hover::after,.slot.full:focus-visible::after{content:"Retirer";position:absolute;left:50%;top:5%;transform:translateX(-50%);background:var(--cream);color:var(--brown);font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px}
-.slot:focus-visible{outline:3px solid var(--cream);outline-offset:2px}
-.box-grid>div:last-child{max-width:920px;margin:34px auto 0;display:grid;grid-template-columns:1fr auto;gap:26px 44px;align-items:end}
-.box-grid .pick{grid-column:1/-1;grid-template-columns:repeat(4,1fr)}
-.box-grid .pick button{gap:10px;padding:12px 14px;font-size:17px}
-.box-grid .pick span{font-size:14px}
-.box-grid .msg,.box-grid .boxbuy{margin-top:0}
-.msg input{background:var(--cream);color:var(--brown);border:0;border-radius:3px;padding:14px 16px;transform:rotate(-.6deg);box-shadow:0 10px 22px -12px rgba(0,0,0,.7)}
-.msg input::placeholder{color:var(--brown);opacity:.5}
+
+/* ---------- pratique, famille et pied ---------- */
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--brown);border-bottom:2px solid var(--brown)}
+.facts div{padding:28px 24px}
+.facts div+div{border-left:2px solid var(--brown)}
+.facts b{display:block;font-weight:800;font-stretch:75%;font-size:30px;line-height:1}
 .fam-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(28px,5vw,84px);align-items:center}
 .fam-ph{margin:0;position:relative;padding-bottom:9%}
 .fam-ph .now{display:block;width:100%;height:auto;border-radius:6px}
 .fam-ph .then{position:absolute;left:-3%;bottom:calc(9% - 4% + 34px);width:38%;height:auto;border:7px solid #fff;box-shadow:0 14px 30px -12px rgba(36,21,16,.55);transform:rotate(-4deg)}
-.fam-ph figcaption{font-size:13px;opacity:.78;margin-top:12px;padding-left:38%}
+.fam-ph figcaption{font-size:13px;color:var(--soft);margin-top:12px;padding-left:38%}
 .dates{list-style:none;margin:30px 0 0;padding:0;border-top:2px solid var(--brown)}
 .dates li{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:16px 0;border-bottom:1.5px solid rgba(36,21,16,.25);align-items:baseline}
 .dates b{font-weight:800;font-stretch:75%;font-size:28px;line-height:1;color:var(--copper)}
-@media (max-width:860px){.box-grid>div:last-child{grid-template-columns:1fr}.box-grid .pick{grid-template-columns:1fr}.fab{grid-template-columns:1fr}.fab .f3{grid-column:auto;grid-row:auto}.fab .f3 img{aspect-ratio:3/2;height:auto;flex:none}.fam-grid{grid-template-columns:1fr}.dates li{grid-template-columns:1fr;gap:4px}.slot::before{width:30px;height:30px;margin:-15px 0 0 -15px;font-size:18px;border-width:1.5px}}
+.foot{background:var(--bg);color:var(--fg);transition:background-color .6s,color .6s;padding:60px clamp(18px,4vw,56px) 0;overflow:hidden}
+.foot .cols{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;font-size:15px;max-width:1180px;margin:0 auto}
+.foot .big::before{content:"Brévault"}
+.foot .big{font-weight:800;font-stretch:75%;font-size:27vw;line-height:.72;letter-spacing:-.03em;text-align:center;margin:40px 0 -4vw;color:var(--word);transition:color .6s}
+
+/* ---------- panier ---------- */
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,92vw);background:var(--cream);color:var(--brown);z-index:50;transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s .35s;padding:26px;display:flex;flex-direction:column;visibility:hidden}
+.drawer.open{transform:none;visibility:visible;transition-delay:0s;box-shadow:-20px 0 50px rgba(0,0,0,.25)}
+.drawer h3{font-weight:800;font-stretch:75%;font-size:36px;margin:0 0 16px;display:flex;justify-content:space-between;align-items:center}
+.drawer h3 button{border:0;background:transparent;font-size:16px;font-weight:600;text-decoration:underline}
+.drawer ul{list-style:none;margin:0;padding:0;flex:1;overflow:auto}
+.drawer li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid rgba(36,21,16,.2)}
+.drawer .tot{display:flex;justify-content:space-between;font-weight:800;font-size:22px;padding:16px 0}
+.drawer .note{font-size:14px;margin:12px 0 0}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,calc(100% + 60px));visibility:hidden;background:var(--brown);color:var(--cream);padding:12px 20px;border-radius:4px;font-weight:600;z-index:60;transition:transform .35s cubic-bezier(.2,.9,.3,1.1);max-width:90vw;text-align:center}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+.bar{display:none}
+
+@media (max-width:860px){
+ .months,.row{grid-template-columns:86px repeat(12,1fr)}
+ .row .st{grid-column:1/-1;grid-row:2;text-align:left;padding:0 0 10px 86px}
+ .row .n{font-size:20px}
+ .months span{font-size:11px}
+ .box{aspect-ratio:4/3}
+ .box .bx{inset:auto;left:50%;top:0;height:100%;aspect-ratio:3/2;transform:translateX(-50%) scale(1.16);transform-origin:50% 60%}
+ .slot::before{width:38px;height:38px;margin:-19px 0 0 -19px;font-size:22px;border-width:1.5px}
+ .box-grid>div:last-child{grid-template-columns:1fr}
+ .pick{grid-template-columns:1fr 1fr}
+ .pick button{grid-template-columns:30px minmax(0,1fr);gap:0 10px;padding:10px 12px;font-size:16px}
+ .pick i{width:30px;height:30px;grid-row:1/3}
+ .pick span{grid-column:2;font-size:13px}
+ .fab{grid-template-columns:1fr}.fab .f3{grid-column:auto;grid-row:auto}.fab .f3 img{aspect-ratio:3/2;height:auto;flex:none}
+ .facts{grid-template-columns:1fr}
+ .facts div+div{border-left:0;border-top:2px solid var(--brown)}
+ .fam-grid{grid-template-columns:1fr}.dates li{grid-template-columns:1fr;gap:4px}
+ .bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--cream);color:var(--brown);border-top:1.5px solid var(--line);padding:10px 14px;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 -8px 24px rgba(36,21,16,.18);transition:transform .3s,visibility 0s .3s;transform:translateY(110%);visibility:hidden}
+ .bar.on{transform:none;visibility:visible;transition-delay:0s}
+ .bar b{font-weight:800;font-stretch:75%;font-size:22px}
+ .bar .btn{width:auto;font-size:16px;padding:12px 16px}
+ .toast{bottom:84px}
+}
+@media (prefers-reduced-motion:reduce){.scene.live{animation:none}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}}
 
 /* ---- calque Haut Parage (hors du site fictif) ---- */
 .hpb{font:inherit;color:inherit;background:none;border:0;padding:0 0 0 .5em;text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap}
 .hpb:hover{text-decoration-thickness:2px}
-.demo .hps{display:none}
-@media (max-width:760px){.demo .hpl{display:none}.demo .hps{display:inline}}
 .hp{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5;color:#17130f;background:#fff;border:0;border-radius:6px;padding:0;width:min(600px,calc(100vw - 28px));max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.35);text-align:left;letter-spacing:0}
 .hp::backdrop{background:rgba(12,12,12,.6)}
 .hp .hpi{padding:30px clamp(20px,5vw,40px) 34px}
@@ -233,35 +250,54 @@ h2{font-weight:800;font-stretch:75%;font-size:clamp(40px,6.4vw,92px);line-height
 </style>
 </head>
 <body>
-<div class="demo"><span class="hpl">Site de démonstration. Maison Brévault et la famille Brévault sont inventées&nbsp;; rien n’est réellement vendu ici. Photos générées par IA. Conçu par <a href="https://www.hautparage.fr/">Haut Parage</a>.</span><span class="hps">Démonstration&nbsp;: entreprise inventée, photos générées par IA.</span><button class="hpb" id="hpB" type="button">Les choix de ce site</button></div>
+<div class="demo" role="region" aria-label="À propos de cette démonstration"><span class="hpl">Site de démonstration. Maison Brévault, sa famille et ses labels sont inventés&nbsp;; rien n’est réellement vendu ici. Photos générées par IA. Conçu par <a href="https://www.hautparage.fr/">Haut Parage</a>.</span><span class="hps">Démonstration&nbsp;: entreprise inventée, photos générées par IA.</span><button class="hpb" id="hpB" type="button">Les choix de ce site</button></div>
 
 <header class="hero" id="haut">
-  <div class="top">
-    <a class="brand" href="#haut"><small>MAISON</small>Brévault</a>
-    <nav class="nav" aria-label="Menu">
-      <a href="#saison">La saison</a>
-      <a href="#coffret">Le coffret</a>
-      <a href="#bassine">La bassine</a>
-      <a href="#famille">La famille</a>
-      <button class="cart" id="cartBtn" aria-haspopup="dialog">Panier <b id="cartN">0</b></button>
-    </nav>
-  </div>
   <div class="stage">
-    <div class="word" id="word" aria-hidden="true"><span>Fraise</span></div>
-    <div class="jar" id="jar" tabindex="0" role="img" aria-label="Pot de confiture de fraise. Flèches gauche et droite pour le faire tourner."><img class="fruit" id="fruit" src="img/fruit-fraise.webp" alt="" width="1314" height="531"><img id="jarImg" src="img/fraise-00.webp" alt="" width="640" height="800"></div>
-    <button class="turn" id="turn">Retourner le pot</button>
-    <div class="info">
-      <h1>Confiture de <b id="nom">fraise</b></h1>
-      <p id="txt">Fraises de plein champ, cueillies mûres, cuites le jour même.</p>
-      <p class="meta">65 % de fruits · pot de 250 g</p>
+    <div class="top">
+      <a class="brand" href="#haut"><small>MAISON</small>Brévault</a>
+      <nav class="nav" aria-label="Menu">
+        <a href="#saison">La saison</a>
+        <a href="#coffret">Le coffret</a>
+        <a href="#bassine">La bassine</a>
+        <a href="#famille">La famille</a>
+        <button class="cart" id="cartBtn" type="button" aria-haspopup="dialog">Panier <b id="cartN">0</b></button>
+      </nav>
     </div>
-    <div class="buy" id="buy">
-      <button class="btn" id="add">Ajouter au panier — 7,90 €</button>
-      <form class="notify" id="notify"><input type="email" placeholder="Votre e-mail" aria-label="Votre e-mail" required><button>Me prévenir</button></form>
-      <small id="ship">Il en reste 41. Expédiée sous 48 h.</small>
+    <div class="back" id="back"></div>
+    <div class="scene" id="scene">
+      <img class="ph on" id="phA" alt="" width="1680" height="1120" fetchpriority="high">
+      <img class="ph" id="phB" alt="" width="1680" height="1120">
+      <script>document.getElementById('phA').src='img/champ-fraise'+(matchMedia('(max-width:760px)').matches?'-s':'')+'.webp'</script>
+      <canvas id="lab" aria-hidden="true"></canvas>
+      <div class="grab" id="grab" tabindex="0" role="slider" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0" aria-valuetext="Face du pot : le nom" aria-label="Tourner le pot de confiture de fraise" aria-describedby="etq"></div>
     </div>
+    <div class="veil"></div>
+    <button class="turn" id="turn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg><span id="turnT">Retourner le pot</span></button>
+    <p class="sr" id="etq"></p>
   </div>
+
   <div class="flavours" id="flavours" role="group" aria-label="Choisir le fruit"></div>
+
+  <div class="info">
+    <h1>Confiture <span id="de">de </span><b id="nom">fraise</b></h1>
+    <p id="txt">Fraises de plein champ, cueillies mûres, cuites le jour même.</p>
+    <p class="meta">65&nbsp;% de fruits · pot de 250&nbsp;g</p>
+    <span class="lieu" id="lieu">Au bord du champ, fin juin</span>
+  </div>
+
+  <div class="buy" id="buy">
+    <div class="price"><b id="prix">7,90&nbsp;€</b><span>le pot de 250&nbsp;g</span></div>
+    <button class="btn" id="add" type="button"><span id="addT">Ajouter au panier</span><span class="p" id="addP"> — 7,90&nbsp;€</span></button>
+    <form class="notify" id="notify"><input type="email" id="mail" placeholder="Votre e-mail" aria-label="Votre e-mail, pour être prévenu du retour de cette confiture" autocomplete="email" required><button>Me prévenir</button></form>
+    <small class="ship" id="ship" role="status">Il en reste 41. Expédiée sous 48&nbsp;h.</small>
+    <div class="seals" role="group" aria-label="Labels">
+      <div class="seal"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="#241510" stroke-width="2"/><circle cx="32" cy="32" r="24.5" fill="none" stroke="#241510" stroke-width="1" stroke-dasharray="1.5 2.6"/><path d="M32 45V27" stroke="#241510" stroke-width="2.4" stroke-linecap="round"/><path d="M32 31c-9 .5-12-5-12-11 7-.6 12 3 12 11Z" fill="#241510"/><path d="M32 27c8.5.5 11.500-4.500 11.500-10.500-7-.6-11.500 3-11.500 10.500Z" fill="none" stroke="#241510" stroke-width="2"/><text x="32" y="55" text-anchor="middle" font-family="Bricolage,sans-serif" font-weight="800" font-size="8.500" letter-spacing="1.5" fill="#241510">BIO</text></svg><span><b>Bio</b>Fruits et sucre de canne</span></div>
+      <div class="seal"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M17 58V24c0-9 6.500-16 15-16s15 7 15 16v34Z" fill="none" stroke="#241510" stroke-width="2" stroke-linejoin="round"/><path d="M17.800 27c.900-10 6.800-18 14.200-18s13.300 8 14.200 18Z" fill="#9A4A1C"/><text x="32" y="43" text-anchor="middle" font-family="Bricolage,sans-serif" font-weight="800" font-size="15" fill="#241510">12</text><text x="32" y="52" text-anchor="middle" font-family="Bricolage,sans-serif" font-weight="600" font-size="7.500" letter-spacing=".6" fill="#241510">KM</text><path d="M11 58h42" stroke="#241510" stroke-width="2" stroke-linecap="round"/></svg><span><b>Circuit court</b>Cueilli à moins de 12&nbsp;km</span></div>
+    </div>
+    <p class="sealnote">Labels inventés pour la démonstration.</p>
+  </div>
+
 </header>
 
 <main>
@@ -279,19 +315,21 @@ h2{font-weight:800;font-stretch:75%;font-size:clamp(40px,6.4vw,92px);line-height
     <h2>Trois pots, un coffret.</h2>
     <p class="lead">Choisissez trois confitures. Le coffret part emballé, avec votre mot glissé dedans.</p>
     <div class="box-grid">
-      <div class="box" id="box" aria-label="Votre coffret">
-        <img class="bl" src="img/box-back.webp" alt="" width="1282" height="477">
-        <img class="bl bj" alt=""><img class="bl bj" alt=""><img class="bl bj" alt="">
-        <img class="bl" src="img/box-front.webp" alt="" width="1282" height="477">
-        <button class="slot" aria-label="Emplacement 1, vide"></button>
-        <button class="slot" aria-label="Emplacement 2, vide"></button>
-        <button class="slot" aria-label="Emplacement 3, vide"></button>
+      <div class="box" id="box" role="group" aria-label="Votre coffret">
+        <div class="bx">
+          <img class="bl" src="img/coffret.webp" srcset="img/coffret-s.webp 880w, img/coffret.webp 1320w" sizes="(max-width:920px) 100vw, 920px" alt="Un coffret en carton kraft ouvert, garni de frisure de papier, sur la table de l’atelier, devant la bassine en cuivre." loading="lazy" width="1320" height="880">
+          <img class="bl bj" alt=""><img class="bl bj" alt=""><img class="bl bj" alt="">
+          <img class="bl" src="img/coffret-devant.webp" alt="" loading="lazy" width="1320" height="880">
+          <button class="slot" type="button" aria-label="Emplacement 1, vide"></button>
+          <button class="slot" type="button" aria-label="Emplacement 2, vide"></button>
+          <button class="slot" type="button" aria-label="Emplacement 3, vide"></button>
+        </div>
       </div>
       <div>
         <div class="pick" id="pick"></div>
         <label class="msg">Votre mot dans le coffret (facultatif)<input type="text" maxlength="80" placeholder="Bon anniversaire, Mamie."></label>
         <div class="boxbuy">
-          <button class="btn" id="boxAdd" disabled>Encore 3 pots à choisir</button>
+          <button class="btn" id="boxAdd" type="button" disabled>Encore 3 pots à choisir</button>
           <p id="boxNote">21 € les trois, au lieu de 23,70 €.</p>
         </div>
       </div>
@@ -304,14 +342,14 @@ h2{font-weight:800;font-stretch:75%;font-size:clamp(40px,6.4vw,92px);line-height
     <h2>Douze pots par bassine. Pas un de plus.</h2>
     <p class="lead">Une petite bassine de cuivre cuit vite : le fruit garde sa couleur et son goût.</p>
     <ol class="fab">
-      <li class="f1"><figure><img src="img/fab-1.webp" alt="Deux mains équeutent des fraises au-dessus d’un saladier, à côté d’une cagette pleine et d’une balance." loading="lazy" width="1200" height="800"><figcaption><b>Le matin, les fruits arrivent.</b><span>Triés à la main, équeutés, pesés.</span></figcaption></figure></li>
-      <li class="f2"><figure><img src="img/fab-2.webp" alt="La confiture de fraises bout dans une bassine en cuivre, remuée à la cuillère en bois." loading="lazy" width="1200" height="800"><figcaption><b>Vingt minutes sur le feu.</b><span>Du fruit, du sucre de canne, un filet de citron.</span></figcaption></figure></li>
-      <li class="f3"><figure><img src="img/fab-3.webp" alt="Une louche verse la confiture chaude dans un pot à travers un entonnoir, devant la bassine en cuivre et une rangée de pots pleins." loading="lazy" width="1400" height="933"><figcaption><b>Mis en pot avant midi.</b><span>Chaque étiquette porte le numéro de sa bassine.</span></figcaption></figure></li>
+      <li class="f1"><figure><img src="img/fab-1.webp" srcset="img/fab-1-s.webp 720w, img/fab-1.webp 1200w" sizes="(max-width:860px) 92vw, 46vw" alt="Deux mains équeutent des fraises au-dessus d’un saladier, à côté d’une cagette pleine et d’une balance." loading="lazy" width="1200" height="800"><figcaption><b>Le matin, les fruits arrivent.</b><span>Triés à la main, équeutés, pesés.</span></figcaption></figure></li>
+      <li class="f2"><figure><img src="img/fab-2.webp" srcset="img/fab-2-s.webp 720w, img/fab-2.webp 1200w" sizes="(max-width:860px) 92vw, 46vw" alt="La confiture de fraises bout dans une bassine en cuivre, remuée à la cuillère en bois." loading="lazy" width="1200" height="800"><figcaption><b>Vingt minutes sur le feu.</b><span>Du fruit, du sucre de canne, un filet de citron.</span></figcaption></figure></li>
+      <li class="f3"><figure><img src="img/fab-3.webp" srcset="img/fab-3-s.webp 760w, img/fab-3.webp 1400w" sizes="(max-width:860px) 92vw, 46vw" alt="Une louche verse la confiture chaude dans un pot à travers un entonnoir, devant la bassine en cuivre et une rangée de pots pleins." loading="lazy" width="1400" height="933"><figcaption><b>Mis en pot avant midi.</b><span>Chaque étiquette porte le numéro de sa bassine.</span></figcaption></figure></li>
     </ol>
   </div>
 </section>
 
-<section class="sec" style="padding-top:0">
+<section class="sec" style="padding-top:0" aria-label="Livraison et consigne">
   <div class="wrap facts">
     <div><b>48 h</b>Expédiée dans un colis calé, pot par pot.</div>
     <div><b>Offerte dès 35 €</b>Livraison en point relais ou à domicile.</div>
@@ -321,7 +359,7 @@ h2{font-weight:800;font-stretch:75%;font-size:clamp(40px,6.4vw,92px);line-height
 <section class="sec" id="famille">
   <div class="wrap fam-grid">
     <figure class="fam-ph">
-      <img class="now" src="img/famille.webp" alt="Quatre personnes en tablier devant la porte de l’atelier : Jeanne, Yann, Claire et Lucie, qui tient une cagette de fraises." loading="lazy" width="1400" height="933">
+      <img class="now" src="img/famille.webp" srcset="img/famille-s.webp 800w, img/famille.webp 1400w" sizes="(max-width:860px) 92vw, 50vw" alt="Quatre personnes en tablier devant la porte de l’atelier : Jeanne, Yann, Claire et Lucie, qui tient une cagette de fraises." loading="lazy" width="1400" height="933">
       <img class="then" src="img/archive.webp" alt="Photo en noir et blanc : une jeune femme en tablier derrière un étal de marché couvert de pots de confiture." loading="lazy" width="760" height="506">
       <figcaption>Jeanne au marché en 1971, puis avec Yann, Claire et Lucie devant l’atelier. Famille inventée, images générées par IA.</figcaption>
     </figure>
@@ -345,94 +383,197 @@ h2{font-weight:800;font-stretch:75%;font-size:clamp(40px,6.4vw,92px);line-height
     <p>Au marché le samedi matin<br>En ligne le reste de la semaine</p>
     <p>Entreprise et produits inventés pour la démonstration.<br>Site d’exemple conçu par Haut Parage.</p>
   </div>
-  <div class="big" aria-hidden="true">Brévault</div>
+  <div class="big" aria-hidden="true"></div>
 </footer>
 
-<div class="bar" id="bar"><b id="barN">Fraise</b><button class="btn" id="barAdd">Ajouter — 7,90 €</button></div>
-<aside class="drawer" id="drawer" role="dialog" aria-label="Votre panier" aria-hidden="true">
-  <h3>Votre panier <button id="cartClose">Fermer</button></h3>
+<div class="bar" id="bar"><b id="barN">Fraise</b><button class="btn" id="barAdd" type="button">Ajouter — 7,90 €</button></div>
+<div class="drawer" id="drawer" role="dialog" aria-label="Votre panier" aria-hidden="true">
+  <h3>Votre panier <button id="cartClose" type="button">Fermer</button></h3>
   <ul id="cartList"></ul>
   <div class="tot"><span>Total</span><span id="cartTot">0 €</span></div>
-  <button class="btn" id="order">Commander</button>
+  <button class="btn" id="order" type="button">Commander</button>
   <p class="note" id="orderNote"></p>
-</aside>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function(){
+'use strict';
+var $=function(s){return document.querySelector(s)},all=function(s){return [].slice.call(document.querySelectorAll(s))};
+var RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var SMALL=window.matchMedia('(max-width:760px)');
+var NB=' ',TWO=Math.PI*2;
+var eur=function(n){return n.toFixed(2).replace('.',',').replace(',00','')+NB+'€'};
+var IW=1320,IH=880;                        /* repère des mesures prises sur les photos */
+var TW=2400,TH=556;                        /* étiquette déroulée : un tour complet */
+var INK='#241510';
 var F=[
- {id:'fraise',nom:'Fraise',prix:7.9,txt:'Fraises de plein champ, cueillies mûres, cuites le jour même.',stock:41,mois:[4,5],retour:'mai',t:{bg:'#F0344F',ink:'#FFF4E6',word:'#D81E3F',btn:'#FFF4E6',bi:'#7D0518',jam:'#9E0B22'}},
- {id:'abricot',nom:'Abricot',prix:7.9,txt:'Abricots bien mûrs, avec quelques amandes du noyau pour le parfum.',stock:12,mois:[6,7],retour:'juillet',t:{bg:'#FFB534',ink:'#3A1C00',word:'#F59A0C',btn:'#3A1C00',bi:'#FFE7BF',jam:'#D05A00'}},
- {id:'mure',nom:'Mûre',prix:8.4,txt:'Mûres sauvages ramassées en bord de chemin, passées au tamis.',stock:0,mois:[7,8],retour:'août',t:{bg:'#3F1A5C',ink:'#F6ECFF',word:'#54277A',btn:'#F6ECFF',bi:'#2A0F40',jam:'#2A0F40'}},
- {id:'rhubarbe',nom:'Rhubarbe',prix:7.4,txt:'Rhubarbe du jardin, à peine sucrée, encore un peu acidulée.',stock:27,mois:[3,4,5],retour:'avril',t:{bg:'#CFE8B0',ink:'#1E3A17',word:'#B5D990',btn:'#1E3A17',bi:'#E9F6D9',jam:'#9A8F33'}}
+ {id:'fraise',nom:'fraise',Nom:'Fraise',de:'de ',lieu:'Le champ',ou:'Au bord du champ, fin juin',prix:7.9,stock:41,mois:[4,5],
+  alt:'Un pot de confiture de fraise posé sur une caisse en bois, au bord d’un champ de fraisiers, dans la lumière du soir.',
+  txt:'Fraises de plein champ, cueillies mûres, cuites le jour même.',
+  ink:'#A01228',ing:['Fraises de plein champ 65 %,','sucre de canne, jus de citron.'],
+  g:{cx:657.0,R:187.0,t0:315.7,ts:7.2,b0:574.3,bs:18.6},t:{bg:'#D62440',fg:'#FFF4E6',word:'#BD1734',jam:'#9E0B22'}},
+ {id:'abricot',nom:'abricot',Nom:'Abricot',de:'d’',lieu:'Le verger',ou:'Sous les abricotiers, mi-juillet',prix:7.9,stock:12,mois:[6,7],
+  alt:'Un pot de confiture d’abricot posé sur une vieille caisse, à côté d’abricots ouverts, sous les branches du verger.',
+  txt:'Abricots bien mûrs, avec quelques amandes du noyau pour le parfum.',
+  ink:'#B4560F',ing:['Abricots 65 %, sucre de canne,','amandes du noyau, jus de citron.'],
+  g:{cx:673.5,R:181.5,t0:331.9,ts:1.9,b0:574.6,bs:12.5},t:{bg:'#FFB534',fg:'#3A1C00',word:'#F59A0C',jam:'#D05A00'}},
+ {id:'mure',nom:'mûre',Nom:'Mûre',de:'de ',lieu:'Le chemin',ou:'Au bord du chemin creux, fin août',prix:8.4,stock:0,retour:'fin août',mois:[7,8],
+  alt:'Un pot de confiture de mûre posé sur un muret de pierre, au bord d’un chemin creux bordé de ronces chargées de mûres.',
+  txt:'Mûres sauvages ramassées en bord de chemin, passées au tamis.',
+  ink:'#3A1242',ing:['Mûres sauvages 65 %,','sucre de canne, jus de citron.'],
+  g:{cx:657.5,R:187.5,t0:315.8,ts:5.4,b0:574.9,bs:17.1},t:{bg:'#3F1A5C',fg:'#F6ECFF',word:'#54277A',jam:'#2A0F40'}},
+ {id:'rhubarbe',nom:'rhubarbe',Nom:'Rhubarbe',de:'de ',lieu:'Le potager',ou:'Au bord du potager, en mai',prix:7.4,stock:27,mois:[3,4,5],
+  alt:'Un pot de confiture de rhubarbe posé sur une planche, entre des tiges de rhubarbe coupées et un couteau, au bord du potager.',
+  txt:'Rhubarbe du jardin, à peine sucrée, encore un peu acidulée.',
+  ink:'#5E6A1E',ing:['Rhubarbe du jardin 65 %,','sucre de canne, jus de citron.'],
+  g:{cx:652.0,R:204.0,t0:333.3,ts:4.5,b0:568.5,bs:17.3},t:{bg:'#CFE8B0',fg:'#1E3A17',word:'#B5D990',jam:'#9A8F33'}}
 ];
-var $=function(s){return document.querySelector(s)},reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-var eur=function(n){return n.toFixed(2).replace('.',',').replace(',00','')+' €'};
-var cur=0,frame=0,cart={},boxes=0,box=[],loaded={};
-var root=document.documentElement,jar=$('#jar'),img=$('#jarImg'),word=$('#word');
-function src(f,i){return 'img/'+F[f].id+'-'+('0'+i).slice(-2)+'.webp'}
-function preload(f){if(loaded[f])return loaded[f];(new Image()).src='img/fruit-'+F[f].id+'.webp';loaded[f]=Promise.all(Array.from({length:12},function(_,i){return new Promise(function(r){var im=new Image();im.onload=im.onerror=r;im.src=src(f,i)})}));return loaded[f]}
-function show(i){frame=((i%12)+12)%12;img.src=src(cur,frame)}
-function spin(n,ms){if(reduce){show(frame+n);return}var s=frame,t0=performance.now();preload(cur).then(function(){t0=performance.now();(function step(t){var k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3);show(s+Math.round(e*n));if(k<1)requestAnimationFrame(step)})(t0)})}
-function fit(){var n=F[cur].nom.length,m=innerWidth<860;word.style.fontSize=m?Math.min(50,94/(n*.36)).toFixed(1)+'vw':'min('+(n<5?34:n<7?27:n<8?23:20)+'vw,62vh)'}
-function theme(f){var t=F[f].t;[['--bg',t.bg],['--ink',t.ink],['--word',t.word],['--btn',t.btn],['--btn-ink',t.bi],['--jam',t.jam]].forEach(function(p){root.style.setProperty(p[0],p[1])})}
-function texts(){var f=F[cur],out=f.stock===0;$('#nom').textContent=f.nom.toLowerCase();$('#txt').textContent=f.txt;
- $('#buy').classList.toggle('out',out);
- $('#add').textContent=out?'Épuisée jusqu’en '+f.retour:'Ajouter au panier — '+eur(f.prix);$('#add').disabled=out;$('#add').style.opacity=out?.7:1;
- $('#ship').textContent=out?'Laissez votre e-mail : un message au retour de la mûre, rien d’autre.':'Il en reste '+f.stock+'. Expédiée sous 48 h.';
- $('#barN').textContent=f.nom;$('#barAdd').textContent=out?'Épuisée':'Ajouter — '+eur(f.prix);$('#barAdd').disabled=out;
- jar.setAttribute('aria-label','Pot de confiture de '+f.nom.toLowerCase()+'. Flèches gauche et droite pour le faire tourner.');
- document.querySelectorAll('.fl').forEach(function(b,i){b.setAttribute('aria-pressed',i===cur)})}
-function pick(f){if(f===cur)return;cur=f;theme(f);
- word.classList.add('out');jar.classList.add('swap');
- setTimeout(function(){word.firstElementChild.textContent=F[f].nom;fit();word.classList.remove('out');word.classList.add('in');word.offsetWidth;word.classList.remove('in');
-  frame=0;img.src=src(f,0);$('#fruit').src='img/fruit-'+F[f].id+'.webp';jar.classList.remove('swap');texts()},reduce?0:260);preload(f)}
-// pastilles de fruits
-F.forEach(function(f,i){var b=document.createElement('button');b.className='fl';b.setAttribute('aria-pressed',i===0);b.innerHTML='<i style="background:'+f.t.jam+'"></i>'+f.nom;b.onclick=function(){pick(i)};$('#flavours').appendChild(b)});
-// faire tourner le pot
+var cur=0,phi=0,target=0,raf=0,ready=false,tex=document.createElement('canvas');
+tex.width=TW;tex.height=TH;
+var cv=$('#lab'),cx=cv.getContext('2d'),grab=$('#grab'),scene=$('#scene'),root=document.documentElement;
+var BOX={x:0,y:0,w:10,h:10};               /* zone de l'étiquette, recalculée par parfum */
+function setBox(g){BOX={x:Math.floor(g.cx-g.R-8),y:Math.floor(g.t0-12),w:Math.ceil(g.R*2+16),h:Math.ceil(g.b0+Math.max(g.bs,0)-g.t0+26)}}
+
+/* --- l'étiquette déroulée : face à TW/2, dos à 0 (et TW), un label sur chaque côté --- */
+function tracked(c,str,x,y,sp){var w=0,i;for(i=0;i<str.length;i++)w+=c.measureText(str[i]).width+sp;w-=sp;var p=x-w/2;c.textAlign='left';for(i=0;i<str.length;i++){c.fillText(str[i],p,y);p+=c.measureText(str[i]).width+sp}c.textAlign='center'}
+function sealBio(c,x,y,r){c.save();c.translate(x,y);c.lineWidth=r*.07;c.strokeStyle=INK;c.fillStyle=INK;c.beginPath();c.arc(0,0,r,0,7);c.stroke();c.setLineDash([r*.05,r*.09]);c.lineWidth=r*.035;c.beginPath();c.arc(0,0,r*.82,0,7);c.stroke();c.setLineDash([]);
+ c.lineWidth=r*.08;c.lineCap='round';c.beginPath();c.moveTo(0,r*.42);c.lineTo(0,-r*.18);c.stroke();
+ c.beginPath();c.moveTo(0,-r*.04);c.bezierCurveTo(-r*.3,-r*.02,-r*.4,-r*.2,-r*.4,-r*.4);c.bezierCurveTo(-r*.17,-r*.42,0,-r*.3,0,-r*.04);c.fill();
+ c.lineWidth=r*.065;c.beginPath();c.moveTo(0,-r*.18);c.bezierCurveTo(r*.28,-r*.16,r*.38,-r*.33,r*.38,-r*.53);c.bezierCurveTo(r*.15,-r*.55,0,-r*.43,0,-r*.18);c.stroke();
+ c.font='800 '+(r*.3)+'px "Bricolage"';c.textAlign='center';tracked(c,'BIO',0,r*.74,r*.06);c.restore()}
+function sealKm(c,x,y,r,col){c.save();c.translate(x,y);c.strokeStyle=INK;c.fillStyle=INK;c.lineWidth=r*.07;c.lineJoin='round';
+ var w=r*.5;c.beginPath();c.moveTo(-w,r*.86);c.lineTo(-w,-r*.26);c.arc(0,-r*.26,w,Math.PI,0);c.lineTo(w,r*.86);c.closePath();c.stroke();
+ c.save();c.fillStyle=col;c.beginPath();c.moveTo(-w*.94,-r*.2);c.arc(0,-r*.26,w*.94,Math.PI,0);c.lineTo(w*.94,-r*.2);c.closePath();c.fill();c.restore();
+ c.font='800 '+(r*.48)+'px "Bricolage"';c.textAlign='center';c.fillText('12',0,r*.38);c.font='600 '+(r*.24)+'px "Bricolage"';tracked(c,'KM',0,r*.68,r*.03);
+ c.lineCap='round';c.beginPath();c.moveTo(-r*.72,r*.86);c.lineTo(r*.72,r*.86);c.stroke();c.restore()}
+function drawTex(f){var c=tex.getContext('2d');c.clearRect(0,0,TW,TH);c.textBaseline='alphabetic';c.textAlign='center';
+ function dos(d){c.fillStyle=INK;c.font='700 46px "Bricolage"';c.fillText('Des fruits, du sucre,',d,150);c.fillText('rien d’autre.',d,204);
+  c.font='400 26px "Bricolage"';c.fillText(f.ing[0],d,278);c.fillText(f.ing[1],d,314);
+  c.fillRect(d-66,352,132,2.5);
+  c.font='400 24px "Bricolage"';c.fillText('Bassine n° 0412 · douze pots à la fois',d,402);
+  c.font='500 24px "Bricolage"';c.fillText('À conserver au frais après ouverture.',d,442)}
+ var m=TW/2;c.fillStyle=INK;c.font='600 27px "Bricolage"';tracked(c,'MAISON BRÉVAULT',m,112,7.5);
+  c.fillStyle=f.ink;c.font='condensed 800 208px "Bricolage"';c.fillText(f.Nom,m,318);
+  c.fillStyle=INK;c.font='500 33px "Bricolage"';c.fillText('confiture extra · 250 g',m,388);
+  c.fillRect(m-66,420,132,2.5);
+  c.font='400 25px "Bricolage"';c.fillText('cuite au chaudron de cuivre',m,468);
+ dos(0);dos(TW);                      /* le dos est à cheval sur le raccord */
+ sealBio(c,TW*.75,TH*.5,104);
+ sealKm(c,TW*.25,TH*.5+4,112,'#9A4A1C')}
+
+/* --- projection de l'étiquette sur le cylindre du pot --- */
+function place(){var f=F[cur];setBox(f.g);cv.style.left=(BOX.x/IW*100)+'%';cv.style.top=(BOX.y/IH*100)+'%';cv.style.width=(BOX.w/IW*100)+'%';cv.style.height=(BOX.h/IH*100)+'%';
+ grab.style.left=((f.g.cx-f.g.R-14)/IW*100)+'%';grab.style.width=((f.g.R*2+28)/IW*100)+'%';grab.style.top=(130/IH*100)+'%';grab.style.height=(620/IH*100)+'%';
+ var r=scene.getBoundingClientRect(),k=(r.width/IW)*(window.devicePixelRatio||1);k=Math.max(.6,Math.min(k,3.2));
+ var w=Math.round(BOX.w*k),h=Math.round(BOX.h*k);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}render()}
+function render(){if(!ready)return;var g=F[cur].g,W=cv.width,k=W/BOX.w,i,X,u,th,ct,a,sx,sw,y0,y1;
+ cx.clearRect(0,0,W,cv.height);cx.imageSmoothingQuality='high';
+ for(i=0;i<W;i++){X=BOX.x+(i+.5)/k;u=(X-g.cx)/g.R;if(u<=-.995||u>=.995)continue;th=Math.asin(u);ct=Math.cos(th);
+  a=((th-phi)/TWO)%1;if(a<0)a+=1;sx=((a+.5)%1)*TW;sw=TW/TWO/(g.R*ct)/k;if(sw>40)sw=40;
+  y0=(g.t0+g.ts*ct-BOX.y)*k;y1=(g.b0+g.bs*ct-BOX.y)*k;
+  cx.globalAlpha=Math.min(1,ct*2.6);
+  if(sx+sw<=TW)cx.drawImage(tex,sx,0,sw,TH,i,y0,1,y1-y0);else cx.drawImage(tex,sx-TW<0?0:sx-TW,0,sw,TH,i,y0,1,y1-y0)}
+ cx.globalAlpha=1}
+/* durée fixe : un appareil lent dessine moins d'images, il ne tourne pas plus longtemps */
+function go(t,dur){var from=phi,t0=0;target=t;dur=RM?0:(dur||600);if(raf)cancelAnimationFrame(raf);
+ raf=requestAnimationFrame(function step(now){if(!t0)t0=now;var k=dur?Math.min(1,(now-t0)/dur):1,e=1-Math.pow(1-k,3);phi=from+(target-from)*e;render();if(k<1)raf=requestAnimationFrame(step);else{raf=0;phi=target;back()}})}
+
+/* --- tourner le pot : doigt, souris, flèches, bouton --- */
 var drag=null;
-jar.addEventListener('pointerdown',function(e){preload(cur);drag={x:e.clientX,f:frame};jar.setPointerCapture(e.pointerId)});
-jar.addEventListener('pointermove',function(e){if(!drag)return;show(drag.f+Math.round((e.clientX-drag.x)/22))});
-['pointerup','pointercancel'].forEach(function(n){jar.addEventListener(n,function(){drag=null})});
-jar.addEventListener('pointerenter',function(){preload(cur)});
-jar.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){preload(cur);show(frame-1)}if(e.key==='ArrowRight'){preload(cur);show(frame+1)}});
-$('#turn').onclick=function(){spin(6,700);this.textContent=((frame+6)%12===6)?'Remettre l’étiquette devant':'Retourner le pot'};
-// panier
-function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove('on')},2400)}
-function renderCart(){var n=0,tot=0,h='';F.forEach(function(f){var q=cart[f.id]||0;if(q){n+=q;tot+=q*f.prix;h+='<li><span>'+q+' × confiture de '+f.nom.toLowerCase()+'</span><span>'+eur(q*f.prix)+'</span></li>'}});
+function back(){var n=((phi%TWO)+TWO)%TWO,dos=n>Math.PI/2&&n<Math.PI*1.5,deg=Math.round(n*180/Math.PI)%360,cote=(deg>50&&deg<130)||(deg>230&&deg<310);
+ $('#turn').setAttribute('aria-pressed',dos?'true':'false');$('#turnT').textContent=dos?'Revoir la face':'Retourner le pot';
+ grab.setAttribute('aria-valuenow',deg);grab.setAttribute('aria-valuetext',cote?'Côté du pot : un label':dos?'Dos du pot : la composition':'Face du pot : le nom')}
+grab.addEventListener('pointerdown',function(e){drag={x:e.clientX,p:phi};if(grab.setPointerCapture)grab.setPointerCapture(e.pointerId)});
+grab.addEventListener('pointermove',function(e){if(!drag)return;var r=scene.getBoundingClientRect(),R=F[cur].g.R*r.width/IW;phi=target=drag.p+(e.clientX-drag.x)/R;render()});
+function up(){if(!drag)return;drag=null;back()}
+grab.addEventListener('pointerup',up);grab.addEventListener('pointercancel',up);
+grab.addEventListener('keydown',function(e){var k=e.key,s=Math.PI/8;
+ if(k==='ArrowLeft'||k==='ArrowDown'){e.preventDefault();go(target-s)}
+ else if(k==='ArrowRight'||k==='ArrowUp'){e.preventDefault();go(target+s)}
+ else if(k==='Home'){e.preventDefault();go(Math.round(target/TWO)*TWO)}
+ else if(k==='End'){e.preventDefault();go(Math.floor(target/TWO)*TWO+Math.PI)}});
+$('#turn').addEventListener('click',function(){go((Math.round(target/Math.PI)+1)*Math.PI)});
+
+/* --- textes, prix et couleurs du parfum --- */
+function theme(f){var t=F[f].t;root.style.setProperty('--bg',t.bg);root.style.setProperty('--fg',t.fg);root.style.setProperty('--word',t.word)}
+function texts(){var f=F[cur],ok=f.stock>0,nom=$('#nom');
+ nom.textContent=f.nom;nom.style.setProperty('--k',Math.min(1,6.3/f.nom.length).toFixed(2));$('#de').textContent=f.de;$('#txt').textContent=f.txt;$('#lieu').textContent=f.ou;
+ $('#prix').textContent=eur(f.prix);$('#addP').textContent=' — '+eur(f.prix);
+ $('#ship').textContent=ok?'Il en reste '+f.stock+'. Expédiée sous 48'+NB+'h.':'La saison est passée. Elle revient '+f.retour+'.';
+ $('#buy').classList.toggle('out',!ok);
+ $('#barN').textContent=f.Nom;$('#barAdd').textContent=ok?'Ajouter — '+eur(f.prix):'Épuisée';$('#barAdd').disabled=!ok;
+ grab.setAttribute('aria-label','Tourner le pot de confiture '+f.de+f.nom);
+ $('#etq').textContent='Sur l’étiquette : Maison Brévault, '+f.Nom+', confiture extra, 250 g, cuite au chaudron de cuivre. Au dos : des fruits, du sucre, rien d’autre. '+f.ing.join(' ')+' Bassine n° 0412, douze pots à la fois. À conserver au frais après ouverture. Sur les côtés : les labels bio et circuit court.';
+ all('.fl').forEach(function(b,i){b.setAttribute('aria-pressed',i===cur?'true':'false')});
+ theme(cur)}
+
+/* --- changer de fruit : changer de paysage --- */
+function src(f){return 'img/champ-'+f.id+(SMALL.matches?'-s':'')+'.webp'}
+var front=$('#phA'),rear=$('#phB');
+function show(n,first){var f=F[n];cur=n;texts();
+ if(!SMALL.matches)$('#back').style.backgroundImage='url('+src(f)+')';
+ if(first){if(!front.getAttribute('src'))front.src=src(f);front.alt=f.alt;drawTex(f);place();cv.classList.add('on');return}
+ cv.classList.remove('on');var im=new Image();
+ im.onload=function(){if(cur!==n)return;rear.src=im.src;rear.alt=f.alt;front.alt='';rear.classList.add('on');front.classList.remove('on');var t=front;front=rear;rear=t;
+  setTimeout(function(){if(cur!==n)return;drawTex(f);phi=target=0;back();place();cv.classList.add('on')},RM?0:380)};
+ im.src=src(f)}
+F.forEach(function(f,i){var b=document.createElement('button');b.className='fl';b.type='button';b.setAttribute('aria-pressed',i===0?'true':'false');
+ b.innerHTML='<i style="background-image:url(img/vignette-'+f.id+'.webp)"></i><span>'+f.Nom+'<small>'+f.lieu+'</small></span>';
+ b.addEventListener('click',function(){if(i!==cur)show(i)});$('#flavours').appendChild(b)});
+
+/* --- panier --- */
+var cart={},boxes=0;
+function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove('on')},2600)}
+function renderCart(){var n=0,tot=0,h='';
+ F.forEach(function(f){var q=cart[f.id]||0;if(q){n+=q;tot+=q*f.prix;h+='<li><span>'+q+' × confiture '+f.de+f.nom+'</span><span>'+eur(q*f.prix)+'</span></li>'}});
  if(boxes){n+=boxes;tot+=boxes*21;h+='<li><span>'+boxes+' × coffret de trois pots</span><span>'+eur(boxes*21)+'</span></li>'}
  $('#cartList').innerHTML=h||'<li>Votre panier est vide.</li>';$('#cartN').textContent=n;$('#cartTot').textContent=eur(tot);
  $('#orderNote').textContent=tot&&tot<35?'Encore '+eur(35-tot)+' pour la livraison offerte.':tot?'Livraison offerte.':''}
-function add(){var f=F[cur];if(!f.stock)return;cart[f.id]=(cart[f.id]||0)+1;renderCart();toast('Ajouté : un pot de '+f.nom.toLowerCase()+'.')}
-$('#add').onclick=add;$('#barAdd').onclick=add;
-function drawer(o){var d=$('#drawer');d.classList.toggle('open',o);d.setAttribute('aria-hidden',!o);if(o)$('#cartClose').focus();else $('#cartBtn').focus()}
-$('#cartBtn').onclick=function(){drawer(true)};$('#cartClose').onclick=function(){drawer(false)};
+function add(){var f=F[cur];if(!(f.stock>0))return;cart[f.id]=(cart[f.id]||0)+1;renderCart();toast('Ajouté : un pot '+f.de+f.nom+'.')}
+$('#add').addEventListener('click',add);$('#barAdd').addEventListener('click',add);
+function drawer(o){var d=$('#drawer');if(d.classList.contains('open')===o)return;d.classList.toggle('open',o);d.setAttribute('aria-hidden',o?'false':'true');if(o)$('#cartClose').focus();else $('#cartBtn').focus()}
+$('#cartBtn').addEventListener('click',function(){drawer(true)});$('#cartClose').addEventListener('click',function(){drawer(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')drawer(false)});
-$('#order').onclick=function(){$('#orderNote').textContent='Site de démonstration : la commande s’arrête ici.'};
-$('#notify').addEventListener('submit',function(e){e.preventDefault();this.reset();toast('Démonstration : aucune adresse n’est enregistrée.')});
-// la saison
-(function(){var M=['J','F','M','A','M','J','J','A','S','O','N','D'],now=new Date().getMonth(),h='<div class="months"><span></span>'+M.map(function(m,i){return '<span'+(i===now?' class="now"':'')+'>'+m+'</span>'}).join('')+'<span></span></div>';
- F.forEach(function(f,i){h+='<div class="row"><span class="n">'+f.nom+'</span><span class="bar" style="grid-column:'+(f.mois[0]+2)+'/'+(f.mois[f.mois.length-1]+3)+';background:'+f.t.jam+'"></span>'+(f.stock?'<span class="st">il en reste '+f.stock+'</span>':'<button class="st no" data-f="'+i+'">épuisée, me prévenir</button>')+'</div>'});
- $('#cal').innerHTML=h;var en=F.filter(function(f){return f.mois.indexOf(now)>-1}).map(function(f){return f.nom.toLowerCase()});
- var mois=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'][now];
- $('#calnote').textContent=en.length?'En '+mois+', on cuit : '+en.join(', ')+'.':'En '+mois+', les bassines sont rangées. On vend les pots de l’été jusqu’au dernier.';
- $('#cal').addEventListener('click',function(e){var b=e.target.closest('[data-f]');if(b){pick(+b.dataset.f);$('#haut').scrollIntoView()}})})();
-// le coffret
-var slots=[].slice.call(document.querySelectorAll('.slot')),bjs=[].slice.call(document.querySelectorAll('.bj'));
-function renderBox(){slots.forEach(function(s,i){var f=box[i];s.classList.toggle('full',f!=null);var j=bjs[i];if(f!=null){var u='img/box-'+i+'-'+F[f].id+'.webp';if(j.getAttribute('src')!==u){j.classList.remove('in');j.src=u;j.offsetWidth}j.classList.add('in')}else{j.classList.remove('in')}s.setAttribute('aria-label','Emplacement '+(i+1)+(f!=null?', '+F[f].nom+'. Cliquer pour retirer.':', vide'))});
- var r=3-box.length,b=$('#boxAdd');b.disabled=r>0;b.textContent=r>0?'Encore '+r+' pot'+(r>1?'s':'')+' à choisir':'Ajouter le coffret — 21 €';
- document.querySelectorAll('#pick button').forEach(function(p){p.disabled=r===0||p.dataset.out==='1'})}
-F.forEach(function(f,i){var b=document.createElement('button');b.dataset.out=f.stock?'0':'1';b.innerHTML='<i style="background:'+f.t.jam+'"></i>'+f.nom+'<span>'+(f.stock?'Ajouter':'Épuisée')+'</span>';b.onclick=function(){if(box.length<3){box.push(i);renderBox()}};$('#pick').appendChild(b)});
-slots.forEach(function(s,i){s.onclick=function(){if(box[i]!=null){box.splice(i,1);renderBox()}}});
-$('#boxAdd').onclick=function(){boxes++;box=[];renderBox();renderCart();toast('Ajouté : un coffret de trois pots.')};
-// barre d’achat sur téléphone : visible quand le bouton du haut est sorti de l’écran
+$('#order').addEventListener('click',function(){$('#orderNote').textContent='Site de démonstration : la commande s’arrête ici.'});
+$('#notify').addEventListener('submit',function(e){e.preventDefault();$('#mail').value='';$('#ship').textContent='C’est noté. (Démonstration : rien n’est envoyé ni enregistré.)'});
+
+/* --- la saison --- */
+(function(){var M=['J','F','M','A','M','J','J','A','S','O','N','D'],L=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],now=new Date().getMonth();
+ var h='<div class="months" aria-hidden="true"><span></span>'+M.map(function(m,i){return '<span'+(i===now?' class="now"':'')+'>'+m+'</span>'}).join('')+'<span></span></div>';
+ F.forEach(function(f,i){var a=f.mois[0],b=f.mois[f.mois.length-1];
+  h+='<div class="row"><span class="n">'+f.Nom+'<span class="sr"> : cuite de '+L[a]+' à '+L[b]+'</span></span><span class="mo" style="grid-column:'+(a+2)+'/'+(b+3)+';background:'+f.t.jam+'"></span>'+(f.stock?'<span class="st">il en reste '+f.stock+'</span>':'<button class="st no" type="button" data-f="'+i+'">épuisée, me prévenir</button>')+'</div>'});
+ $('#cal').innerHTML=h;
+ var en=F.filter(function(f){return f.mois.indexOf(now)>-1}).map(function(f){return f.nom});
+ $('#calnote').textContent=en.length?'En '+L[now]+', on cuit : '+en.join(', ')+'.':'En '+L[now]+', les bassines sont rangées. On vend les pots de l’été jusqu’au dernier.';
+ $('#cal').addEventListener('click',function(e){var b=e.target.closest('[data-f]');if(!b)return;show(+b.dataset.f);$('#haut').scrollIntoView();setTimeout(function(){$('#mail').focus({preventScroll:true})},RM?0:700)})})();
+
+/* --- le coffret : trois pots tombent dans la boîte --- */
+var slots=all('.slot'),bjs=all('.bj'),box=[];
+function renderBox(){slots.forEach(function(s,i){var f=box[i],j=bjs[i];s.classList.toggle('full',f!=null);
+  if(f!=null){var u='img/coffret-'+i+'-'+F[f].id+'.webp';if(j.getAttribute('src')!==u){j.classList.remove('in');j.src=u;j.offsetWidth}j.classList.add('in')}else{j.classList.remove('in')}
+  s.setAttribute('aria-label','Emplacement '+(i+1)+(f!=null?' : confiture '+F[f].de+F[f].nom+'. Activer pour la retirer.':', vide. Activer pour choisir une confiture.'))});
+ var r=3-box.length,b=$('#boxAdd');b.disabled=r>0;b.textContent=r>0?'Encore '+r+' pot'+(r>1?'s':'')+' à choisir':'Ajouter le coffret — 21'+NB+'€';
+ all('#pick button').forEach(function(p){p.disabled=r===0||p.dataset.out==='1'})}
+F.forEach(function(f,i){var b=document.createElement('button');b.type='button';b.dataset.out=f.stock?'0':'1';
+ b.innerHTML='<i style="background:'+f.t.jam+'"></i>'+f.Nom+'<span>'+(f.stock?'Ajouter':'Épuisée')+'</span>';
+ b.addEventListener('click',function(){if(box.length<3){box.push(i);renderBox()}});$('#pick').appendChild(b)});
+slots.forEach(function(s,i){s.addEventListener('click',function(){if(box[i]!=null){box.splice(i,1);renderBox()}else{var p=$('#pick button:not(:disabled)');if(p)p.focus()}})});
+$('#boxAdd').addEventListener('click',function(){boxes++;box=[];renderBox();renderCart();toast('Ajouté : un coffret de trois pots.')});
+
+/* --- barre d'achat sur téléphone : visible quand le bouton du haut est sorti de l'écran --- */
 if('IntersectionObserver' in window){new IntersectionObserver(function(en){$('#bar').classList.toggle('on',!en[0].isIntersecting)}).observe($('#buy'))}
-addEventListener('resize',fit);
-theme(0);fit();texts();renderCart();renderBox();
-// un seul mouvement d’entrée : le pot fait un tour
-addEventListener('load',function(){setTimeout(function(){spin(12,1500)},500)});
+
+/* --- départ : un seul mouvement d'entrée, l'étiquette vient se placer de face --- */
+/* le zoom lent s'arrête hors de l'écran, et ne démarre pas sur un appareil modeste */
+var MODESTE=(navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2);
+function start(){ready=true;show(0,true);renderCart();renderBox();if(RM)return;if(MODESTE)return;phi=-1.15;render();go(0,900);scene.classList.add('live');
+ if('IntersectionObserver' in window)new IntersectionObserver(function(en){scene.style.animationPlayState=en[0].isIntersecting?'running':'paused'}).observe($('#haut'))}
+if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load('800 60px "Bricolage"'),document.fonts.load('condensed 800 60px "Bricolage"'),document.fonts.load('400 20px "Bricolage"'),document.fonts.load('600 20px "Bricolage"')]).then(start,start)}else start();
+window.addEventListener('resize',place);
+window.__pot={phi:function(){return phi},go:go,set:function(p){phi=target=p;render();back()},show:show,tex:function(i){drawTex(F[i]);var u=tex.toDataURL('image/png');drawTex(F[cur]);return u}};
 })();
 </script>
-<dialog class="hp" id="hp" aria-labelledby="hpT"><form method="dialog"><button class="hpx">Fermer</button></form><div class="hpi"><p class="hpk">Note de Haut Parage, qui a conçu cette démonstration</p><h2 id="hpT">Pourquoi ce site est fait ainsi</h2><p class="hpo"><b>L’objectif&nbsp;:</b> vendre des pots en ligne dès le premier écran, et faire revenir le client à chaque saison.</p><ul><li><b>Le pot au centre, à faire tourner.</b>On lit l’étiquette, puis la composition au dos, comme on le ferait en boutique.</li><li><b>Une couleur et de vrais fruits par parfum.</b>Derrière le pot, les fruits disent le goût avant le texte. Changer de parfum change toute la page.</li><li><b>Le prix dans le bouton.</b>Ajouter au panier se fait sans faire défiler, avec le stock et le délai d’expédition écrits dessous.</li><li><b>La fabrication en trois gestes.</b>On voit la confiture se faire, de la fraise équeutée à la mise en pot. Le geste rassure plus qu’un adjectif.</li><li><b>La famille à la fin.</b>Une photo, quatre dates&nbsp;: on achète plus volontiers à des gens qu’à une marque.</li></ul><p class="hpn">Chaque site part de son objectif, puis du métier. Rien n’est repris d’un client à l’autre.</p><p class="hpn hpa"><a href="../">Voir les trois autres démonstrations</a><a href="https://www.hautparage.fr/">Aller sur hautparage.fr</a></p></div></dialog><script>(function(){var d=document.getElementById('hp'),b=document.getElementById('hpB');if(!d||!b)return;b.addEventListener('click',function(e){e.stopPropagation();if(d.showModal)d.showModal();else d.setAttribute('open','')});d.addEventListener('click',function(e){if(e.target===d)d.close()})})();</script>
+<dialog class="hp" id="hp" aria-labelledby="hpT"><form method="dialog"><button class="hpx">Fermer</button></form><div class="hpi"><p class="hpk">Note de Haut Parage, qui a conçu cette démonstration</p><h2 id="hpT">Pourquoi ce site est fait ainsi</h2><p class="hpo"><b>L’objectif&nbsp;:</b> vendre des pots en ligne dès le premier écran, et faire revenir le client à chaque saison.</p><ul><li><b>Le pot là où pousse le fruit.</b>Chaque parfum a sa photo&nbsp;: le champ de fraisiers, le verger, le chemin aux mûres, le potager. On voit d’où vient la confiture avant de lire un mot.</li><li><b>Une étiquette imprimée par le site.</b>Le pot se tourne au doigt, à la souris ou aux flèches&nbsp;: le nom devant, la composition au dos, comme en boutique. Changer un texte ne demande pas de refaire la photo.</li><li><b>Le prix, le bouton et les labels sur un même carton.</b>Ajouter au panier se fait sans faire défiler, avec le stock et le délai d’expédition dessous. Le bouton a la couleur du couvercle.</li><li><b>Le coffret se compose sur la table de l’atelier.</b>Les trois pots tombent dans une vraie boîte&nbsp;: on voit le cadeau avant de le commander.</li><li><b>La fabrication en trois gestes.</b>On voit la confiture se faire, de la fraise équeutée à la mise en pot. Le geste rassure plus qu’un adjectif.</li><li><b>La famille à la fin.</b>Une photo, quatre dates&nbsp;: on achète plus volontiers à des gens qu’à une marque.</li></ul><p class="hpn">Chaque site part de son objectif, puis du métier. Rien n’est repris d’un client à l’autre.</p><p class="hpn hpa"><a href="../">Voir les trois autres démonstrations</a><a href="https://www.hautparage.fr/">Aller sur hautparage.fr</a></p></div></dialog><script>(function(){var d=document.getElementById('hp'),b=document.getElementById('hpB');if(!d||!b)return;b.addEventListener('click',function(e){e.stopPropagation();if(d.showModal)d.showModal();else d.setAttribute('open','')});d.addEventListener('click',function(e){if(e.target===d)d.close()})})();</script>
 </body>
 </html>

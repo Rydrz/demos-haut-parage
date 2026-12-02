@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Quatre sites de démonstration — Haut Parage</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Archivo";src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#E9EEEA;--ink:#0F1512;--green:#0B6B43;--gold:#F4C20D;--pale:#FDF6D8;--t2:#2E3B34;--t3:#45554C;--rule:#B9C4BC}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:18px;line-height:1.5}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:4px;border-radius:4px}
+.w{width:min(1180px,100% - 40px);margin-inline:auto}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;font-size:21px;letter-spacing:-.02em}
+.brand svg{width:26px;height:auto;display:block}
+.top a.site{font-weight:600;font-size:16px;text-underline-offset:4px}
+h1{font-weight:800;font-size:clamp(38px,6.6vw,84px);line-height:1;letter-spacing:-.03em;margin:clamp(28px,5vw,64px) 0 0;max-width:13.5em;text-wrap:balance}
+.lead{margin:24px 0 0;max-width:58ch;color:var(--t2);font-size:clamp(18px,1.5vw,21px)}
+ul.grid{list-style:none;margin:clamp(40px,6vw,80px) 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:clamp(44px,6vw,72px) clamp(28px,4vw,56px)}
+@media (min-width:860px){ul.grid{grid-template-columns:1fr 1fr}}
+.card{display:block;text-decoration:none}
+.frame{display:block;border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:#fff;box-shadow:10px 10px 0 var(--ink);transition:transform .14s ease-out,box-shadow .14s ease-out}
+.bar{display:flex;gap:6px;align-items:center;height:30px;padding:0 12px;border-bottom:2px solid var(--ink);background:#fff}
+.bar i{width:9px;height:9px;border-radius:50%;border:2px solid var(--ink)}
+.frame img{display:block;width:100%;height:auto;aspect-ratio:1120/700;object-fit:cover;object-position:top}
+.card:hover .frame,.card:focus-visible .frame{transform:translate(4px,4px);box-shadow:6px 6px 0 var(--ink)}
+.name{font-weight:800;font-size:clamp(28px,3.2vw,40px);line-height:1.05;letter-spacing:-.03em;margin:32px 0 0;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:transparent}
+.card:hover .name,.card:focus-visible .name{text-decoration-color:var(--ink)}
+.goal{margin:10px 0 0;color:var(--t2);max-width:46ch}
+.goal b{font-weight:600;color:var(--ink)}
+.ask{margin-top:clamp(64px,9vw,120px);background:var(--pale);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.ask .w{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,48px);align-items:center;padding:clamp(36px,6vw,64px) 0}
+.ask svg{width:clamp(64px,9vw,104px);height:auto;display:block}
+.ask h2{font-weight:800;font-size:clamp(28px,4vw,48px);line-height:1;letter-spacing:-.03em;margin:0;max-width:16em;text-wrap:balance}
+.ask p{margin:14px 0 0;color:var(--t2);max-width:52ch}
+.btn{display:inline-block;margin-top:24px;background:var(--green);color:#fff;font-weight:600;text-decoration:none;padding:14px 22px;border:2px solid var(--ink);border-radius:10px;box-shadow:6px 6px 0 var(--ink);transition:transform .14s ease-out,box-shadow .14s ease-out}
+.btn:hover,.btn:focus-visible{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--ink)}
+footer{padding:28px 0 44px;color:var(--t3);font-size:16px}
+footer p{margin:0;max-width:74ch}
+@media (max-width:600px){.w{width:calc(100% - 32px)}.frame{box-shadow:6px 6px 0 var(--ink)}.card:hover .frame,.card:focus-visible .frame{transform:translate(2px,2px);box-shadow:4px 4px 0 var(--ink)}.name{margin-top:24px}.ask .w{grid-template-columns:1fr}.top a.site{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.frame,.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="w"><header class="top"><a class="brand" href="https://www.hautparage.fr/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 125" role="img" aria-label="Blason de Haut Parage : d'or, au chevron haussé de sable">
+<path d="M5 5H95V62C95 91 72 111 50 120C28 111 5 91 5 62Z" fill="#F4C20D" stroke="#0F1512" stroke-width="6"/>
+<path d="M5 60L50 18L95 60V84L50 42L5 84Z" fill="#0F1512"/>
+</svg>Haut Parage</a><a class="site" href="https://www.hautparage.fr/">hautparage.fr</a></header>
+<main>
+<h1>Quatre métiers, quatre sites qui ne se ressemblent pas.</h1>
+<p class="lead">Chaque site part de l’objectif de l’entreprise, puis de son métier. Ces quatre entreprises sont inventées et leurs photos sont générées par IA&nbsp;: elles servent à montrer la méthode.</p>
+<ul class="grid">
+<li><a class="card" href="la-sarmoise/">
+<span class="frame"><span class="bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/la-sarmoise.webp" width="1120" height="700" alt="Premier écran du site de démonstration La Sarmoise : une maison de pierre au matin, avec la barre de réservation."></span>
+<h2 class="name">La Sarmoise</h2><p class="goal"><b>Maison d’hôtes.</b> Son objectif&nbsp;: des réservations en direct, sans commission de plateforme.</p></a></li>
+<li><a class="card" href="maison-brevault/">
+<span class="frame"><span class="bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/maison-brevault.webp" width="1120" height="700" alt="Premier écran du site de démonstration Maison Brévault : un pot de confiture de fraise sur fond rouge, avec le bouton d’achat."></span>
+<h2 class="name">Maison Brévault</h2><p class="goal"><b>Boutique en ligne.</b> Son objectif&nbsp;: vendre des pots en ligne dès le premier écran, et faire revenir le client à chaque saison.</p></a></li>
+<li><a class="card" href="cap-clair/">
+<span class="frame"><span class="bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/cap-clair.webp" width="1120" height="700" alt="Premier écran du site de démonstration Cap Clair : une question posée au visiteur, sur un paysage de brume." loading="lazy"></span>
+<h2 class="name">Cap Clair</h2><p class="goal"><b>Coach.</b> Son objectif&nbsp;: obtenir des prises de rendez-vous pour un premier échange, de la part de personnes qui hésitent encore.</p></a></li>
+<li><a class="card" href="atelier-ormeval/">
+<span class="frame"><span class="bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/atelier-ormeval.webp" width="1120" height="700" alt="Premier écran du site de démonstration Atelier Ormeval : trois grands mots qui servent de menu sur un fond de plan bleu, et une photo d’escalier." loading="lazy"></span>
+<h2 class="name">Atelier Ormeval</h2><p class="goal"><b>Menuiserie.</b> Son objectif&nbsp;: recevoir des demandes de devis déjà cadrées, de la part de gens qui savent ce qu’ils veulent faire fabriquer.</p></a></li>
+</ul>
+</main></div>
+<section class="ask"><div class="w"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 125" role="img" aria-label="Blason de Haut Parage : d'or, au chevron haussé de sable">
+<path d="M5 5H95V62C95 91 72 111 50 120C28 111 5 91 5 62Z" fill="#F4C20D" stroke="#0F1512" stroke-width="6"/>
+<path d="M5 60L50 18L95 60V84L50 42L5 84Z" fill="#0F1512"/>
+</svg><div><h2>Et votre site, il part de quel objectif&nbsp;?</h2><p>Tout commence par une demande de maquette, sur le site de Haut&nbsp;Parage.</p><a class="btn" href="https://www.hautparage.fr/">Demander une maquette</a></div></div></section>
+<div class="w"><footer><p>Démonstrations conçues par Haut Parage. Entreprises inventées, photos générées par IA. Rien n’est vendu, réservé ni envoyé depuis ces pages.</p></footer></div>
+</body>
+</html>

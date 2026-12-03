@@ -194,6 +194,13 @@ footer p{margin:0}
 .acts a:not([class]){display:inline-block;padding-block:9px;margin-block:-9px}
 @media (max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:370px){.door{font-size:11.5vw}}
+.map{margin:22px 0 0}
+.map svg{display:block;width:100%;height:auto;border:2px solid var(--ink);font-family:inherit}
+.map figcaption{font-size:15px;margin-top:8px}
+.f.more{display:block;margin:0 0 18px}\n.f.more textarea,.f.more input{display:block;margin-top:6px}
+.f.more span{font-weight:400}\n.surm{margin:-4px 0 12px;font-size:16px}\n.exs{margin:0 0 10px;font-size:16px;font-weight:600}
+.f textarea{font:inherit;font-weight:400;border:2px solid var(--ink);background:#fff;padding:12px 14px;color:inherit;border-radius:0;resize:vertical}
+.f input[type=file]{padding:9px 10px;font-size:15px;min-height:48px;width:100%;min-width:0;box-sizing:border-box}\n.f textarea{width:100%;box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -208,14 +215,14 @@ footer p{margin:0}
       <a class="tel" href="tel:+33261910000">02 61 91 00 00</a>
     </div>
     <nav aria-label="Nos trois métiers">
-      <ul class="doors" id="doors">
+      <p class="exs">Trois exemples d’ouvrages. Le vôtre se dessine pour vous.</p><ul class="doors" id="doors">
         <li data-k="escalier"><a class="door" href="#escaliers">Escaliers</a><span>Droits, quart tournant, refaits dans l’existant.</span></li>
         <li data-k="placard"><a class="door" href="#placards">Placards</a><span>Sous pente, sous escalier, du sol au plafond.</span></li>
         <li data-k="agencement"><a class="door" href="#agencements">Agencements</a><span>Bibliothèques, banquettes, boutiques.</span></li>
       </ul>
     </nav>
     <div>
-      <p class="lead">Dessiné à vos cotes, fabriqué à l’atelier, posé chez vous. Vous voyez le plan coté avant qu’on coupe une planche.</p>
+      <p class="lead">Trois exemples : chaque ouvrage est unique, dessiné à vos cotes et à votre goût, fabriqué à l’atelier, posé chez vous. Vous voyez le plan coté avant qu’on coupe une planche.</p>
       <div class="acts"><a class="btn" href="#devis">Demander un devis</a><a href="#plan">Voir comment on travaille</a></div>
     </div>
   </div>
@@ -286,17 +293,17 @@ footer p{margin:0}
 
 <section id="devis">
   <div class="wrap">
-    <h2>Un devis en trois questions.</h2>
-    <p class="intro">Réponse en deux jours ouvrés, par la personne qui fabriquera.</p>
+    <h2>Votre devis commence par trois questions.</h2>
+    <p class="intro">Nous vous rappelons sous deux jours ouvrés pour convenir de la prise de cotes, gratuite. Le devis suit, chiffré sur vos mesures, avec son plan 3D.</p>
     <div class="quote">
       <form id="form" novalidate>
-        <fieldset><legend><i>1</i>Quel projet ?</legend><div class="ch">
-          <label><input type="radio" name="p" value="un escalier" checked><span>Un escalier</span></label><label><input type="radio" name="p" value="des placards"><span>Des placards</span></label><label><input type="radio" name="p" value="un agencement"><span>Un agencement</span></label><label><input type="radio" name="p" value="un autre projet"><span>Autre chose</span></label></div></fieldset>
+        <fieldset><legend><i>1</i>Quel projet ?</legend><p class="surm">Ce sont des exemples : chaque ouvrage se dessine pour votre lieu, votre bois, votre budget.</p><div class="ch">
+          <label><input type="radio" name="p" value="un escalier" checked><span>Un escalier</span></label><label><input type="radio" name="p" value="des placards"><span>Des placards</span></label><label><input type="radio" name="p" value="un agencement"><span>Un agencement</span></label><label><input type="radio" name="p" value="un autre projet"><span>Autre ouvrage sur mesure</span></label></div></fieldset>
         <fieldset><legend><i>2</i>Où ?</legend><label class="f" style="max-width:220px">Code postal<input type="text" inputmode="numeric" maxlength="5" id="cp" autocomplete="postal-code"></label></fieldset>
         <fieldset><legend><i>3</i>Pour quand ?</legend><div class="ch">
           <label><input type="radio" name="q" value="dès que possible" checked><span>Dès que possible</span></label><label><input type="radio" name="q" value="dans trois mois"><span>Dans trois mois</span></label><label><input type="radio" name="q" value="plus tard"><span>Plus tard, je me renseigne</span></label></div></fieldset>
-        <div class="row"><label class="f">Votre nom<input type="text" id="nm" autocomplete="name"></label><label class="f">Téléphone ou e-mail<input type="text" id="ct"></label></div>
-        <p style="margin:22px 0 0"><button class="btn">Recevoir mon devis <span class="jj">en deux jours</span></button></p>
+        <label class="f more">Votre projet en quelques mots <span>(facultatif)</span><textarea id="pj" rows="3" placeholder="Dimensions approximatives, essence de bois, contraintes du lieu…"></textarea></label><label class="f more">Photos du lieu ou plan <span>(facultatif)</span><input type="file" id="ph" accept="image/*,.pdf" multiple></label><div class="row"><label class="f">Votre nom<input type="text" id="nm" autocomplete="name"></label><label class="f">Téléphone ou e-mail<input type="text" id="ct"></label></div>
+        <p style="margin:22px 0 0"><button class="btn">Être rappelé <span class="jj">sous deux jours</span></button></p>
         <p class="note" id="note" role="status"></p>
       </form>
       <aside class="trust">
@@ -307,7 +314,7 @@ footer p{margin:0}
           <li><b>L’assurance décennale</b>Attestation jointe à chaque devis.</li>
           <li><b>Le réglage à un mois</b>Compris dans le prix.</li>
         </ul>
-        <div class="zone"><span>60 km autour<br>de l’atelier</span></div>
+        <figure class="map"><svg viewBox="0 0 320 300" role="img" aria-label="Carte dessinée : un cercle de 60 km autour de l’atelier, à Rennes, qui passe par Vitré, Fougères, Dinan, Ploërmel, Redon et Châteaubriant."><rect width="320" height="300" fill="#EEF0E8"/><path d="M0 0h70l-22 46 18 40-30 30-36-8z" fill="#DCE8D2"/><path d="M250 190l44-16 26 22v60l-52 6-26-34z" fill="#DCE8D2"/><path d="M96 20l40-10 18 26-30 22-30-12z" fill="#DCE8D2"/><path d="M320 138c-34 6-58 10-86 14-30 4-50-8-74-2-26 6-38 30-50 56-10 22-16 38-22 52" fill="none" stroke="#A9CBE8" stroke-width="5" stroke-linecap="round"/><g fill="none" stroke="#C9CCC4" stroke-width="7" stroke-linecap="round"><path d="M160 150L320 158"/><path d="M160 150L168 0"/><path d="M160 150L176 300"/><path d="M160 150L0 118"/><path d="M160 150L0 232"/><path d="M160 150L290 0"/></g><g fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round"><path d="M160 150L320 158"/><path d="M160 150L168 0"/><path d="M160 150L176 300"/><path d="M160 150L0 118"/><path d="M160 150L0 232"/><path d="M160 150L290 0"/></g><circle cx="160" cy="150" r="17" fill="none" stroke="#fff" stroke-width="4"/><path d="M146 141l12-9 16 3 8 12-6 14-16 5-13-8z" fill="#D5D3CC"/><g fill="#6F6E69"><circle cx="232" cy="155" r="3"/><circle cx="231" cy="91" r="3"/><circle cx="156" cy="78" r="2.4"/><circle cx="86" cy="86" r="3"/><circle cx="50" cy="170" r="3"/><circle cx="96" cy="250" r="3"/><circle cx="204" cy="250" r="3"/><circle cx="188" cy="186" r="2.4"/></g><g font-size="10.5" font-weight="600" fill="#3A3935"><text x="238" y="169">Vitré</text><text x="238" y="84">Fougères</text><text x="162" y="74">Combourg</text><text x="48" y="76">Dinan</text><text x="24" y="192">Ploërmel</text><text x="68" y="266">Redon</text><text x="211" y="246">Châteaubriant</text><text x="194" y="198">Janzé</text></g><circle cx="160" cy="150" r="120" fill="rgba(216,52,42,.07)" stroke="#1B1A17" stroke-width="2" stroke-dasharray="6 5"/><path d="M160 150l-9-22a9.5 9.5 0 1118 0z" fill="#D8342A" stroke="#fff" stroke-width="1.6"/><circle cx="160" cy="124.500" r="3.4" fill="#fff"/><text x="160" y="168" text-anchor="middle" font-size="13" font-weight="800" fill="#1B1A17" stroke="#EEF0E8" stroke-width="3" paint-order="stroke">Rennes</text><path d="M160 284h120" stroke="#1B1A17" stroke-width="2"/><path d="M160 279v10M280 279v10" stroke="#1B1A17" stroke-width="2"/><text x="220" y="278" text-anchor="middle" font-size="10" font-weight="700" fill="#1B1A17">60 km</text></svg><figcaption><b>60 km autour de l’atelier.</b> Carte dessinée pour la démonstration.</figcaption></figure>
       </aside>
     </div>
   </div>
@@ -317,7 +324,7 @@ footer p{margin:0}
   <p><b>Atelier Ormeval</b><br>Ouvert du lundi au vendredi, 8 h – 18 h<br>02 61 91 00 00</p>
   <p>Entreprise, projets, prix et numéro inventés pour la démonstration.<br>Site d’exemple conçu par Haut Parage.</p>
 </footer>
-<nav class="dock" id="dock" aria-label="Devis et téléphone"><a href="#devis">Devis <span class="jj">en deux jours</span></a><a href="tel:+33261910000">02 61 91 00 00</a></nav>
+<nav class="dock" id="dock" aria-label="Devis et téléphone"><a href="#devis">Devis : rappel <span class="jj">sous deux jours</span></a><a href="tel:+33261910000">02 61 91 00 00</a></nav>
 
 <script>
 /* le délai devient une date : deux jours ouvrés à partir d’aujourd’hui */
@@ -348,7 +355,7 @@ addEventListener('scroll',function(){if(!busy){busy=true;requestAnimationFrame(t
 // le devis
 $('#form').addEventListener('submit',function(e){e.preventDefault();var p=(document.querySelector('input[name=p]:checked')||{}).value,q=(document.querySelector('input[name=q]:checked')||{}).value,cp=$('#cp').value.trim();
  if(!/^\d{5}$/.test(cp)){$('#note').textContent='Indiquez un code postal à cinq chiffres : il nous dit si nous pouvons poser chez vous.';$('#cp').focus();return}
- $('#note').textContent='Démonstration : sur un vrai site, votre demande pour '+p+' ('+cp+', '+q+') partirait à l’atelier. Ici, rien n’est envoyé.'});
+ $('#note').textContent='Démonstration : sur un vrai site, votre demande pour '+p+' ('+cp+', '+q+') partirait à l’atelier, qui vous rappellerait pour la prise de cotes. Ici, rien n’est envoyé.'});
 // le bouton de devis reste à portée après le premier écran
 if('IntersectionObserver' in window){var seen={haut:true,devis:false},dock=$('#dock'),io=new IntersectionObserver(function(en){en.forEach(function(e){seen[e.target.id]=e.isIntersecting});dock.classList.toggle('on',!seen.haut&&!seen.devis)});io.observe($('#haut'));io.observe($('#devis'))}
 })();

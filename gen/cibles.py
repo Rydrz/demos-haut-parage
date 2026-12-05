@@ -3,7 +3,7 @@
 2. zoom à 200 % (fenêtre de 1280 px vue à 640 px) et largeur de 320 px : pas de défilement horizontal.
 Usage : python3 gen/cibles.py http://localhost:8765/
 """
-import json
+import json, os
 import sys
 from playwright.sync_api import sync_playwright
 from PIL import Image
@@ -56,7 +56,7 @@ def main():
     res = {}
     vignettes = []
     with sync_playwright() as p:
-        b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--lang=fr-FR"])
+        b = p.chromium.launch(executable_path=os.environ.get("CHROME") or None, args=["--lang=fr-FR"])
         for nom, chemin in PAGES:
             url = BASE + chemin
             r = {}
@@ -80,7 +80,7 @@ def main():
                 pg.goto(url, wait_until="networkidle")
                 pg.wait_for_timeout(600)
                 r[etiquette] = pg.evaluate(JS_LARGEUR)
-                f = f"/home/claude/demos/gen/_cib_{nom}_{etiquette}.png"
+                f = f"gen/_cib_{nom}_{etiquette}.png"
                 pg.screenshot(path=f)
                 vignettes.append((nom, etiquette, f))
                 ctx.close()
@@ -104,8 +104,8 @@ def main():
         for im in ims:
             planche.paste(im, (x, 12))
             x += im.width + 12
-        planche.save(f"/home/claude/demos/gen/_cib_planche_{etiquette}.jpg", quality=80)
-    json.dump(res, open("/home/claude/demos/gen/_cibles.json", "w"), ensure_ascii=False, indent=1)
+        planche.save(f"gen/_cib_planche_{etiquette}.jpg", quality=80)
+    json.dump(res, open("gen/_cibles.json", "w"), ensure_ascii=False, indent=1)
 
 
 main()

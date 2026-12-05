@@ -7,7 +7,9 @@ import os, re, shutil, sys, json
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from avis import AVIS
 from audit import AUDIT, MENTIONS
-ROOT='/home/claude/demos'; OUT=ROOT+'/site'
+from telephone import TEL
+import typo
+ROOT=os.environ.get('DEMOS_ROOT',os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); OUT=ROOT+'/site'
 HP='https://www.hautparage.fr/'
 DOMAIN='demos.hautparage.fr'
 DEMOS=[
@@ -30,7 +32,7 @@ DEMOS=[
 ]
 FONTS={'archivo':'Archivo','besley':'Besley','bricolage-grotesque':'Bricolage Grotesque','hanken-grotesk':'Hanken Grotesk',
        'instrument-sans':'Instrument Sans','newsreader':'Newsreader','public-sans':'Public Sans','gloock':'Gloock'}
-BLASON=open('/home/claude/webflow/blason-haut-parage.svg',encoding='utf-8').read()
+BLASON=open(os.path.join(ROOT,'gen','blason-haut-parage.svg'),encoding='utf-8').read()
 
 # ---- correctifs du 03/12/2026 : zones tactiles (44 px) et largeur de 320 px ----
 FIXC='\n/* zones tactiles et petits ecrans */\n.hpb{display:inline-block;padding-block:13px;margin-block:-13px}\n'
@@ -85,10 +87,13 @@ def demos():
                 mm=re.findall(re.escape(a).replace('\\ ','[ \u00a0\u202f]'),h); assert len(mm)==1,(len(mm),a[:70]); a=mm[0]
             h=once(h,a,b)
         css+=AUDIT[d['slug']][1]
+        for a,b in TEL.get(d['slug'],([],''))[0]: h=once(h,a,b)
+        css+=TEL.get(d['slug'],([],''))[1]
         i=h.index('</style>'); h=h[:i]+css+h[i:]
+        h=typo.html(h)
         open(p,'w',encoding='utf-8').write(h)
         print('ok',d['slug'],len(h))
-    os.makedirs(OUT+'/mentions',exist_ok=True); open(OUT+'/mentions/index.html','w',encoding='utf-8').write(MENTIONS)
+    os.makedirs(OUT+'/mentions',exist_ok=True); open(OUT+'/mentions/index.html','w',encoding='utf-8').write(typo.html(MENTIONS))
     open(OUT+'/favicon.svg','w',encoding='utf-8').write(BLASON)
     open(OUT+'/CNAME','w').write(DOMAIN+'\n')
     open(OUT+'/.nojekyll','w').write('')
@@ -189,7 +194,7 @@ footer p{margin:0;max-width:74ch}
 </html>
 '''
     i=html.index('</style>'); html=html[:i]+FIXI+html[i:]
-    open(OUT+'/index.html','w',encoding='utf-8').write(html)
+    open(OUT+'/index.html','w',encoding='utf-8').write(typo.html(html))
     e404='''<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -210,7 +215,7 @@ p{margin:24px 0 0;max-width:58ch;color:var(--t2)}
 </body>
 </html>
 '''
-    open(OUT+'/404.html','w',encoding='utf-8').write(e404)
+    open(OUT+'/404.html','w',encoding='utf-8').write(typo.html(e404))
     print('index ok',len(html))
 
 def shots():

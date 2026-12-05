@@ -8,4 +8,4 @@ Branche `sources` : ce qu'il faut pour régénérer les quatre démos publiées 
 - `gen/cibles.py` : contrôle des zones à toucher, de la largeur de 320 px et du zoom à 200 %.
 - `gen/src` et les images à la racine de `gen` : images d'origine, générées par IA et signalées comme telles sur les sites.
 
-Le chemin `ROOT` en haut de `gen/site.py` est à adapter au dossier où la branche est extraite. Pour publier : copier le contenu de `site/` dans la branche `gh-pages`, seulement après le mot « pousse » de Corentin.
+`gen/site.py` trouve seul le dossier de la branche (ou `DEMOS_ROOT`) ; faire d'abord `npm install` pour les polices. `gen/telephone.py` : correctifs pour téléphone (grille des créneaux de Cap Clair, 05/12/2026). `gen/typo.py` : espaces insécables du français sur le texte visible (05/12/2026). Contrôle : `CHROME=<chemin de Chromium> python3 gen/cibles.py http://localhost:8765/` avec `site/` servi sur ce port. Pour publier : copier le contenu de `site/` dans la branche `gh-pages`, seulement après le mot « pousse » de Corentin.

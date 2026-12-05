@@ -21,7 +21,9 @@ def html(h):
     out = []
     for part in re.split(r'(<script\b.*?</script>|<style\b.*?</style>|<[^>]+>)', h, flags=re.S):
         if part.startswith('<script'):
-            part = re.sub(r"'(?:[^'\\\n]|\\.)*'", lambda m: texte(m.group(0)), part)
+            # une chaîne qui ressemble à du code (police de canvas, CSS, sélecteur) n'est pas du texte
+            code = re.compile(r'\d(px|em|rem|vw|vh)\b|[{}]|^\s*$|\bserif\b|\bsans-serif\b')
+            part = re.sub(r"'(?:[^'\\\n]|\\.)*'", lambda m: m.group(0) if code.search(m.group(0)[1:-1]) else texte(m.group(0)), part)
             part = part.replace("+' '+M[", "+'\\u00a0'+M[")   # « 7 décembre » écrit par le script
         elif not part.startswith('<'):
             part = texte(part)

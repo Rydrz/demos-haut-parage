@@ -205,6 +205,21 @@ footer p{margin:0}
 .f textarea{font:inherit;font-weight:400;border:2px solid var(--ink);background:#fff;padding:12px 14px;color:inherit;border-radius:0;resize:vertical}
 .f input[type=file]{padding:9px 10px;font-size:15px;min-height:48px;width:100%;min-width:0;box-sizing:border-box}
 .f textarea{width:100%;box-sizing:border-box}
+
+/* avis d'exemple */
+.recs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:2px solid var(--ink);background:#fff}
+.rec{padding:24px 24px 20px;display:flex;flex-direction:column}
+.rec+.rec{border-left:2px solid var(--ink)}
+.rec .rh{border-bottom:2px dashed var(--ink);padding-bottom:12px;margin-bottom:14px}
+.rec .rh b{display:block;font-family:"Besley",serif;font-weight:800;font-size:22px;line-height:1.1}
+.rec .rh span{display:block;font-size:14px;margin-top:6px}
+.rec p{margin:0 0 16px;flex:1}
+.rec .rf{font-weight:700;font-size:15px}
+.rec .st{display:block;color:var(--red);letter-spacing:2px;font-weight:400}.rec .st i{font-style:normal;opacity:.3}
+.avnote{margin-top:16px;font-size:14px}
+.trust li a{color:inherit}
+@media (max-width:900px){.dock{left:12px;right:30px}.dock a{white-space:nowrap;font-size:15px;padding:12px 10px}.dock a:first-child{flex:1}}
+@media (max-width:900px){.recs{grid-template-columns:1fr}.rec+.rec{border-left:0;border-top:2px solid var(--ink)}}
 </style>
 </head>
 <body>
@@ -281,6 +296,19 @@ footer p{margin:0}
   </div>
 </section>
 
+<section id="avis" aria-labelledby="avisT">
+  <div class="wrap">
+    <h2 id="avisT">À la réception du chantier.</h2>
+    <p class="intro" style="margin-bottom:40px">Ce que nos clients ont écrit, ouvrage par ouvrage : <b>4,9 sur 5</b> sur 38 avis.</p>
+    <div class="recs">
+      <article class="rec"><div class="rh"><b>Escalier quart tournant, chêne</b><span>Saint-Grégoire · 9 km de l’atelier · mars</span></div><p>Le plan 3D, c’était exactement l’escalier posé, au centimètre. Un mois après, ils sont revenus régler une marche qui grinçait, sans qu’on ait à le demander.</p><div class="rf"><span class="st" aria-label="5 sur 5">★★★★★</span>Famille Le Goff</div></article>
+      <article class="rec"><div class="rh"><b>Placards sous pente</b><span>Vitré · 37 km · janvier</span></div><p>Deux autres devis proposaient du standard recoupé. Ici, ils ont dessiné autour de la cheminée. Plus cher de 15 %, et ça se voit tous les jours.</p><div class="rf"><span class="st" aria-label="5 sur 5">★★★★★</span>Nathalie R.</div></article>
+      <article class="rec"><div class="rh"><b>Agencement de librairie</b><span>Dinan · 55 km · octobre</span></div><p>Pose faite un lundi, jour de fermeture, comme promis. L’atelier a pris une semaine de plus que prévu, mais on a été prévenus tôt.</p><div class="rf"><span class="st" aria-label="4 sur 5">★★★★<i>★</i></span>Thomas, libraire</div></article>
+    </div>
+    <p class="avnote">Clients, chantiers et avis inventés pour la démonstration.</p>
+  </div>
+</section>
+
 <section class="site" id="chantier">
   <div class="wrap">
     <h2>Six semaines, du premier mètre au dernier réglage.</h2>
@@ -317,6 +345,7 @@ footer p{margin:0}
           <li><b>Le plan 3D</b>Avec le devis, avant toute commande.</li>
           <li><b>L’assurance décennale</b>Attestation jointe à chaque devis.</li>
           <li><b>Le réglage à un mois</b>Compris dans le prix.</li>
+          <li><b>4,9 sur 5</b><a href="#avis">38 avis de clients</a></li>
         </ul>
         <figure class="map"><svg viewBox="0 0 320 300" role="img" aria-label="Carte dessinée : un cercle de 60 km autour de l’atelier, à Rennes, qui passe par Vitré, Fougères, Dinan, Ploërmel, Redon et Châteaubriant."><rect width="320" height="300" fill="#EEF0E8"/><path d="M0 0h70l-22 46 18 40-30 30-36-8z" fill="#DCE8D2"/><path d="M250 190l44-16 26 22v60l-52 6-26-34z" fill="#DCE8D2"/><path d="M96 20l40-10 18 26-30 22-30-12z" fill="#DCE8D2"/><path d="M320 138c-34 6-58 10-86 14-30 4-50-8-74-2-26 6-38 30-50 56-10 22-16 38-22 52" fill="none" stroke="#A9CBE8" stroke-width="5" stroke-linecap="round"/><g fill="none" stroke="#C9CCC4" stroke-width="7" stroke-linecap="round"><path d="M160 150L320 158"/><path d="M160 150L168 0"/><path d="M160 150L176 300"/><path d="M160 150L0 118"/><path d="M160 150L0 232"/><path d="M160 150L290 0"/></g><g fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round"><path d="M160 150L320 158"/><path d="M160 150L168 0"/><path d="M160 150L176 300"/><path d="M160 150L0 118"/><path d="M160 150L0 232"/><path d="M160 150L290 0"/></g><circle cx="160" cy="150" r="17" fill="none" stroke="#fff" stroke-width="4"/><path d="M146 141l12-9 16 3 8 12-6 14-16 5-13-8z" fill="#D5D3CC"/><g fill="#6F6E69"><circle cx="232" cy="155" r="3"/><circle cx="231" cy="91" r="3"/><circle cx="156" cy="78" r="2.4"/><circle cx="86" cy="86" r="3"/><circle cx="50" cy="170" r="3"/><circle cx="96" cy="250" r="3"/><circle cx="204" cy="250" r="3"/><circle cx="188" cy="186" r="2.4"/></g><g font-size="10.5" font-weight="600" fill="#3A3935"><text x="238" y="169">Vitré</text><text x="238" y="84">Fougères</text><text x="162" y="74">Combourg</text><text x="48" y="76">Dinan</text><text x="24" y="192">Ploërmel</text><text x="68" y="266">Redon</text><text x="211" y="246">Châteaubriant</text><text x="194" y="198">Janzé</text></g><circle cx="160" cy="150" r="120" fill="rgba(216,52,42,.07)" stroke="#1B1A17" stroke-width="2" stroke-dasharray="6 5"/><path d="M160 150l-9-22a9.5 9.5 0 1118 0z" fill="#D8342A" stroke="#fff" stroke-width="1.6"/><circle cx="160" cy="124.500" r="3.4" fill="#fff"/><text x="160" y="168" text-anchor="middle" font-size="13" font-weight="800" fill="#1B1A17" stroke="#EEF0E8" stroke-width="3" paint-order="stroke">Rennes</text><path d="M160 284h120" stroke="#1B1A17" stroke-width="2"/><path d="M160 279v10M280 279v10" stroke="#1B1A17" stroke-width="2"/><text x="220" y="278" text-anchor="middle" font-size="10" font-weight="700" fill="#1B1A17">60 km</text></svg><figcaption><b>60 km autour de l’atelier.</b> Carte dessinée pour la démonstration.</figcaption></figure>
       </aside>
@@ -326,7 +355,7 @@ footer p{margin:0}
 </main>
 <footer>
   <p><b>Atelier Ormeval</b><br>Ouvert du lundi au vendredi, 8 h – 18 h<br>02 61 91 00 00</p>
-  <p>Entreprise, projets, prix et numéro inventés pour la démonstration.<br>Site d’exemple conçu par Haut Parage.</p>
+  <p>Entreprise, projets, prix, avis et numéro inventés pour la démonstration.<br>Site d’exemple conçu par Haut Parage.</p>
 </footer>
 <nav class="dock" id="dock" aria-label="Devis et téléphone"><a href="#devis">Devis : rappel <span class="jj">sous deux jours</span></a><a href="tel:+33261910000">02 61 91 00 00</a></nav>
 
@@ -361,7 +390,7 @@ $('#form').addEventListener('submit',function(e){e.preventDefault();var p=(docum
  if(!/^\d{5}$/.test(cp)){$('#note').textContent='Indiquez un code postal à cinq chiffres : il nous dit si nous pouvons poser chez vous.';$('#cp').focus();return}
  $('#note').textContent='Démonstration : sur un vrai site, votre demande pour '+p+' ('+cp+', '+q+') partirait à l’atelier, qui vous rappellerait pour la prise de cotes. Ici, rien n’est envoyé.'});
 // le bouton de devis reste à portée après le premier écran
-if('IntersectionObserver' in window){var seen={haut:true,devis:false},dock=$('#dock'),io=new IntersectionObserver(function(en){en.forEach(function(e){seen[e.target.id]=e.isIntersecting});dock.classList.toggle('on',!seen.haut&&!seen.devis)});io.observe($('#haut'));io.observe($('#devis'))}
+if('IntersectionObserver' in window){var seen={haut:true,devis:false},dock=$('#dock'),io=new IntersectionObserver(function(en){en.forEach(function(e){seen[e.target.id]=e.isIntersecting});dock.classList.toggle('on',(innerWidth<=900||!seen.haut)&&!seen.devis)});io.observe($('#haut'));io.observe($('#devis'))}
 })();
 </script>
 <dialog class="hp" id="hp" aria-labelledby="hpT"><form method="dialog"><button class="hpx">Fermer</button></form><div class="hpi"><p class="hpk">Note de Haut Parage, qui a conçu cette démonstration</p><h2 id="hpT">Pourquoi ce site est fait ainsi</h2><p class="hpo"><b>L’objectif&nbsp;:</b> recevoir des demandes de devis déjà cadrées, de la part de gens qui savent ce qu’ils veulent faire fabriquer.</p><ul><li><b>Du plan à la pose, au même cadrage.</b>Le curseur fait passer du dessin coté à l’ouvrage posé. C’est la preuve du métier&nbsp;: ce qui est dessiné est ce qui est livré.</li><li><b>Des cotes, des délais et un prix de départ.</b>Le visiteur se situe avant d’écrire. Les demandes arrivent avec un ordre de grandeur réaliste.</li><li><b>Un mètre pliant mesure la page.</b>Un geste d’atelier à la place d’une barre de défilement, et rien d’autre qui bouge.</li><li><b>Le devis sous 48 h et le téléphone restent en bas d’écran.</b>L’action est à portée de pouce à tout moment, sur téléphone d’abord.</li></ul><p class="hpn">Chaque site part de son objectif, puis du métier. Rien n’est repris d’un client à l’autre.</p><p class="hpn hpa"><a href="../">Voir les trois autres démonstrations</a><a href="https://www.hautparage.fr/">Aller sur hautparage.fr</a></p></div></dialog><script>(function(){var d=document.getElementById('hp'),b=document.getElementById('hpB');if(!d||!b)return;b.addEventListener('click',function(e){e.stopPropagation();if(d.showModal)d.showModal();else d.setAttribute('open','')});d.addEventListener('click',function(e){if(e.target===d)d.close()})})();</script>

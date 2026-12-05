@@ -254,6 +254,20 @@ h2{font-weight:800;font-stretch:75%;font-size:clamp(40px,6.4vw,92px);line-height
 .turn::after{content:"";position:absolute;inset:-6px}
 .cart{min-height:44px}
 .brand{display:inline-block;padding-block:4px;margin-block:-4px}
+
+/* avis d'exemple */
+.tags{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.tags li{background:#F3E6CF;border:2px solid var(--brown);border-radius:5px;padding:22px 20px 20px;position:relative}
+.tags li:nth-child(odd){transform:rotate(-.6deg)}.tags li:nth-child(even){transform:rotate(.5deg)}
+.tags b{display:block;font-weight:800;font-stretch:75%;font-size:30px;line-height:1;color:var(--word)}
+.tags .st{display:block;color:var(--copper);letter-spacing:2px;margin:8px 0 10px}.tags .st i{font-style:normal;opacity:.3}
+.tags q{display:block;quotes:"«\00a0" "\00a0»";font-size:17px}
+.tags small{display:block;margin-top:12px;color:var(--soft);font-size:14px}
+.avnote{margin:22px 0 0;font-size:14px;color:var(--soft)}
+.rate{display:block;margin:10px 0 0;font-size:14px;color:var(--brown);text-underline-offset:3px;padding-block:12px;margin-block:-2px -12px}
+.rate span{color:var(--copper);letter-spacing:1px}
+@media (max-width:1040px){.tags{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.tags{grid-template-columns:1fr}.tags li{transform:none!important}}
 </style>
 </head>
 <body>
@@ -297,6 +311,7 @@ h2{font-weight:800;font-stretch:75%;font-size:clamp(40px,6.4vw,92px);line-height
     <div class="price"><b id="prix">7,90&nbsp;€</b><span>le pot de 250&nbsp;g</span></div>
     <button class="btn" id="add" type="button"><span id="addT">Ajouter au panier</span><span class="p" id="addP"> — 7,90&nbsp;€</span></button>
     <form class="notify" id="notify"><input type="email" id="mail" placeholder="Votre e-mail" aria-label="Votre e-mail, pour être prévenu du retour de cette confiture" autocomplete="email" required><button>Me prévenir</button></form>
+    <a class="rate" href="#avis"><span aria-hidden="true">★★★★★</span> 4,8 sur 5 · 214 avis</a>
     <small class="ship" id="ship" role="status">Il en reste 41. Expédiée sous 48&nbsp;h.</small>
     <div class="seals" role="group" aria-label="Labels">
       <div class="seal"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="#241510" stroke-width="2"/><circle cx="32" cy="32" r="24.5" fill="none" stroke="#241510" stroke-width="1" stroke-dasharray="1.5 2.6"/><path d="M32 45V27" stroke="#241510" stroke-width="2.4" stroke-linecap="round"/><path d="M32 31c-9 .5-12-5-12-11 7-.6 12 3 12 11Z" fill="#241510"/><path d="M32 27c8.5.5 11.500-4.500 11.500-10.500-7-.6-11.500 3-11.500 10.500Z" fill="none" stroke="#241510" stroke-width="2"/><text x="32" y="55" text-anchor="middle" font-family="Bricolage,sans-serif" font-weight="800" font-size="8.500" letter-spacing="1.5" fill="#241510">BIO</text></svg><span><b>Bio</b>Fruits et sucre de canne</span></div>
@@ -344,6 +359,20 @@ h2{font-weight:800;font-stretch:75%;font-size:clamp(40px,6.4vw,92px);line-height
   </div>
 </section>
 
+<section class="sec" id="avis" aria-labelledby="avisT">
+  <div class="wrap">
+    <h2 id="avisT">Ce qu’on nous en dit.</h2>
+    <p class="lead">Au marché, on l’entend. En ligne, on le lit : <b>4,8 sur 5</b>, sur 214 avis de clients.</p>
+    <ul class="tags">
+      <li><b>Fraise</b><span class="st" aria-label="5 sur 5">★★★★★</span><q>On sent le fruit avant le sucre. Ma fille la mange à la cuillère, alors je cache le pot.</q><small>Sophie, Nantes</small></li>
+      <li><b>Le coffret</b><span class="st" aria-label="5 sur 5">★★★★★</span><q>Offert à ma mère, avec mon mot glissé dedans. Reçu en deux jours, les pots calés un par un, aucun cassé.</q><small>Inès, Lyon</small></li>
+      <li><b>Rhubarbe</b><span class="st" aria-label="4 sur 5">★★★★<i>★</i></span><q>Acidulée comme je l’aime. Une étoile de moins : j’aurais voulu un plus grand pot.</q><small>Gérard, au marché du samedi</small></li>
+      <li><b>Abricot</b><span class="st" aria-label="5 sur 5">★★★★★</span><q>Des morceaux entiers. On a recommandé dès la fin du premier pot, et on attend la mûre.</q><small>Paul, Lille</small></li>
+    </ul>
+    <p class="avnote">Avis, prénoms et notes inventés pour la démonstration.</p>
+  </div>
+</section>
+
 <section class="sec" id="bassine">
   <div class="wrap">
     <h2>Douze pots par bassine. Pas un de plus.</h2>
@@ -388,7 +417,7 @@ h2{font-weight:800;font-stretch:75%;font-size:clamp(40px,6.4vw,92px);line-height
   <div class="cols">
     <p>Maison Brévault<br>Confitures cuites au chaudron de cuivre</p>
     <p>Au marché le samedi matin<br>En ligne le reste de la semaine</p>
-    <p>Entreprise et produits inventés pour la démonstration.<br>Site d’exemple conçu par Haut Parage.</p>
+    <p>Entreprise, produits et avis inventés pour la démonstration.<br>Site d’exemple conçu par Haut Parage.</p>
   </div>
   <div class="big" aria-hidden="true"></div>
 </footer>

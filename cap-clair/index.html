@@ -191,6 +191,17 @@ main section#maud{padding-bottom:clamp(22px,3vw,40px)}
 .logo{padding-block:11px;margin-block:-11px}
 .pill{min-height:44px}
 .acts a:not([class]){display:inline-block;padding-block:8px;margin-block:-8px}
+
+/* avis d'exemple */
+.tales{list-style:none;margin:40px 0 0;padding:0;border-top:2px solid var(--ink)}
+.tales li{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1fr) minmax(0,1fr);gap:12px 32px;padding:26px 0;border-bottom:2px solid var(--ink)}
+.tales b{font-family:"Gloock",serif;font-weight:400;font-size:clamp(24px,2.4vw,32px);line-height:1.1}
+.tales p{margin:0;font-size:17px}
+.tales p span{display:block;font-weight:700;font-size:14px;margin-bottom:4px}
+.tales p+p{font-family:"Gloock",serif;font-size:19px;line-height:1.35}
+.tales p+p span{font-family:"Hanken",system-ui,sans-serif}
+.avnote{margin-top:18px;font-size:14px}
+@media (max-width:920px){.tales li{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -209,6 +220,7 @@ main section#maud{padding-bottom:clamp(22px,3vw,40px)}
     <li><a href="#depart">Votre point de départ</a></li>
     <li><a href="#escales">Six séances, six escales</a></li>
     <li><a href="#tarifs">Les tarifs</a></li>
+    <li><a href="#recits">Ils sont passés par là</a></li>
     <li><a href="#creneau">Un créneau</a></li>
     <li><a href="#maud">Un mot de Maud</a></li>
   </ol></nav>
@@ -271,6 +283,19 @@ main section#maud{padding-bottom:clamp(22px,3vw,40px)}
   </div>
 </section>
 
+<section id="recits" aria-labelledby="recitsT">
+  <div class="col">
+    <h2 id="recitsT">Ils sont partis du même brouillard.</h2>
+    <p><b>4,9 sur 5</b>, sur 47 avis. Trois parcours, racontés par ceux qui les ont faits.</p>
+    <ol class="tales">
+      <li><b>Julie, 38 ans</b><p><span>Au départ</span>Comptable depuis douze ans, je n’arrivais plus à ouvrir mon ordinateur le lundi.</p><p><span>Six mois après</span>Responsable administrative dans une association d’insertion. Le même métier, avec un sens que je n’avais plus.</p></li>
+      <li><b>Karim, 45 ans</b><p><span>Au départ</span>Je voulais tout quitter pour ouvrir un restaurant.</p><p><span>Six mois après</span>À la quatrième séance, on a regardé les chiffres ensemble. J’ai gardé mon poste et je fais traiteur le week-end. Je dors mieux.</p></li>
+      <li><b>Élodie, 29 ans</b><p><span>Au départ</span>Je pensais n’être bonne nulle part.</p><p><span>Six mois après</span>Les trois personnes appelées à la deuxième séance m’ont dit la même chose. Je suis cheffe de projet depuis mars.</p></li>
+    </ol>
+    <p class="avnote">Personnes, parcours et avis inventés pour la démonstration.</p>
+  </div>
+</section>
+
 <section id="creneau">
   <div class="col">
     <h2>Choisissez un créneau.</h2>
@@ -297,7 +322,7 @@ main section#maud{padding-bottom:clamp(22px,3vw,40px)}
 </main>
 <footer>
   <p>Cap Clair — accompagnement individuel</p>
-  <p>Entreprise et personne inventées pour la démonstration. Site d’exemple conçu par Haut Parage.</p>
+  <p>Entreprise, personnes et avis inventés pour la démonstration. Site d’exemple conçu par Haut Parage.</p>
 </footer>
 
 <script>

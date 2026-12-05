@@ -242,6 +242,8 @@ h1,h2{font-family:"Newsreader",serif;font-weight:400;font-size:clamp(30px,3.6vw,
 .legal.lk{margin-top:6px}.legal.lk a{color:inherit;padding-block:12px;margin-block:-12px;display:inline-block}
 .sheet .terms{font-size:14px;margin:0 0 12px}
 @media (max-width:820px){.more3{grid-template-columns:1fr;gap:22px}}
+
+.hr{white-space:nowrap}
 </style>
 </head>
 <body data-s="0">
@@ -273,13 +275,13 @@ h1,h2{font-family:"Newsreader",serif;font-weight:400;font-size:clamp(30px,3.6vw,
   <section class="pan" aria-label="20 heures">
     <picture><source media="(max-width:820px)" type="image/avif" srcset="img/soir-m.avif"><source media="(max-width:820px)" srcset="img/soir-m.webp"><source type="image/avif" srcset="img/soir.avif"><img src="img/soir.webp" alt="Le soir : la table dressée sous une guirlande d’ampoules, devant la maison aux fenêtres éclairées." loading="lazy" width="1320" height="880"></picture>
     <div class="txt tl"><span class="hr">20<small> h</small></span></div>
-    <div class="txt br"><h2>Le vendredi et le samedi, on dîne ensemble.</h2><p>Table d’hôtes à 32 € par personne. Les légumes viennent du potager, le reste de trois fermes voisines. Sur réservation.</p></div>
+    <div class="txt br"><h2>Le vendredi et le samedi, on dîne ensemble.</h2><p>Table d’hôtes à 32 € par personne. Les légumes viennent du potager, le reste de trois fermes voisines. Sur réservation.</p></div>
   </section>
   <section class="pan night" aria-label="23 heures">
     <picture><source media="(max-width:820px)" type="image/avif" srcset="img/nuit-m.avif"><source media="(max-width:820px)" srcset="img/nuit-m.webp"><source type="image/avif" srcset="img/nuit.avif"><img src="img/nuit.webp" alt="La nuit : la maison sous les étoiles, la guirlande encore allumée, deux fenêtres éclairées." loading="lazy" width="1320" height="880"></picture><img class="rm" data-src="img/grange.webp" alt=""><img class="rm" data-src="img/fournil.webp" alt=""><img class="rm" data-src="img/apres.webp" alt="">
     <div class="txt tl"><span class="hr">23<small> h</small></span></div>
     <div class="txt br" style="min-width:min(430px,86vw)"><h2>Trois chambres, et le silence.</h2>
-      <p class="pick">Choisissez une chambre pour la voir.</p><ul class="rooms"><li><button class="rb" type="button" aria-pressed="false"><b>La Grange</b><span>128 €</span><small>Deux personnes, plain-pied, porte sur le verger.</small></button></li><li><button class="rb" type="button" aria-pressed="false"><b>Le Fournil</b><span>142 €</span><small>Deux personnes, l’ancien four à pain, baignoire.</small></button></li><li><button class="rb" type="button" aria-pressed="false"><b>Les Combles</b><span>168 €</span><small>Quatre personnes, sous la charpente.</small></button></li></ul>
+      <p class="pick">Choisissez une chambre pour la voir.</p><ul class="rooms"><li><button class="rb" type="button" aria-pressed="false"><b>La Grange</b><span>128 €</span><small>Deux personnes, plain-pied, porte sur le verger.</small></button></li><li><button class="rb" type="button" aria-pressed="false"><b>Le Fournil</b><span>142 €</span><small>Deux personnes, l’ancien four à pain, baignoire.</small></button></li><li><button class="rb" type="button" aria-pressed="false"><b>Les Combles</b><span>168 €</span><small>Quatre personnes, sous la charpente.</small></button></li></ul>
       <p style="margin-top:10px;font-size:15px">La nuit, petit-déjeuner compris.</p></div>
   </section>
   <section class="pan last" aria-label="Demain">
@@ -287,21 +289,21 @@ h1,h2{font-family:"Newsreader",serif;font-weight:400;font-size:clamp(30px,3.6vw,
     <div class="gb" aria-label="Livre d’or">
       <p class="gbh"><span class="gbn">4,9</span> sur 5, sur 62 avis de voyageurs</p>
       <ul>
-        <li><q>On est arrivés à 19 h, épuisés. Le lendemain, petit-déjeuner sous les tilleuls jusqu’à 11 h, et personne ne nous a pressés.</q><span>Camille et Antoine · Le Fournil · juillet</span></li>
+        <li><q>On est arrivés à 19 h, épuisés. Le lendemain, petit-déjeuner sous les tilleuls jusqu’à 11 h, et personne ne nous a pressés.</q><span>Camille et Antoine · Le Fournil · juillet</span></li>
         <li><q>La table d’hôtes du vendredi vaut le détour : tomates du potager, poulet de la ferme d’à côté. On a réservé le samedi aussi.</q><span>Hélène · Les Combles · septembre</span></li>
         <li><q>Seul bémol : presque pas de réseau dans la Grange. Au bout d’une journée, on ne s’en plaignait plus.</q><span>Marc · La Grange · mai</span></li>
       </ul>
     </div>
     
     <div class="cols">
-      <div><h3>Réserver</h3><p>Vos dates dans la barre du bas : confirmation tout de suite, sans frais de service, annulation gratuite jusqu’à 7 jours avant.</p><button class="ghost" id="open2">Voir les disponibilités</button></div>
-      <div><h3>Offrir une nuit</h3><p>Un bon cadeau valable un an, envoyé par e-mail ou par la poste.</p><button class="ghost" id="gift">Offrir la Sarmoise</button><p class="giftok" id="giftok" role="status"></p></div>
-      <div><h3>Venir</h3><p>La gare est à un quart d’heure : on vient vous chercher.<br>02 61 91 00 01</p><button class="ghost" data-go="0">Revoir la journée</button></div>
+      <div><h3>Réserver</h3><p>Vos dates dans la barre du bas : confirmation tout de suite, sans frais de service, annulation gratuite jusqu’à 7 jours avant.</p><button class="ghost" id="open2">Voir les disponibilités</button></div>
+      <div><h3>Offrir une nuit</h3><p>Un bon cadeau valable un an, envoyé par <span style="white-space:nowrap">e-mail</span> ou par la poste.</p><button class="ghost" id="gift">Offrir la Sarmoise</button><p class="giftok" id="giftok" role="status"></p></div>
+      <div><h3>Venir</h3><p>La gare est à un quart d’heure : on vient vous chercher.<br>02 61 91 00 01</p><button class="ghost" data-go="0">Revoir la journée</button></div>
     </div>
     <div class="more3">
-      <div><h3>Réserver ici plutôt qu’ailleurs</h3><ul class="direct"><li>Pas de frais de service, contrairement aux plateformes.</li><li>Le panier du verger offert dans la chambre.</li><li>Annulation gratuite jusqu’à 7 jours avant.</li></ul></div>
-      <div><h3>Avant de réserver</h3><details class="qa"><summary>Et si je dois annuler ?</summary><p>L’annulation est gratuite jusqu’à 7 jours avant l’arrivée. Après, l’acompte est conservé.</p></details><details class="qa"><summary>À quelle heure arriver et partir ?</summary><p>Les chambres sont prêtes à 17 h. Départ avant 11 h, plus tard si la chambre n’est pas reprise.</p></details><details class="qa"><summary>Comment se fait le paiement ?</summary><p>Un acompte de 30 % par carte en ligne, le solde sur place : carte, espèces ou chèques-vacances.</p></details><details class="qa"><summary>Les enfants, les chiens ?</summary><p>Les Combles accueillent une famille de quatre, lit bébé prêté. Les chiens sont les bienvenus dans la Grange.</p></details><details class="qa"><summary>Y a-t-il du réseau ?</summary><p>Le wi-fi passe dans la maison. Dans la Grange, presque rien : beaucoup de voyageurs le choisissent pour ça.</p></details></div>
-      <form class="lastmin" id="lastmin"><h3><label for="lm">Les nuits libres de dernière minute</label></h3><p>Un e-mail quand une chambre se libère, rien d’autre.</p><div class="lmrow"><input type="email" id="lm" placeholder="Votre e-mail" autocomplete="email" required><button>Me prévenir</button></div><p class="lmok" id="lmok" role="status"></p></form>
+      <div><h3>Réserver ici plutôt qu’ailleurs</h3><ul class="direct"><li>Pas de frais de service, contrairement aux plateformes.</li><li>Le panier du verger offert dans la chambre.</li><li>Annulation gratuite jusqu’à 7 jours avant.</li></ul></div>
+      <div><h3>Avant de réserver</h3><details class="qa"><summary>Et si je dois annuler ?</summary><p>L’annulation est gratuite jusqu’à 7 jours avant l’arrivée. Après, l’acompte est conservé.</p></details><details class="qa"><summary>À quelle heure arriver et partir ?</summary><p>Les chambres sont prêtes à 17 h. Départ avant 11 h, plus tard si la chambre n’est pas reprise.</p></details><details class="qa"><summary>Comment se fait le paiement ?</summary><p>Un acompte de 30 % par carte en ligne, le solde sur place : carte, espèces ou chèques-vacances.</p></details><details class="qa"><summary>Les enfants, les chiens ?</summary><p>Les Combles accueillent une famille de quatre, lit bébé prêté. Les chiens sont les bienvenus dans la Grange.</p></details><details class="qa"><summary>Y a-t-il du réseau ?</summary><p>Le wi-fi passe dans la maison. Dans la Grange, presque rien : beaucoup de voyageurs le choisissent pour ça.</p></details></div>
+      <form class="lastmin" id="lastmin"><h3><label for="lm">Les nuits libres de dernière minute</label></h3><p>Un <span style="white-space:nowrap">e-mail</span> quand une chambre se libère, rien d’autre.</p><div class="lmrow"><input type="email" id="lm" placeholder="Votre e-mail" autocomplete="email" required><button>Me prévenir</button></div><p class="lmok" id="lmok" role="status"></p></form>
     </div>
     <p class="legal" id="legal">Maison, chambres, prix, avis et numéro inventés pour la démonstration. Site d’exemple conçu par Haut Parage.</p>
     <p class="legal lk"><a href="/mentions/">Mentions légales</a> · <a href="/mentions/#cgv">Conditions de vente</a> · <a href="/mentions/#confidentialite">Confidentialité</a></p>
@@ -317,7 +319,7 @@ h1,h2{font-family:"Newsreader",serif;font-weight:400;font-size:clamp(30px,3.6vw,
     <label>Arrivée<input type="date" id="d1" required></label>
     <label>Départ<input type="date" id="d2" required></label>
     <label>Voyageurs<select id="pp"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
-    <div class="price">dès <b>128 €</b> la nuit<br>petit-déjeuner compris<br><button type="button" class="rt" data-go="5">4,9 sur 5 · 62 avis</button></div>
+    <div class="price">dès <b>128 €</b> la nuit<br>petit-déjeuner compris<br><button type="button" class="rt" data-go="5">4,9 sur 5 · 62 avis</button></div>
     <button class="go">Voir les disponibilités</button>
     <button type="button" class="mgo" id="mgo">Réserver</button>
   </form>
@@ -326,7 +328,7 @@ h1,h2{font-family:"Newsreader",serif;font-weight:400;font-size:clamp(30px,3.6vw,
 <div class="sheet" id="sheet" role="dialog" aria-label="Disponibilités" aria-hidden="true">
   <h3><span id="when">Vos dates</span><button id="close">Fermer</button></h3>
   <div class="mf"><label>Arrivée<input type="date" id="m1"></label><label>Départ<input type="date" id="m2"></label><label>Voyageurs<select id="m3"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label></div>
-  <p class="terms">Confirmation immédiate · acompte de 30 %, le solde sur place · annulation gratuite jusqu’à 7 jours avant · taxe de séjour payée sur place.</p>
+  <p class="terms">Confirmation immédiate · acompte de 30 %, le solde sur place · annulation gratuite jusqu’à 7 jours avant · taxe de séjour payée sur place.</p>
   <ul id="list"></ul>
   <p class="msg" id="msg" role="status"></p>
 </div>
@@ -334,7 +336,7 @@ h1,h2{font-family:"Newsreader",serif;font-weight:400;font-size:clamp(30px,3.6vw,
 <script>
 (function(){
 var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
-var day=$('#day'),pans=$$('.pan'),N=pans.length,cur=0,T=['8 h','11 h','16 h','20 h','23 h','demain'],reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var day=$('#day'),pans=$$('.pan'),N=pans.length,cur=0,T=['8 h','11 h','16 h','20 h','23 h','demain'],reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // la ligne du temps
 var line=$('#line'),orb=$('#orb'),ticks=T.map(function(t,i){var b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=function(){go(i)};line.appendChild(b);return b});
 function go(i){i=Math.max(0,Math.min(N-1,i));day.scrollTo({left:i*day.clientWidth,behavior:reduce?'auto':'smooth'})}

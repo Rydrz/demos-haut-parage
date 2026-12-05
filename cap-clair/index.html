@@ -202,6 +202,20 @@ main section#maud{padding-bottom:clamp(22px,3vw,40px)}
 .tales p+p span{font-family:"Hanken",system-ui,sans-serif}
 .avnote{margin-top:18px;font-size:14px}
 @media (max-width:920px){.tales li{grid-template-columns:1fr}}
+
+/* audit du 05/12 */
+.pay{font-size:15px;margin:6px 0 14px}
+.next{margin-top:18px;font-weight:600;font-size:17px}
+.keep{margin-top:26px;padding-top:22px;border-top:1.5px solid rgba(15,34,51,.14)}
+.keep label{display:block;font-size:16px;margin-bottom:10px}
+.krow{display:flex;gap:8px;flex-wrap:wrap}.krow input{flex:1;min-width:200px;font:inherit;font-size:16px;border:1.5px solid var(--ink);border-radius:999px;padding:12px 18px;background:#fff;color:var(--ink)}
+#kok{font-size:15px;margin:10px 0 0}
+.qas{margin-top:30px;border-top:2px solid var(--ink)}
+.qa{border-bottom:2px solid var(--ink)}
+.qa summary{cursor:pointer;min-height:56px;display:flex;align-items:center;font-family:"Gloock",serif;font-size:clamp(19px,1.8vw,23px);list-style:none;padding:8px 0}
+.qa summary::-webkit-details-marker{display:none}.qa summary::after{content:"+";margin-left:auto;padding-left:16px;font-family:"Hanken",system-ui,sans-serif;font-size:26px}.qa[open] summary::after{content:"–"}
+.qa p{margin:0 0 18px;max-width:40em}
+footer .lk a{color:inherit;display:inline-block;padding-block:12px;margin-block:-12px}
 </style>
 </head>
 <body>
@@ -221,11 +235,12 @@ main section#maud{padding-bottom:clamp(22px,3vw,40px)}
     <li><a href="#escales">Six séances, six escales</a></li>
     <li><a href="#tarifs">Les tarifs</a></li>
     <li><a href="#recits">Ils sont passés par là</a></li>
+    <li><a href="#questions">Vos questions</a></li>
     <li><a href="#creneau">Un créneau</a></li>
     <li><a href="#maud">Un mot de Maud</a></li>
   </ol></nav>
   <a class="pill coral" href="#creneau">Réserver 45 minutes</a>
-  <small>Séance découverte : 60 €, déduite si vous continuez.</small>
+  <small>Séance découverte : 60 €, remboursée si elle ne vous apporte rien.</small>
 </aside>
 
 <main>
@@ -234,13 +249,14 @@ main section#maud{padding-bottom:clamp(22px,3vw,40px)}
     <h1><span class="l1">Changer de <span class="slot" id="slot"><span>poste</span></span>&nbsp;?</span> D’abord, lever le brouillard.</h1>
     <p>Vous sentez que quelque chose doit bouger, sans savoir quoi. En six séances, on met des mots, on trie, on choisit une direction que vous pouvez tenir.</p>
     <div class="acts"><a class="pill" href="#depart">Trouver mon point de départ</a><a href="#creneau">Réserver directement une séance</a></div>
+    <p class="next" id="next"></p>
   </div>
 </section>
 
 <section id="depart">
   <div class="col">
     <h2>Trois questions pour savoir par où commencer.</h2>
-    <p>Une minute. Rien n’est enregistré.</p>
+    <p>Une minute. Rien n’est enregistré, sauf si vous demandez à recevoir votre résultat.</p>
     <div class="card" id="quiz" aria-live="polite">
       <div id="ask">
         <div class="step" id="dots"><span id="num">Question 1 sur 3</span><i class="on"></i><i></i><i></i></div>
@@ -252,6 +268,7 @@ main section#maud{padding-bottom:clamp(22px,3vw,40px)}
         <p id="r2"></p>
         <p id="r3"></p>
         <div class="acts"><a class="pill coral" href="#creneau">Choisir un créneau de 45 minutes</a><button class="again" id="again">Recommencer</button></div>
+        <form class="keep" id="keep"><label for="kmail">Recevoir ce résultat par e-mail, avec la fiche « Trois questions avant de bouger »</label><div class="krow"><input type="email" id="kmail" placeholder="Votre e-mail" autocomplete="email" required><button class="pill">Me l’envoyer</button></div><p id="kok" role="status"></p></form>
       </div>
     </div>
   </div>
@@ -277,7 +294,7 @@ main section#maud{padding-bottom:clamp(22px,3vw,40px)}
   <div class="col">
     <h2>Deux tarifs, écrits en entier.</h2>
     <div class="fares">
-      <div class="fare"><b>La séance découverte</b><span>60 €</span><p>45 minutes. Vous racontez, je vous dis si je peux vous aider. Déduite du parcours si vous continuez.</p></div>
+      <div class="fare"><b>La séance découverte</b><span>60 €</span><p>45 minutes. Vous racontez, je vous dis si je peux vous aider. Déduite du parcours si vous continuez, remboursée si elle ne vous a rien apporté.</p></div>
       <div class="fare"><b>Le parcours en six séances</b><span>780 €</span><p>Six séances d’une heure et quart, le bilan écrit, un point un mois après. Payable en trois fois.</p></div>
     </div>
   </div>
@@ -292,7 +309,14 @@ main section#maud{padding-bottom:clamp(22px,3vw,40px)}
       <li><b>Karim, 45 ans</b><p><span>Au départ</span>Je voulais tout quitter pour ouvrir un restaurant.</p><p><span>Six mois après</span>À la quatrième séance, on a regardé les chiffres ensemble. J’ai gardé mon poste et je fais traiteur le week-end. Je dors mieux.</p></li>
       <li><b>Élodie, 29 ans</b><p><span>Au départ</span>Je pensais n’être bonne nulle part.</p><p><span>Six mois après</span>Les trois personnes appelées à la deuxième séance m’ont dit la même chose. Je suis cheffe de projet depuis mars.</p></li>
     </ol>
-    <p class="avnote">Personnes, parcours et avis inventés pour la démonstration.</p>
+    <p class="avnote">Chaque parcours est différent : ces récits ne sont pas une promesse de résultat. Personnes, parcours et avis inventés pour la démonstration.</p>
+  </div>
+</section>
+
+<section id="questions" aria-labelledby="questionsT">
+  <div class="col">
+    <h2 id="questionsT">Ce qu’on me demande avant de réserver.</h2>
+    <div class="qas"><details class="qa"><summary>Combien coûte l’accompagnement, en tout ?</summary><p>La séance découverte, 60 €, déduite si vous continuez. Le parcours, 780 €, payable en trois fois. Rien d’autre.</p></details><details class="qa"><summary>Est-ce finançable par le CPF ?</summary><p>Non : ce parcours n’est pas un bilan de compétences certifié. Certains employeurs le prennent en charge : je fais alors le devis à leur nom.</p></details><details class="qa"><summary>Mon employeur saura-t-il ce qu’on se dit ?</summary><p>Je ne lui transmets rien sans votre accord, même s’il paie : il reçoit la facture, pas le contenu des séances. Le bilan écrit est à vous.</p></details><details class="qa"><summary>Comment marche le remboursement ?</summary><p>Dites-le-moi par e-mail dans les sept jours qui suivent la séance : je rembourse les 60 €, sans avoir à vous justifier. Si vous continuez, la séance est déduite du parcours.</p></details><details class="qa"><summary>Et si je ne sais vraiment pas ce que je veux ?</summary><p>C’est le cas de beaucoup de gens au départ. La première séance sert justement à trouver par où commencer.</p></details><details class="qa"><summary>En visio ou au cabinet, quelle différence ?</summary><p>Aucune : même durée, même prix. Vous pouvez changer d’une séance à l’autre.</p></details></div>
   </div>
 </section>
 
@@ -306,6 +330,7 @@ main section#maud{padding-bottom:clamp(22px,3vw,40px)}
       <p class="sum" id="sum"></p>
       <label>Votre prénom<input type="text" required autocomplete="given-name"></label>
       <label>Votre e-mail<input type="email" required autocomplete="email"></label>
+      <p class="pay">Rien à payer maintenant : les 60 € se règlent après la séance. Une confirmation part par e-mail.</p>
       <button class="pill coral">Réserver ce créneau</button>
     </form>
     <p class="ok" id="ok" role="status"></p>
@@ -315,7 +340,7 @@ main section#maud{padding-bottom:clamp(22px,3vw,40px)}
 <section id="maud">
   <div class="duo"><div class="col">
     <p class="letter">J’ai recruté pendant quinze ans. J’ai vu des gens brillants rester huit ans de trop au même poste, faute d’avoir quelqu’un à qui le dire. Je ne vous dirai pas quoi faire. Je vous aiderai à le voir.</p>
-    <p>Maud, fondatrice de Cap Clair</p>
+    <p>Maud, fondatrice de Cap Clair. Quinze ans de recrutement, 140 personnes accompagnées depuis 2019.</p>
     <svg class="sign" viewBox="0 0 150 60" aria-hidden="true"><path d="M6 44C14 20 20 12 24 14s-2 30 2 30 12-32 17-30-3 30 3 30c7 0 10-18 16-18s-6 17 2 17 9-17 14-17c6 0 0 17 6 17s12-30 14-42c-4 20-6 42 2 42 9 0 18-8 40-18"/></svg>
   </div><figure class="walk"><img src="img/marche.webp" alt="Une femme vue de dos marche sur un sentier côtier, par temps clair, vers un cap." loading="lazy" width="1040" height="840"><figcaption>Maud, un matin sans brouillard. Image générée par IA.</figcaption></figure></div>
 </section>
@@ -323,6 +348,7 @@ main section#maud{padding-bottom:clamp(22px,3vw,40px)}
 <footer>
   <p>Cap Clair — accompagnement individuel</p>
   <p>Entreprise, personnes et avis inventés pour la démonstration. Site d’exemple conçu par Haut Parage.</p>
+  <p class="lk"><a href="/mentions/">Mentions légales</a> · <a href="/mentions/#cgv">Conditions de vente</a> · <a href="/mentions/#confidentialite">Confidentialité</a></p>
 </footer>
 
 <script>
@@ -357,7 +383,7 @@ addEventListener('resize',layout);addEventListener('load',layout);layout();
 var Q=[
  {q:'Qu’est-ce qui pèse le plus aujourd’hui ?',o:[['Je m’ennuie','l’ennui : vous faites bien un travail qui ne vous apprend plus rien'],['Je m’épuise','la fatigue : le poste prend plus qu’il ne rend'],['Je ne me reconnais plus dans mon poste','le décalage : le métier a changé, ou vous'],['On vient de me pousser dehors','une sortie que vous n’avez pas choisie']]},
  {q:'Avez-vous déjà une idée de la suite ?',o:[['Une envie précise','On commencerait par vérifier cette envie auprès de gens qui en vivent, avant d’y mettre un euro.'],['Plusieurs pistes','On commencerait par trier : trois pistes au plus, et un critère pour les départager.'],['Aucune, justement','On commencerait par ce que vous faites bien sans effort. Les pistes viennent de là, pas d’une liste de métiers.']]},
- {q:'Quand faudrait-il que ça ait bougé ?',o:[['Dans trois mois','Trois mois, c’est court : je vous proposerais une séance par semaine.'],['Dans l’année','Un an laisse le temps de tester avant de sauter : une séance toutes les deux semaines suffit.'],['Je ne sais pas','Pas de date, c’est fréquent. On en fixera une à la quatrième séance, pas avant.']]}
+ {q:'Quand faudrait-il que ça ait bougé ?',o:[['Dans trois mois','Trois mois, c’est court mais tenable : les six séances, une toutes les deux semaines.'],['Dans l’année','Un an laisse le temps de tester avant de sauter : les six séances, puis le point un mois après.'],['Je ne sais pas','Pas de date, c’est fréquent. On en fixera une à la quatrième séance, pas avant.']]}
 ],qi=0,ans=[];
 function ask(){var x=Q[qi];$('#num').textContent='Question '+(qi+1)+' sur 3';$$('#dots i').forEach(function(d,i){d.classList.toggle('on',i<=qi)});$('#q').textContent=x.q;
  $('#opts').innerHTML='';x.o.forEach(function(o,i){var b=document.createElement('button');b.textContent=o[0];b.onclick=function(){ans[qi]=i;qi++;if(qi<3)ask();else done()};$('#opts').appendChild(b)})}
@@ -370,7 +396,9 @@ $('#weekLabel').textContent='Semaine du '+d0.getDate()+(d0.getDate()===1?'er':''
 J.forEach(function(j,i){var d=new Date(d0);d.setDate(d0.getDate()+i);var col=document.createElement('div');col.className='day';col.innerHTML='<h3>'+j+'<span>'+d.getDate()+'</span></h3>';
  H.forEach(function(h,k){var b=document.createElement('button');b.type='button';b.textContent=h;b.setAttribute('aria-pressed','false');if(taken[i*5+k]){b.disabled=true;b.setAttribute('aria-label',j+' '+d.getDate()+' à '+h+', déjà pris')}
   b.onclick=function(){$$('.day button').forEach(function(o){o.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=j+' '+d.getDate()+' '+M[d.getMonth()]+' à '+h;sum();$('#book').hidden=false;$('#ok').textContent=''};col.appendChild(b)});wk.appendChild(col)});
-function sum(){if(sel)$('#sum').textContent='Séance découverte, '+sel+', '+mode+'. 45 minutes, 60 €.'}
+function sum(){if(sel)$('#sum').textContent='Séance découverte, '+sel+', '+mode+'. 45 minutes, 60 €, remboursée si elle ne vous apporte rien.'}
+(function(){for(var i=0;i<25;i++){if(!taken[i]){var d=new Date(d0);d.setDate(d0.getDate()+Math.floor(i/5));$('#next').textContent='Prochain créneau libre : '+J[Math.floor(i/5)]+' '+d.getDate()+' '+M[d.getMonth()]+' à '+H[i%5]+'.';break}}})();
+$('#keep').addEventListener('submit',function(e){e.preventDefault();$('#kmail').value='';$('#kok').textContent='C’est noté. (Démonstration : rien n’est envoyé ni enregistré.)'});
 $$('.mode button').forEach(function(b){b.onclick=function(){$$('.mode button').forEach(function(o){o.setAttribute('aria-pressed',o===b)});mode=b.dataset.m;sum()}});
 $('#book').addEventListener('submit',function(e){e.preventDefault();this.hidden=true;$('#ok').textContent='Démonstration : sur un vrai site, votre créneau du '+sel+' serait réservé et confirmé par e-mail. Ici, rien n’est envoyé.'});
 })();

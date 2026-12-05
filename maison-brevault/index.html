@@ -268,6 +268,30 @@ h2{font-weight:800;font-stretch:75%;font-size:clamp(40px,6.4vw,92px);line-height
 .rate span{color:var(--copper);letter-spacing:1px}
 @media (max-width:1040px){.tags{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.tags{grid-template-columns:1fr}.tags li{transform:none!important}}
+
+/* audit du 05/12 */
+.drawer li{align-items:center}
+.qt{display:flex;gap:6px;margin-left:auto}.qt button{min-width:44px;min-height:44px;border:1.5px solid var(--brown);border-radius:4px;background:transparent;font-size:20px;font-weight:700;color:var(--brown)}
+#order:disabled{opacity:.45;cursor:not-allowed}
+.drawer.open ~ .toast{opacity:0}
+.ingr{font-size:13.5px;line-height:1.45;margin:10px 0 0;opacity:.9}
+.drawer .free{height:8px;border-radius:4px;background:rgba(36,21,16,.15);overflow:hidden;margin-top:8px}
+.drawer .free i{display:block;height:100%;width:0;background:var(--copper);transition:width .4s}
+.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:34px}
+.way{border:2px solid var(--brown);border-radius:5px;padding:24px;background:#F3E6CF}
+.way h3{font-weight:800;font-stretch:75%;font-size:30px;line-height:1;margin:0 0 10px;color:var(--word)}
+.way p{margin:0 0 16px}
+.wrow{display:flex;gap:8px;flex-wrap:wrap}.wrow input{flex:1 1 160px;min-width:0;font:inherit;font-size:16px;color:var(--brown);background:#fff;border:1.5px solid var(--brown);border-radius:4px;padding:12px}
+.wrow button{border:0;border-radius:4px;background:var(--copper);color:#FFF6E6;font-weight:700;padding:12px 14px;min-height:44px}
+.wayok{min-height:1.4em;font-size:15px}
+.qah{font-weight:800;font-stretch:75%;font-size:34px;margin:40px 0 8px}
+.qas{max-width:760px}
+.qa{border-bottom:1.5px solid rgba(36,21,16,.25)}
+.qa summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700;list-style:none}
+.qa summary::-webkit-details-marker{display:none}.qa summary::after{content:"+";margin-left:auto;padding-left:12px;font-size:22px;color:var(--copper)}.qa[open] summary::after{content:"–"}
+.qa p{margin:0 0 14px}
+.foot .lk{max-width:1180px;margin:24px auto 0;font-size:14px}.foot .lk a{color:inherit;display:inline-block;padding-block:12px;margin-block:-12px}
+@media (max-width:760px){.ways{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -312,6 +336,7 @@ h2{font-weight:800;font-stretch:75%;font-size:clamp(40px,6.4vw,92px);line-height
     <button class="btn" id="add" type="button"><span id="addT">Ajouter au panier</span><span class="p" id="addP"> — 7,90&nbsp;€</span></button>
     <form class="notify" id="notify"><input type="email" id="mail" placeholder="Votre e-mail" aria-label="Votre e-mail, pour être prévenu du retour de cette confiture" autocomplete="email" required><button>Me prévenir</button></form>
     <a class="rate" href="#avis"><span aria-hidden="true">★★★★★</span> 4,8 sur 5 · 214 avis</a>
+    <p class="ingr" id="ingr"></p>
     <small class="ship" id="ship" role="status">Il en reste 41. Expédiée sous 48&nbsp;h.</small>
     <div class="seals" role="group" aria-label="Labels">
       <div class="seal"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="#241510" stroke-width="2"/><circle cx="32" cy="32" r="24.5" fill="none" stroke="#241510" stroke-width="1" stroke-dasharray="1.5 2.6"/><path d="M32 45V27" stroke="#241510" stroke-width="2.4" stroke-linecap="round"/><path d="M32 31c-9 .5-12-5-12-11 7-.6 12 3 12 11Z" fill="#241510"/><path d="M32 27c8.5.5 11.500-4.500 11.500-10.500-7-.6-11.500 3-11.500 10.500Z" fill="none" stroke="#241510" stroke-width="2"/><text x="32" y="55" text-anchor="middle" font-family="Bricolage,sans-serif" font-weight="800" font-size="8.500" letter-spacing="1.5" fill="#241510">BIO</text></svg><span><b>Bio</b>Fruits et sucre de canne</span></div>
@@ -352,7 +377,7 @@ h2{font-weight:800;font-stretch:75%;font-size:clamp(40px,6.4vw,92px);line-height
         <label class="msg">Votre mot dans le coffret (facultatif)<input type="text" maxlength="80" placeholder="Bon anniversaire, Mamie."></label>
         <div class="boxbuy">
           <button class="btn" id="boxAdd" type="button" disabled>Encore 3 pots à choisir</button>
-          <p id="boxNote">21 € les trois, au lieu de 23,70 €.</p>
+          <p id="boxNote">21 € les trois pots, quels qu’ils soient.</p>
         </div>
       </div>
     </div>
@@ -365,7 +390,7 @@ h2{font-weight:800;font-stretch:75%;font-size:clamp(40px,6.4vw,92px);line-height
     <p class="lead">Au marché, on l’entend. En ligne, on le lit : <b>4,8 sur 5</b>, sur 214 avis de clients.</p>
     <ul class="tags">
       <li><b>Fraise</b><span class="st" aria-label="5 sur 5">★★★★★</span><q>On sent le fruit avant le sucre. Ma fille la mange à la cuillère, alors je cache le pot.</q><small>Sophie, Nantes</small></li>
-      <li><b>Le coffret</b><span class="st" aria-label="5 sur 5">★★★★★</span><q>Offert à ma mère, avec mon mot glissé dedans. Reçu en deux jours, les pots calés un par un, aucun cassé.</q><small>Inès, Lyon</small></li>
+      <li><b>Le coffret</b><span class="st" aria-label="5 sur 5">★★★★★</span><q>Offert à ma mère, avec mon mot glissé dedans. Reçu trois jours après la commande, les pots calés un par un, aucun cassé.</q><small>Inès, Lyon</small></li>
       <li><b>Rhubarbe</b><span class="st" aria-label="4 sur 5">★★★★<i>★</i></span><q>Acidulée comme je l’aime. Une étoile de moins : j’aurais voulu un plus grand pot.</q><small>Gérard, au marché du samedi</small></li>
       <li><b>Abricot</b><span class="st" aria-label="5 sur 5">★★★★★</span><q>Des morceaux entiers. On a recommandé dès la fin du premier pot, et on attend la mûre.</q><small>Paul, Lille</small></li>
     </ul>
@@ -387,9 +412,22 @@ h2{font-weight:800;font-stretch:75%;font-size:clamp(40px,6.4vw,92px);line-height
 
 <section class="sec" style="padding-top:0" aria-label="Livraison et consigne">
   <div class="wrap facts">
-    <div><b>48 h</b>Expédiée dans un colis calé, pot par pot.</div>
-    <div><b>Offerte dès 35 €</b>Livraison en point relais ou à domicile.</div>
+    <div><b>48 h</b>Expédiée dans un colis calé, pot par pot. Un pot cassé à l’arrivée est renvoyé.</div>
+    <div><b>Offerte dès 35 €</b>En point relais ou à domicile ; 4,90 € en dessous.</div>
     <div><b>Pots consignés</b>Rapportez-les au marché : 50 centimes rendus par pot.</div>
+  </div>
+</section>
+<section class="sec" id="cuisson" aria-labelledby="cuissonT">
+  <div class="wrap">
+    <h2 id="cuissonT">La prochaine cuisson, avant tout le monde.</h2>
+    <p class="lead">Quatre fois par an, une saison s’ouvre à l’atelier. Deux façons de ne pas la manquer.</p>
+    <div class="ways">
+      <form class="way" id="alert"><h3>Être prévenu</h3><p>Un e-mail le jour où la cuisson commence. Un par saison, pas plus.</p><div class="wrow"><input type="email" id="amail" placeholder="Votre e-mail" aria-label="Votre e-mail, pour être prévenu de chaque cuisson" autocomplete="email" required><button>Me prévenir</button></div></form>
+      <div class="way"><h3>La boîte des saisons</h3><p>Trois pots de la saison qui s’ouvre, chez vous quatre fois par an. 21 € l’envoi, livraison offerte aux abonnés. Payé à chaque envoi, sans engagement : on arrête en un e-mail.</p><button class="btn" id="subs" type="button">M’abonner</button></div>
+    </div>
+    <p class="wayok" id="wayok" role="status"></p>
+    <h3 class="qah">Vos questions</h3>
+    <div class="qas"><details class="qa"><summary>Combien de temps se garde un pot ?</summary><p>Fermé, deux ans dans un placard. Ouvert, trois semaines au frais.</p></details><details class="qa"><summary>Pourquoi 65 % de fruits ?</summary><p>Parce qu’on goûte le fruit avant le sucre. Moins sucrée, une confiture se garde moins longtemps : c’est notre équilibre.</p></details><details class="qa"><summary>Où livrez-vous, et en combien de temps ?</summary><p>Partout en France métropolitaine, en point relais ou à domicile. Expédiée sous 48 h, puis deux à trois jours de transport. Livraison 4,90 €, offerte dès 35 €.</p></details><details class="qa"><summary>Et si un pot arrive cassé ?</summary><p>Envoyez une photo : nous renvoyons le pot, sans le renvoyer d’abord.</p></details><details class="qa"><summary>Les pots livrés sont-ils consignés ?</summary><p>Non : la consigne de 50 centimes ne vaut qu’au marché, où nous reprenons les pots.</p></details><details class="qa"><summary>Comment payer ?</summary><p>Par carte bancaire, sur une page de paiement sécurisée.</p></details></div>
   </div>
 </section>
 <section class="sec" id="famille">
@@ -419,6 +457,7 @@ h2{font-weight:800;font-stretch:75%;font-size:clamp(40px,6.4vw,92px);line-height
     <p>Au marché le samedi matin<br>En ligne le reste de la semaine</p>
     <p>Entreprise, produits et avis inventés pour la démonstration.<br>Site d’exemple conçu par Haut Parage.</p>
   </div>
+  <p class="lk"><a href="/mentions/">Mentions légales</a> · <a href="/mentions/#cgv">Conditions de vente</a> · <a href="/mentions/#confidentialite">Confidentialité</a></p>
   <div class="big" aria-hidden="true"></div>
 </footer>
 
@@ -426,6 +465,7 @@ h2{font-weight:800;font-stretch:75%;font-size:clamp(40px,6.4vw,92px);line-height
 <div class="drawer" id="drawer" role="dialog" aria-label="Votre panier" aria-hidden="true">
   <h3>Votre panier <button id="cartClose" type="button">Fermer</button></h3>
   <ul id="cartList"></ul>
+  <div class="free" aria-hidden="true"><i id="freeFill"></i></div>
   <div class="tot"><span>Total</span><span id="cartTot">0 €</span></div>
   <button class="btn" id="order" type="button">Commander</button>
   <p class="note" id="orderNote"></p>
@@ -484,7 +524,7 @@ function sealKm(c,x,y,r,col){c.save();c.translate(x,y);c.strokeStyle=INK;c.fillS
  c.font='800 '+(r*.48)+'px "Bricolage"';c.textAlign='center';c.fillText('12',0,r*.38);c.font='600 '+(r*.24)+'px "Bricolage"';tracked(c,'KM',0,r*.68,r*.03);
  c.lineCap='round';c.beginPath();c.moveTo(-r*.72,r*.86);c.lineTo(r*.72,r*.86);c.stroke();c.restore()}
 function drawTex(f){var c=tex.getContext('2d');c.clearRect(0,0,TW,TH);c.textBaseline='alphabetic';c.textAlign='center';
- function dos(d){c.fillStyle=INK;c.font='700 46px "Bricolage"';c.fillText('Des fruits, du sucre,',d,150);c.fillText('rien d’autre.',d,204);
+ function dos(d){c.fillStyle=INK;c.font='700 46px "Bricolage"';c.fillText('Des fruits, du sucre,',d,150);c.fillText('un trait de citron.',d,204);
   c.font='400 26px "Bricolage"';c.fillText(f.ing[0],d,278);c.fillText(f.ing[1],d,314);
   c.fillRect(d-66,352,132,2.5);
   c.font='400 24px "Bricolage"';c.fillText('Bassine n° 0412 · douze pots à la fois',d,402);
@@ -534,13 +574,13 @@ $('#turn').addEventListener('click',function(){go((Math.round(target/Math.PI)+1)
 /* --- textes, prix et couleurs du parfum --- */
 function theme(f){var t=F[f].t;root.style.setProperty('--bg',t.bg);root.style.setProperty('--fg',t.fg);root.style.setProperty('--word',t.word)}
 function texts(){var f=F[cur],ok=f.stock>0,nom=$('#nom');
- nom.textContent=f.nom;nom.style.setProperty('--k',Math.min(1,6.3/f.nom.length).toFixed(2));$('#de').textContent=f.de;$('#txt').textContent=f.txt;$('#lieu').textContent=f.ou;
+ nom.textContent=f.nom;nom.style.setProperty('--k',Math.min(1,6.3/f.nom.length).toFixed(2));$('#de').textContent=f.de;$('#txt').textContent=f.txt;$('#ingr').textContent='Ingrédients : '+f.ing.join(' ')+' Après ouverture : au frais, trois semaines.';$('#lieu').textContent=f.ou;
  $('#prix').textContent=eur(f.prix);$('#addP').textContent=' — '+eur(f.prix);
  $('#ship').textContent=ok?'Il en reste '+f.stock+'. Expédiée sous 48'+NB+'h.':'La saison est passée. Elle revient '+f.retour+'.';
  $('#buy').classList.toggle('out',!ok);
  $('#barN').textContent=f.Nom;$('#barAdd').textContent=ok?'Ajouter — '+eur(f.prix):'Épuisée';$('#barAdd').disabled=!ok;
  grab.setAttribute('aria-label','Tourner le pot de confiture '+f.de+f.nom);
- $('#etq').textContent='Sur l’étiquette : Maison Brévault, '+f.Nom+', confiture extra, 250 g, cuite au chaudron de cuivre. Au dos : des fruits, du sucre, rien d’autre. '+f.ing.join(' ')+' Bassine n° 0412, douze pots à la fois. À conserver au frais après ouverture. Sur les côtés : les labels bio et circuit court.';
+ $('#etq').textContent='Sur l’étiquette : Maison Brévault, '+f.Nom+', confiture extra, 250 g, cuite au chaudron de cuivre. Au dos : des fruits, du sucre, un trait de citron. '+f.ing.join(' ')+' Bassine n° 0412, douze pots à la fois. À conserver au frais après ouverture. Sur les côtés : les labels bio et circuit court.';
  all('.fl').forEach(function(b,i){b.setAttribute('aria-pressed',i===cur?'true':'false')});
  theme(cur)}
 
@@ -562,16 +602,18 @@ F.forEach(function(f,i){var b=document.createElement('button');b.className='fl';
 var cart={},boxes=0;
 function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove('on')},2600)}
 function renderCart(){var n=0,tot=0,h='';
- F.forEach(function(f){var q=cart[f.id]||0;if(q){n+=q;tot+=q*f.prix;h+='<li><span>'+q+' × confiture '+f.de+f.nom+'</span><span>'+eur(q*f.prix)+'</span></li>'}});
- if(boxes){n+=boxes;tot+=boxes*21;h+='<li><span>'+boxes+' × coffret de trois pots</span><span>'+eur(boxes*21)+'</span></li>'}
+ F.forEach(function(f){var q=cart[f.id]||0;if(q){n+=q;tot+=q*f.prix;h+='<li><span>'+q+' × confiture '+f.de+f.nom+'</span><span class="qt"><button type="button" data-d="'+f.id+'" aria-label="Retirer un pot '+f.de+f.nom+'">−</button><button type="button" data-i="'+f.id+'" aria-label="Ajouter un pot '+f.de+f.nom+'">+</button></span><span>'+eur(q*f.prix)+'</span></li>'}});
+ if(boxes){n+=boxes;tot+=boxes*21;h+='<li><span>'+boxes+' × coffret de trois pots</span><span class="qt"><button type="button" data-d="box" aria-label="Retirer un coffret">−</button></span><span>'+eur(boxes*21)+'</span></li>'}
  $('#cartList').innerHTML=h||'<li>Votre panier est vide.</li>';$('#cartN').textContent=n;$('#cartTot').textContent=eur(tot);
- $('#orderNote').textContent=tot&&tot<35?'Encore '+eur(35-tot)+' pour la livraison offerte.':tot?'Livraison offerte.':''}
+ $('#order').disabled=!tot;$('#freeFill').style.width=Math.min(100,tot/35*100)+'%';$('#orderNote').textContent=tot&&tot<35?'Encore '+eur(35-tot)+' pour la livraison offerte'+(35-tot<=7.9?' : un pot de plus suffit.':' : un coffret de trois pots fait 21 €.'):tot?'Livraison offerte.':''}
 function add(){var f=F[cur];if(!(f.stock>0))return;cart[f.id]=(cart[f.id]||0)+1;renderCart();toast('Ajouté : un pot '+f.de+f.nom+'.')}
 $('#add').addEventListener('click',add);$('#barAdd').addEventListener('click',add);
 function drawer(o){var d=$('#drawer');if(d.classList.contains('open')===o)return;d.classList.toggle('open',o);d.setAttribute('aria-hidden',o?'false':'true');if(o)$('#cartClose').focus();else $('#cartBtn').focus()}
 $('#cartBtn').addEventListener('click',function(){drawer(true)});$('#cartClose').addEventListener('click',function(){drawer(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')drawer(false)});
+$('#cartList').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var id=b.dataset.d||b.dataset.i,dv=b.dataset.d?-1:1;if(id==='box')boxes=Math.max(0,boxes+dv);else cart[id]=Math.max(0,(cart[id]||0)+dv);renderCart()});
 $('#order').addEventListener('click',function(){$('#orderNote').textContent='Site de démonstration : la commande s’arrête ici.'});
+$('#alert').addEventListener('submit',function(e){e.preventDefault();$('#amail').value='';$('#wayok').textContent='C’est noté. (Démonstration : rien n’est envoyé ni enregistré.)'});$('#subs').addEventListener('click',function(){$('#wayok').textContent='Démonstration : sur un vrai site, l’abonnement s’ouvrirait ici. Rien n’est enregistré.'});
 $('#notify').addEventListener('submit',function(e){e.preventDefault();$('#mail').value='';$('#ship').textContent='C’est noté. (Démonstration : rien n’est envoyé ni enregistré.)'});
 
 /* --- la saison --- */

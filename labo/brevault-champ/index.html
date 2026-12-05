@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Essai — Maison Brévault, le pot dans son champ</title>
+<link rel="preload" as="image" href="img/champ-fraise.webp" media="(min-width:761px)">
+<link rel="preload" as="image" href="img/champ-fraise-s.webp" media="(max-width:760px)">
+<style>
+@font-face{font-family:"Bricolage";src:url(fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+:root{--paper:#F6EEE1;--ink:#2A1810;--copper:#9A4A1C;--copper-d:#7C3A14;--line:#D9CBB6;--soft:#6A5646;--bar:31px}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Bricolage",system-ui,sans-serif;font-size:17px;line-height:1.45;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 6px var(--ink)}
+.demo{background:#14100e;color:#f3ece2;font-size:13px;text-align:center;padding:6px 14px;min-height:var(--bar)}
+.demo .s{display:none}
+
+/* ---------- premier écran : le pot dans son paysage ---------- */
+.hero{--H:max(560px,calc(100svh - var(--bar)));--SW:min(max(100vw,calc(var(--H) * 1.5)),calc(var(--H) * 2.02));position:relative;height:var(--H);overflow:hidden;color:#fff;background:#2b2a1c}
+.back{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(28px) brightness(.8);transition:background-image .7s}
+.scene{position:absolute;left:50%;top:50%;width:var(--SW);aspect-ratio:3/2;transform:translate(-50%,-50%);transform-origin:50% 52%;will-change:transform}
+.scene.live{animation:approche 26s ease-in-out infinite alternate}
+@keyframes approche{from{transform:translate(-50%,-50%) scale(1)}to{transform:translate(-50%,-50%) scale(1.075)}}
+.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease;-webkit-user-drag:none;user-select:none}
+.ph.on{opacity:1}
+#lab{position:absolute;mix-blend-mode:multiply;opacity:0;transition:opacity .35s ease;touch-action:pan-y;cursor:grab;filter:blur(.3px)}
+#lab.on{opacity:.93}
+#lab:active{cursor:grabbing}
+.grab{position:absolute;touch-action:pan-y;cursor:grab;border-radius:10px}
+.grab:active{cursor:grabbing}
+.veil{position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(180deg,rgba(18,11,6,.5) 0,rgba(18,11,6,0) 20%),
+  radial-gradient(60% 46% at 0% 100%,rgba(18,11,6,.6) 0,rgba(18,11,6,0) 100%),
+  linear-gradient(90deg,rgba(18,11,6,.62) 0,rgba(18,11,6,.36) 22%,rgba(18,11,6,0) 42%)}
+
+.top{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:20px clamp(18px,4vw,56px);z-index:5}
+.brand{font-weight:800;font-stretch:75%;font-size:30px;letter-spacing:-.01em;text-decoration:none;line-height:1}
+.brand small{display:block;font-weight:500;font-stretch:100%;font-size:11px;letter-spacing:.24em;margin-bottom:3px}
+.nav{display:flex;gap:26px;align-items:center;font-weight:500}
+.nav a{text-decoration:none;border-bottom:2px solid transparent;padding-bottom:2px}
+.nav a:hover{border-color:currentColor}
+.cart{border:0;background:var(--paper);color:var(--ink);border-radius:4px;padding:9px 14px;font-weight:600}
+.cart b{display:inline-block;min-width:1.5em;text-align:center;background:var(--ink);color:var(--paper);border-radius:3px;margin-left:6px}
+
+.info{position:absolute;z-index:3;left:clamp(18px,4vw,56px);top:46%;transform:translateY(-50%);width:min(30vw,400px)}
+.info h1{margin:0 0 14px;font-size:19px;font-weight:500;letter-spacing:.01em}
+.info h1 b{display:block;font-size:calc(clamp(64px,8.6vw,128px) * var(--k,1));font-weight:800;font-stretch:75%;line-height:.84;letter-spacing:-.02em;margin-top:6px;text-shadow:0 2px 24px rgba(18,11,6,.35)}
+.info p{margin:0;font-size:19px;max-width:330px;text-shadow:0 1px 12px rgba(18,11,6,.5)}
+.info .meta{margin-top:10px;font-size:15px;opacity:.92}
+.lieu{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-size:14px;font-weight:500}
+.lieu::before{content:"";width:28px;height:1.5px;background:currentColor}
+
+.buy{position:absolute;z-index:3;right:clamp(18px,4vw,56px);top:50%;transform:translateY(-46%);width:min(26vw,300px);background:var(--paper);color:var(--ink);border-radius:5px;padding:20px 20px 16px;box-shadow:0 22px 50px -18px rgba(18,11,6,.7)}
+.price{display:flex;align-items:baseline;gap:10px;margin:2px 0 14px;padding-bottom:12px;border-bottom:1.5px dashed var(--line)}
+.price b{font-size:44px;font-weight:800;font-stretch:75%;line-height:1;letter-spacing:-.01em}
+.price span{font-size:14px;color:var(--soft)}
+.btn{display:block;width:100%;border:0;border-radius:4px;background:var(--copper);color:#FFF6E6;font-weight:700;font-size:18px;padding:15px 16px;text-align:center;transition:background-color .2s}
+.btn:hover{background:var(--copper-d)}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:none}
+.ship{display:block;margin:10px 0 0;font-size:14px;color:var(--soft)}
+.notify{display:none;gap:8px}
+.notify input{flex:1;min-width:0;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid var(--ink);border-radius:4px;padding:12px 12px}
+.notify button{border:0;border-radius:4px;background:var(--copper);color:#FFF6E6;font-weight:700;padding:12px 14px;white-space:nowrap}
+.notify button:hover{background:var(--copper-d)}
+.notify :focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:none}
+.buy.out .btn{display:none}.buy.out .notify{display:flex}
+.seals{display:grid;grid-template-columns:1fr;gap:10px;margin:16px 0 0;padding-top:14px;border-top:1.5px dashed var(--line)}
+.seal{display:flex;align-items:center;gap:9px;font-size:13px;line-height:1.25}
+.seal svg{flex:none;width:44px;height:44px}
+.seal b{display:block;font-weight:700}
+.sealnote{margin:10px 0 0;font-size:11.5px;color:var(--soft)}
+
+.turn{position:absolute;z-index:4;left:50%;top:min(calc(50% + var(--SW) * .255),calc(100% - 48px));transform:translateX(-50%);border:0;background:rgba(18,11,6,.6);color:#fff;border-radius:4px;font-size:14px;font-weight:500;padding:8px 13px 8px 10px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.turn svg{width:18px;height:18px;transition:transform .7s cubic-bezier(.3,.8,.2,1)}
+.turn[aria-pressed="true"] svg{transform:rotate(180deg)}
+
+.flavours{position:absolute;z-index:4;left:calc(clamp(18px,4vw,56px) - 12px);bottom:18px;display:flex;gap:2px}
+.fl{border:0;background:transparent;color:#fff;padding:6px 10px;display:grid;justify-items:center;gap:6px;font-size:14px;font-weight:500;border-radius:6px;min-width:88px;text-shadow:0 1px 8px rgba(18,11,6,.6)}
+.fl i{display:block;width:58px;height:58px;border-radius:50%;background-size:cover;background-position:center;box-shadow:0 0 0 2px rgba(255,255,255,.55);transition:box-shadow .25s,transform .25s}
+.fl[aria-pressed="true"] i{box-shadow:0 0 0 3px var(--paper),0 0 0 5px rgba(18,11,6,.85);transform:scale(1.06)}
+.fl[aria-pressed="true"]{font-weight:700}
+.fl small{display:block;font-size:12px;font-weight:400;opacity:.85;margin-top:-4px}
+
+.under{max-width:760px;margin:0 auto;padding:34px 22px 60px;color:var(--ink)}
+.under h2{font-size:26px;font-stretch:75%;font-weight:800;margin:0 0 10px}
+.under li{margin:0 0 8px}
+
+@media (max-width:1040px){
+  .info{width:min(34vw,340px)}
+  .buy{width:min(28vw,270px)}
+}
+@media (max-width:760px){
+  .demo .l{display:none}.demo .s{display:inline}
+  .hero{height:auto;overflow:visible;background:var(--paper);color:var(--ink);display:flex;flex-direction:column}
+  .back{display:none}
+  .stage{position:relative;overflow:hidden;color:#fff;background:#2b2a1c}
+  .hero{--H:max(300px,50svh);--SW:calc(var(--H) * 1.5)}
+  .stage{height:var(--H)}
+  .veil{background:linear-gradient(180deg,rgba(18,11,6,.5) 0,rgba(18,11,6,0) 26%)}
+  .top{padding:14px 16px}
+  .brand{font-size:24px}.brand small{font-size:9.5px}
+  .nav a{display:none}
+  .turn{top:auto;bottom:10px;font-size:13px;padding:7px 11px 7px 9px}
+  .flavours{position:static;justify-content:space-between;gap:0;padding:12px 10px 2px;order:2}
+  .fl{color:var(--ink);min-width:0;flex:1;padding:4px 2px;text-shadow:none}
+  .fl i{width:46px;height:46px;box-shadow:0 0 0 1.5px var(--line)}
+  .fl[aria-pressed="true"] i{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)}
+  .info{position:static;transform:none;width:auto;padding:10px 18px 0;order:3}
+  .info h1{font-size:15px;margin:0 0 6px;display:flex;align-items:baseline;gap:8px}
+  .info h1 b{display:inline;font-size:40px;line-height:1;text-shadow:none;margin:0}
+  .info p{font-size:16px;text-shadow:none;max-width:none}
+  .info .meta,.lieu{display:none}
+  .buy{position:static;transform:none;width:auto;margin:12px 18px 0;padding:0;background:transparent;box-shadow:none;order:4}
+  .buy::before{display:none}
+  .price{display:none}
+  .seals{grid-template-columns:1fr 1fr}
+}
+@media (min-width:761px){.stage{display:contents}.btn .p{display:none}}
+@media (prefers-reduced-motion:reduce){.scene.live{animation:none}.ph,#lab,.turn svg{transition:none}}
+</style>
+</head>
+<body>
+<div class="demo"><span class="l">Essai de premier écran. Maison Brévault est une entreprise inventée&nbsp;; photos générées par IA&nbsp;; labels inventés pour la démonstration. Conçu par Haut Parage.</span><span class="s">Essai&nbsp;: entreprise inventée, photos générées par IA.</span></div>
+
+<header class="hero" id="haut">
+  <div class="stage">
+    <div class="back" id="back"></div>
+    <div class="scene" id="scene">
+      <img class="ph on" id="phA" alt="" width="1680" height="1120" fetchpriority="high">
+      <img class="ph" id="phB" alt="" width="1680" height="1120">
+      <canvas id="lab" aria-hidden="true"></canvas>
+      <div class="grab" id="grab" tabindex="0" role="img" aria-label="Pot de confiture de fraise. Flèches gauche et droite pour le faire tourner."></div>
+    </div>
+    <div class="veil"></div>
+    <button class="turn" id="turn" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg><span id="turnT">Retourner le pot</span></button>
+    <div class="top">
+      <a class="brand" href="#haut"><small>MAISON</small>Brévault</a>
+      <nav class="nav" aria-label="Menu">
+        <a href="#suite">La saison</a><a href="#suite">Le coffret</a><a href="#suite">La bassine</a><a href="#suite">La famille</a>
+        <button class="cart" id="cartBtn">Panier <b id="cartN">0</b></button>
+      </nav>
+    </div>
+    
+  </div>
+
+  <div class="info">
+    <h1>Confiture <span id="de">de</span> <b id="nom">fraise</b></h1>
+    <p id="txt">Fraises de plein champ, cueillies mûres, cuites le jour même.</p>
+    <p class="meta">65&nbsp;% de fruits · pot de 250&nbsp;g</p>
+    <span class="lieu" id="lieu">Au bord du champ, fin juin</span>
+  </div>
+
+  <div class="buy" id="buy">
+    <div class="price"><b id="prix">7,90&nbsp;€</b><span>le pot de 250&nbsp;g</span></div>
+    <button class="btn" id="add"><span id="addT">Ajouter au panier</span><span class="p" id="addP"> — 7,90&nbsp;€</span></button>
+    <form class="notify" id="notify"><input type="email" id="mail" placeholder="Votre e-mail" aria-label="Votre e-mail pour être prévenu du retour de cette confiture" autocomplete="email" required><button>Me prévenir</button></form>
+    <small class="ship" id="ship" role="status">Il en reste 41. Expédiée sous 48&nbsp;h.</small>
+    <div class="seals" aria-label="Labels">
+      <div class="seal"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="#2A1810" stroke-width="2"/><circle cx="32" cy="32" r="24.5" fill="none" stroke="#2A1810" stroke-width="1" stroke-dasharray="1.5 2.6"/><path d="M32 45V27" stroke="#2A1810" stroke-width="2.4" stroke-linecap="round"/><path d="M32 31c-9 .5-12-5-12-11 7-.6 12 3 12 11Z" fill="#2A1810"/><path d="M32 27c8.500.5 11.500-4.500 11.500-10.500-7-.6-11.500 3-11.500 10.500Z" fill="none" stroke="#2A1810" stroke-width="2"/><text x="32" y="55" text-anchor="middle" font-family="Bricolage,sans-serif" font-weight="800" font-size="8.500" letter-spacing="1.5" fill="#2A1810">BIO</text></svg><span><b>Bio</b>Fruits et sucre de canne</span></div>
+      <div class="seal"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M17 58V24c0-9 6.500-16 15-16s15 7 15 16v34Z" fill="none" stroke="#2A1810" stroke-width="2" stroke-linejoin="round"/><path d="M17.800 27c.900-10 6.800-18 14.200-18s13.300 8 14.200 18Z" fill="#9A4A1C"/><text x="32" y="43" text-anchor="middle" font-family="Bricolage,sans-serif" font-weight="800" font-size="15" fill="#2A1810">12</text><text x="32" y="52" text-anchor="middle" font-family="Bricolage,sans-serif" font-weight="600" font-size="7.500" letter-spacing=".6" fill="#2A1810">KM</text><path d="M11 58h42" stroke="#2A1810" stroke-width="2" stroke-linecap="round"/></svg><span><b>Circuit court</b>Cueilli à moins de 12&nbsp;km</span></div>
+    </div>
+    <p class="sealnote">Labels inventés pour la démonstration.</p>
+  </div>
+
+  <div class="flavours" id="flavours" role="group" aria-label="Choisir le fruit"></div>
+</header>
+
+<main class="under" id="suite">
+  <h2>Ce que montre cet essai</h2>
+  <ul>
+    <li>Le pot est photographié là où pousse le fruit&nbsp;: changer de parfum, c’est changer de paysage.</li>
+    <li>L’étiquette est imprimée par le site sur le papier de la photo&nbsp;: elle prend sa lumière, et le pot se tourne au doigt, à la souris ou aux flèches.</li>
+    <li>La photo approche très lentement&nbsp;; le mouvement s’arrête si le visiteur a demandé moins d’animations.</li>
+    <li>Le bouton d’achat a la couleur du couvercle en cuivre&nbsp;; les deux labels sont posés à côté de lui.</li>
+  </ul>
+</main>
+
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)};
+var RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var SMALL=window.matchMedia('(max-width:760px)');
+var IW=1320,IH=880;                       /* repère des mesures prises sur la photo */
+var BOX={x:0,y:0,w:10,h:10};                /* zone de l'étiquette, recalculée par parfum */
+function setBox(g){BOX={x:Math.floor(g.cx-g.R-8),y:Math.floor(g.t0-12),w:Math.ceil(g.R*2+16),h:Math.ceil(g.b0+Math.max(g.bs,0)-g.t0+26)}}
+var TW=2400,TH=556;                        /* étiquette déroulée : un tour complet */
+var F=[
+ {id:'fraise',nom:'fraise',Nom:'Fraise',de:'de',lieu:'Le champ',ou:'Au bord du champ, fin juin',txt:'Fraises de plein champ, cueillies mûres, cuites le jour même.',prix:'7,90',stock:41,ink:'#A01228',ing:['Fraises de plein champ 65 %,','sucre de canne, jus de citron.'],thumb:'76% 82%',g:{cx:657.0,R:187.0,t0:315.7,ts:7.2,b0:574.3,bs:18.6}},
+ {id:'abricot',nom:'abricot',Nom:'Abricot',de:'d’',lieu:'Le verger',ou:'Sous les abricotiers, mi-juillet',txt:'Abricots bien mûrs, avec quelques amandes du noyau pour le parfum.',prix:'7,90',stock:12,ink:'#B4560F',ing:['Abricots 65 %, sucre de canne,','amandes du noyau, jus de citron.'],thumb:'88% 12%',g:{cx:673.5,R:181.5,t0:331.9,ts:1.9,b0:574.6,bs:12.5}},
+ {id:'mure',nom:'mûre',Nom:'Mûre',de:'de',lieu:'Le chemin',ou:'Au bord du chemin creux, fin août',txt:'Mûres sauvages ramassées en bord de chemin, passées au tamis.',prix:'8,40',stock:0,retour:'fin août',ink:'#3A1242',ing:['Mûres sauvages 65 %,','sucre de canne, jus de citron.'],thumb:'86% 22%',g:{cx:657.5,R:187.5,t0:315.8,ts:5.4,b0:574.9,bs:17.1}},
+ {id:'rhubarbe',nom:'rhubarbe',Nom:'Rhubarbe',de:'de',lieu:'Le potager',ou:'Au bord du potager, en mai',txt:'Rhubarbe du jardin, à peine sucrée, encore un peu acidulée.',prix:'7,40',stock:27,ink:'#5E6A1E',ing:['Rhubarbe du jardin 65 %,','sucre de canne, jus de citron.'],thumb:'6% 84%',g:{cx:652.0,R:204.0,t0:333.3,ts:4.5,b0:568.5,bs:17.3}}
+];
+var cur=0,phi=0,target=0,raf=0,tex=document.createElement('canvas'),ready=false;
+tex.width=TW;tex.height=TH;
+var cv=$('#lab'),cx=cv.getContext('2d'),grab=$('#grab'),scene=$('#scene');
+var INK='#2A1810';
+
+/* --- l'étiquette déroulée : face à TW/2, dos à 0 (et TW) --- */
+function tracked(c,str,x,y,sp){var w=0,i;for(i=0;i<str.length;i++)w+=c.measureText(str[i]).width+sp;w-=sp;var p=x-w/2;c.textAlign='left';for(i=0;i<str.length;i++){c.fillText(str[i],p,y);p+=c.measureText(str[i]).width+sp}c.textAlign='center'}
+function sealBio(c,x,y,r){c.save();c.translate(x,y);c.lineWidth=r*.07;c.strokeStyle=INK;c.fillStyle=INK;c.beginPath();c.arc(0,0,r,0,7);c.stroke();c.setLineDash([r*.05,r*.09]);c.lineWidth=r*.035;c.beginPath();c.arc(0,0,r*.82,0,7);c.stroke();c.setLineDash([]);
+ c.lineWidth=r*.08;c.lineCap='round';c.beginPath();c.moveTo(0,r*.42);c.lineTo(0,-r*.18);c.stroke();
+ c.beginPath();c.moveTo(0,-r*.04);c.bezierCurveTo(-r*.3,-r*.02,-r*.4,-r*.2,-r*.4,-r*.4);c.bezierCurveTo(-r*.17,-r*.42,0,-r*.3,0,-r*.04);c.fill();
+ c.lineWidth=r*.065;c.beginPath();c.moveTo(0,-r*.18);c.bezierCurveTo(r*.28,-r*.16,r*.38,-r*.33,r*.38,-r*.53);c.bezierCurveTo(r*.15,-r*.55,0,-r*.43,0,-r*.18);c.stroke();
+ c.font='800 '+(r*.3)+'px "Bricolage"';c.textAlign='center';tracked(c,'BIO',0,r*.74,r*.06);c.restore()}
+function sealKm(c,x,y,r,col){c.save();c.translate(x,y);c.strokeStyle=INK;c.fillStyle=INK;c.lineWidth=r*.07;c.lineJoin='round';
+ var w=r*.5;c.beginPath();c.moveTo(-w,r*.86);c.lineTo(-w,-r*.26);c.arc(0,-r*.26,w,Math.PI,0);c.lineTo(w,r*.86);c.closePath();c.stroke();
+ c.save();c.fillStyle=col;c.beginPath();c.moveTo(-w*.94,-r*.2);c.arc(0,-r*.26,w*.94,Math.PI,0);c.lineTo(w*.94,-r*.2);c.closePath();c.fill();c.restore();
+ c.font='800 '+(r*.48)+'px "Bricolage"';c.textAlign='center';c.fillText('12',0,r*.38);c.font='600 '+(r*.24)+'px "Bricolage"';tracked(c,'KM',0,r*.68,r*.03);
+ c.lineCap='round';c.beginPath();c.moveTo(-r*.72,r*.86);c.lineTo(r*.72,r*.86);c.stroke();c.restore()}
+function drawTex(f){var c=tex.getContext('2d');c.clearRect(0,0,TW,TH);c.textBaseline='alphabetic';c.textAlign='center';
+ function panel(x){
+  /* face */
+  var m=x+TW/2;c.fillStyle=INK;c.font='600 27px "Bricolage"';tracked(c,'MAISON BRÉVAULT',m,112,7.5);
+  c.fillStyle=f.ink;c.font='condensed 800 208px "Bricolage"';c.fillText(f.Nom,m,318);
+  c.fillStyle=INK;c.font='500 33px "Bricolage"';c.fillText('confiture extra · 250 g',m,388);
+  c.fillRect(m-66,420,132,2.5);
+  c.font='400 25px "Bricolage"';c.fillText('cuite au chaudron de cuivre',m,468);
+  /* dos */
+  var d=x;c.font='700 46px "Bricolage"';c.fillText('Des fruits, du sucre,',d,150);c.fillText('rien d’autre.',d,204);
+  c.font='400 26px "Bricolage"';c.fillText(f.ing[0],d,278);c.fillText(f.ing[1],d,314);
+  c.fillRect(d-66,352,132,2.5);
+  c.font='400 24px "Bricolage"';c.fillText('Bassine n° 0412 · douze pots à la fois',d,402);
+  c.font='500 24px "Bricolage"';c.fillText('À conserver au frais après ouverture.',d,442);
+  /* côtés : les deux labels */
+  sealBio(c,x+TW*.75,TH*.5,104);
+  sealKm(c,x+TW*.25,TH*.5+4,112,'#9A4A1C');
+ }
+ panel(0);panel(TW);panel(-TW);}
+
+/* --- projection sur le cylindre du pot --- */
+function place(){var f=F[cur];setBox(f.g);cv.style.left=(BOX.x/IW*100)+'%';cv.style.top=(BOX.y/IH*100)+'%';cv.style.width=(BOX.w/IW*100)+'%';cv.style.height=(BOX.h/IH*100)+'%';
+ grab.style.left=((f.g.cx-f.g.R-14)/IW*100)+'%';grab.style.width=((f.g.R*2+28)/IW*100)+'%';grab.style.top=(130/IH*100)+'%';grab.style.height=(620/IH*100)+'%';
+ var r=scene.getBoundingClientRect(),k=(r.width/IW)*(window.devicePixelRatio||1);k=Math.max(.6,Math.min(k,3.2));
+ var w=Math.round(BOX.w*k),h=Math.round(BOX.h*k);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}render()}
+function render(){if(!ready)return;var f=F[cur],g=f.g,W=cv.width,k=W/BOX.w,i,X,u,th,ct,a,sx,sw,y0,y1,TWO=Math.PI*2;
+ cx.clearRect(0,0,W,cv.height);cx.imageSmoothingQuality='high';
+ for(i=0;i<W;i++){X=BOX.x+(i+.5)/k;u=(X-g.cx)/g.R;if(u<=-.995||u>=.995)continue;th=Math.asin(u);ct=Math.cos(th);
+  a=((th-phi)/TWO)%1;if(a<0)a+=1;sx=((a+.5)%1)*TW;sw=TW/TWO/(g.R*ct)/k;if(sw>40)sw=40;
+  y0=(g.t0+g.ts*ct-BOX.y)*k;y1=(g.b0+g.bs*ct-BOX.y)*k;
+  cx.globalAlpha=Math.min(1,ct*2.6);
+  if(sx+sw<=TW)cx.drawImage(tex,sx,0,sw,TH,i,y0,1,y1-y0);else cx.drawImage(tex,sx-TW<0?0:sx-TW,0,sw,TH,i,y0,1,y1-y0);}
+ cx.globalAlpha=1}
+function tick(){var d=target-phi;if(Math.abs(d)<.002){phi=target;raf=0;render();return}phi+=d*(RM?1:.11);render();raf=requestAnimationFrame(tick)}
+function go(t){target=t;if(!raf)raf=requestAnimationFrame(tick)}
+
+/* --- tourner le pot --- */
+var drag=null;
+function down(e){drag={x:e.clientX,p:phi};grab.setPointerCapture&&grab.setPointerCapture(e.pointerId)}
+function move(e){if(!drag)return;var r=scene.getBoundingClientRect(),R=F[cur].g.R*r.width/IW;phi=target=drag.p+(e.clientX-drag.x)/R;render()}
+function up(){if(!drag)return;drag=null;back()}
+function back(){var t=$('#turn'),n=((phi%(Math.PI*2))+Math.PI*2)%(Math.PI*2),dos=n>Math.PI/2&&n<Math.PI*1.5;t.setAttribute('aria-pressed',dos?'true':'false');$('#turnT').textContent=dos?'Revoir la face':'Retourner le pot'}
+grab.addEventListener('pointerdown',down);grab.addEventListener('pointermove',move);grab.addEventListener('pointerup',up);grab.addEventListener('pointercancel',up);
+grab.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){go(target-Math.PI/8);setTimeout(back,400)}if(e.key==='ArrowRight'){go(target+Math.PI/8);setTimeout(back,400)}});
+$('#turn').addEventListener('click',function(){var n=Math.round(target/Math.PI);go((n+1)*Math.PI);setTimeout(back,500)});
+
+/* --- changer de fruit : changer de paysage --- */
+function src(f){return 'img/champ-'+f.id+(SMALL.matches?'-s':'')+'.webp'}
+var front=$('#phA'),rear=$('#phB');
+function show(n,first){var f=F[n];cur=n;
+ $('#nom').textContent=f.nom;$('#nom').style.setProperty('--k',Math.min(1,6.3/f.nom.length).toFixed(2));$('#de').textContent=f.de==='de'?'de':'d’';$('#txt').textContent=f.txt;$('#lieu').textContent=f.ou;
+ $('#prix').innerHTML=f.prix+'&nbsp;€';
+ if(f.stock>0){$('#addT').textContent='Ajouter au panier';$('#addP').innerHTML=' — '+f.prix+'&nbsp;€';$('#ship').innerHTML='Il en reste '+f.stock+'. Expédiée sous 48&nbsp;h.'}
+ else{$('#ship').textContent='La saison est passée. Elle revient '+f.retour+'.'}
+ $('#buy').classList.toggle('out',!(f.stock>0));
+ grab.setAttribute('aria-label','Pot de confiture '+(f.de==='de'?'de ':'d’')+f.nom+'. Flèches gauche et droite pour le faire tourner.');
+ [].forEach.call(document.querySelectorAll('.fl'),function(b,i){b.setAttribute('aria-pressed',i===n?'true':'false')});
+ $('#back').style.backgroundImage='url(img/champ-'+f.id+'-s.webp)';
+ if(first){front.src=src(f);drawTex(f);place();cv.classList.add('on');return}
+ cv.classList.remove('on');var im=new Image();im.onload=function(){rear.src=im.src;rear.classList.add('on');front.classList.remove('on');var t=front;front=rear;rear=t;
+  setTimeout(function(){drawTex(f);phi=target=0;back();place();cv.classList.add('on')},RM?0:380)};im.src=src(f)}
+var box=$('#flavours');
+F.forEach(function(f,i){var b=document.createElement('button');b.className='fl';b.type='button';b.setAttribute('aria-pressed',i===0?'true':'false');
+ b.innerHTML='<i style="background-image:url(img/champ-'+f.id+'-s.webp);background-size:520%;background-position:'+f.thumb+'"></i><span>'+f.Nom+'<small>'+f.lieu+'</small></span>';
+ b.addEventListener('click',function(){if(i!==cur)show(i)});box.appendChild(b)});
+$('#notify').addEventListener('submit',function(e){e.preventDefault();$('#mail').value='';$('#ship').textContent='C’est noté. (Démonstration : rien n’est envoyé ni enregistré.)'});
+var n=0;$('#add').addEventListener('click',function(){if(F[cur].stock>0){n++;$('#cartN').textContent=n}});
+
+/* --- départ --- */
+function start(){ready=true;show(0,true);if(!RM){phi=-1.15;go(0);scene.classList.add('live')}}
+if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load('800 60px "Bricolage"'),document.fonts.load('condensed 800 60px "Bricolage"'),document.fonts.load('400 20px "Bricolage"'),document.fonts.load('600 20px "Bricolage"')]).then(start,start)}else start();
+window.addEventListener('resize',place);
+window.__pot={phi:function(){return phi},go:go,set:function(p){phi=target=p;render();back()},show:show};
+})();
+</script>
+</body>
+</html>

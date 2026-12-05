@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier Ormeval — démonstration artisan</title>
+<style>
+@font-face{font-family:"Besley";src:url(fonts/besley.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Public";src:url(fonts/publicsans.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--dust:#F2F4F1;--ink:#1B1A17;--blue:#1D4E89;--yellow:#F4C430;--red:#D8342A;--rule:46px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Public",system-ui,sans-serif;font-size:18px;line-height:1.5;color:var(--ink);background:var(--dust);-webkit-font-smoothing:antialiased;padding-right:var(--rule)}
+a{color:inherit;text-underline-offset:4px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+img{display:block;max-width:100%}
+.demo{background:#121110;color:#f1ebe0;font-size:13px;text-align:center;padding:6px 14px;margin-right:calc(var(--rule)*-1);position:relative;z-index:30}
+
+/* ---------- le mètre pliant : il mesure la page ---------- */
+.rule{position:fixed;z-index:20;right:0;top:0;bottom:0;width:var(--rule);background:var(--yellow);overflow:hidden;border-left:2px solid var(--ink)}
+.tape{position:absolute;left:0;right:0;top:0;will-change:transform;background-image:repeating-linear-gradient(180deg,var(--ink) 0 2px,transparent 2px 100px),repeating-linear-gradient(180deg,var(--ink) 0 1px,transparent 1px 10px);background-size:20px 100px,9px 10px;background-repeat:repeat-y;background-position:0 0,0 0}
+.tape span{position:absolute;right:5px;font-size:11px;font-weight:700;transform:translateY(-50%) rotate(90deg);transform-origin:right center;white-space:nowrap}
+.tape span.m{font-size:13px;background:var(--ink);color:var(--yellow);padding:1px 5px}
+.mark{position:fixed;z-index:21;right:0;top:42vh;width:var(--rule);height:3px;background:var(--red)}
+.mark b{position:absolute;right:calc(var(--rule) + 8px);top:-13px;background:var(--ink);color:var(--dust);font-size:13px;font-weight:700;padding:3px 8px;white-space:nowrap}
+
+/* ---------- premier écran : trois portes ---------- */
+.hero{position:relative;min-height:calc(100vh - 31px);display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,.62fr)}
+.left{display:flex;flex-direction:column;justify-content:space-between;padding:26px clamp(18px,4vw,60px) 34px;background-color:var(--blue);background-image:linear-gradient(rgba(238,245,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(238,245,255,.1) 1px,transparent 1px),linear-gradient(rgba(238,245,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(238,245,255,.05) 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px;color:#EEF5FF}
+.left :focus-visible{outline-color:var(--yellow)}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap}
+.brand{font-family:"Besley",serif;font-weight:800;font-size:23px;text-decoration:none;line-height:1.1}
+.brand small{display:block;font-family:"Public",sans-serif;font-weight:500;font-size:14px}
+.tel{font-weight:700;text-decoration:none;font-size:18px;white-space:nowrap}
+.doors{list-style:none;margin:3vh 0;padding:0}
+.door{position:relative;display:inline-block;font-family:"Besley",serif;font-weight:900;font-size:clamp(46px,7.3vw,142px);line-height:1;letter-spacing:-.035em;text-decoration:none;transition:opacity .25s,color .2s;z-index:1}
+.door::before{content:"";position:absolute;z-index:-1;left:-.06em;right:-.08em;top:.17em;bottom:.03em;background:var(--yellow);transform:scaleX(0);transform-origin:left center;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.doors li{display:flex;align-items:baseline;gap:22px;flex-wrap:wrap}
+.doors li span{font-size:16px;max-width:15em;opacity:0;transform:translateX(-8px);transition:opacity .25s,transform .25s}
+.doors.hot .door{opacity:.38}
+.doors.hot li.on .door{opacity:1;color:var(--ink)}
+.doors li.on .door::before{transform:scaleX(1)}
+.doors li.on span{opacity:1;transform:none}
+.lead{font-size:clamp(18px,1.5vw,21px);max-width:27em;margin:0 0 20px}
+.acts{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--yellow);color:var(--ink);border:2px solid var(--ink);font-weight:800;padding:14px 22px;text-decoration:none;box-shadow:5px 5px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--ink)}
+.btn:active{transform:translate(5px,5px);box-shadow:none}
+.shots{position:relative;overflow:hidden;border-left:2px solid var(--ink);background:#d8d0c0}
+.shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .5s,transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.shots img.on{opacity:1;transform:none}
+.cap{position:absolute;left:18px;bottom:18px;right:18px;background:var(--dust);border:2px solid var(--ink);padding:10px 14px;font-size:15px;font-weight:600;max-width:26em}
+
+/* ---------- commun ---------- */
+section{padding:clamp(64px,9vw,130px) calc(clamp(18px,4vw,60px) + 70px) clamp(64px,9vw,130px) clamp(18px,4vw,60px)}
+.wrap{max-width:1240px;margin:0 auto}
+h2{font-family:"Besley",serif;font-weight:900;font-size:clamp(34px,4.8vw,76px);line-height:1;letter-spacing:-.025em;margin:0 0 18px;max-width:14em}
+.intro{font-size:clamp(18px,1.5vw,21px);max-width:32em;margin:0}
+
+/* ---------- du plan à la pose ---------- */
+.plan{background:var(--blue);color:#EEF5FF}
+.plan :focus-visible{outline-color:var(--yellow)}
+.cmp{position:relative;margin-top:44px;aspect-ratio:16/10;border:2px solid #EEF5FF;overflow:hidden;--p:38%;user-select:none;touch-action:pan-y}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .pl{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.dim{position:absolute;border:0 solid #EEF5FF;font-size:clamp(11px,1.1vw,15px);font-weight:700;display:grid;place-items:center}
+.dim b{background:var(--blue);padding:0 6px}
+.dim.h{border-top-width:2px;height:0}.dim.h b{margin-top:-1px;transform:translateY(-50%)}
+.dim.v{border-left-width:2px;width:0}.dim.v b{transform:translateX(-50%) rotate(-90deg);white-space:nowrap}
+.bar{position:absolute;top:0;bottom:0;left:var(--p);width:4px;margin-left:-2px;background:var(--yellow)}
+.bar::after{content:"";position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:var(--yellow);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.bar::before{content:"‹ ›";position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-52%);color:var(--ink);font-weight:800;font-size:22px;white-space:nowrap}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.tag{position:absolute;top:14px;background:var(--ink);color:var(--dust);font-size:14px;font-weight:700;padding:5px 10px}
+.tag.l{left:14px}.tag.r{right:14px}
+.tabs{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.tabs button{background:transparent;border:2px solid #EEF5FF;color:#EEF5FF;padding:9px 16px;font-weight:700}
+.tabs button[aria-pressed="true"]{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+
+/* ---------- les réalisations : fiches ---------- */
+.job{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(22px,4vw,64px);align-items:end;padding:clamp(40px,6vw,84px) 0;border-top:2px solid var(--ink)}
+.job:nth-of-type(even){grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}
+.job:nth-of-type(even) .pic{order:2}
+.pic{border:2px solid var(--ink);overflow:hidden;aspect-ratio:16/10;background:#d8d0c0}
+.pic img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.job:hover .pic img{transform:scale(1.045)}
+.job h3{font-family:"Besley",serif;font-weight:900;font-size:clamp(30px,3.6vw,56px);line-height:1;letter-spacing:-.02em;margin:0 0 12px}
+.job p{margin:0 0 18px}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;border-top:2px solid var(--ink)}
+dt,dd{margin:0;padding:9px 0;border-bottom:1px solid rgba(27,26,23,.25);font-size:16px}
+dt{font-weight:700;padding-right:22px}
+dd.p{font-family:"Besley",serif;font-weight:800;font-size:22px}
+
+/* ---------- le chantier ---------- */
+.site{background:var(--ink);color:var(--dust)}
+.weeks{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:56px;padding-top:54px}
+.weeks::before{content:"";position:absolute;left:0;right:0;top:0;height:30px;background:var(--yellow);background-image:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 10%),repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 2%);background-size:100% 14px,100% 8px;background-repeat:no-repeat;box-shadow:inset 0 0 0 2px var(--ink)}
+.wk{padding:0 20px 0 0;position:relative}
+.wk::before{content:"";position:absolute;left:0;top:-30px;width:3px;height:26px;background:var(--red)}
+.wk b{display:block;font-family:"Besley",serif;font-weight:900;font-size:26px;line-height:1.1;margin-bottom:6px}
+.wk small{display:block;font-size:14px;font-weight:700;color:var(--yellow);margin-bottom:4px}
+.wk p{margin:0;font-size:16px}
+
+/* ---------- le devis ---------- */
+.quote{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(26px,5vw,80px);margin-top:40px}
+fieldset{border:0;margin:0 0 26px;padding:0}
+legend{font-family:"Besley",serif;font-weight:800;font-size:24px;padding:0;margin-bottom:12px}
+legend i{font-style:normal;display:inline-block;width:1.5em;height:1.5em;line-height:1.45em;text-align:center;background:var(--yellow);border:2px solid var(--ink);margin-right:10px;font-size:18px}
+.ch{display:flex;flex-wrap:wrap;gap:10px}
+.ch label{position:relative}
+.ch input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.ch span{display:block;border:2px solid var(--ink);padding:10px 16px;font-weight:700;background:transparent;transition:background-color .15s}
+.ch input:checked+span{background:var(--ink);color:var(--dust)}
+.ch input:focus-visible+span{outline:3px solid var(--blue);outline-offset:3px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f{display:grid;gap:6px;font-size:15px;font-weight:700}
+.f input{font:inherit;font-weight:400;border:2px solid var(--ink);background:#ffffff;padding:12px 14px;color:inherit;border-radius:0}
+.note{margin:14px 0 0;font-size:15px;font-weight:600}
+.trust{border:2px solid var(--ink);padding:26px;align-self:start;background:#ffffff}
+.trust h3{font-family:"Besley",serif;font-weight:800;font-size:24px;margin:0 0 12px}
+.trust ul{margin:0;padding:0;list-style:none}
+.trust li{padding:11px 0;border-top:1px solid rgba(27,26,23,.25)}
+.trust li b{display:block}
+.zone{position:relative;width:170px;height:170px;margin:22px auto 6px;border-radius:50%;border:2px dashed var(--ink);display:grid;place-items:center;font-weight:800;text-align:center;font-size:15px;line-height:1.2}
+.zone::before{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:var(--red);top:50%;left:50%;margin:-7px}
+.zone span{margin-top:54px}
+footer{border-top:2px solid var(--ink);padding:34px clamp(18px,4vw,60px) 90px;display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;font-size:15px}
+footer p{margin:0}
+.dock{position:fixed;z-index:19;left:18px;bottom:18px;display:flex;align-items:center;gap:0;transform:translateY(160%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.dock.on{transform:none}
+.dock a{display:block;border:2px solid var(--ink);padding:11px 16px;font-weight:800;text-decoration:none;background:var(--yellow)}
+.dock a+a{background:var(--dust);border-left:0}
+
+@media (max-width:900px){
+ :root{--rule:16px}
+ .tape span,.mark b{display:none}
+ section{padding:64px 18px}
+ .hero{grid-template-columns:1fr;min-height:0}
+ .shots{display:none}
+ .doors{margin:26px 0}
+ .doors li{display:block;margin-bottom:22px}
+ .doors li span{opacity:1;transform:none;display:block;max-width:none;margin:6px 0 10px}
+ .doors.hot .door{opacity:1}
+ .doors.hot li.on .door{color:inherit}
+ .doors li.on .door::before{transform:scaleX(0)}
+ .doors li::after{content:"";display:block;aspect-ratio:16/10;border:2px solid var(--ink);background:#d8d0c0 center/cover no-repeat}
+ .doors li:nth-child(1)::after{background-image:url(img/escalier-bois.webp)}
+ .doors li:nth-child(2)::after{background-image:url(img/placard-bois.webp)}
+ .doors li:nth-child(3)::after{background-image:url(img/agencement-bois.webp)}
+ .job,.job:nth-of-type(even){grid-template-columns:1fr}
+ .job:nth-of-type(even) .pic{order:0}
+ .weeks{grid-template-columns:1fr;padding:0 0 0 46px;gap:22px}
+ .weeks::before{left:0;right:auto;top:0;bottom:0;width:26px;height:auto;background-image:repeating-linear-gradient(180deg,var(--ink) 0 2px,transparent 2px 40px);background-size:14px 100%}
+ .wk::before{left:-46px;top:12px;width:26px;height:3px}
+ .quote,.row{grid-template-columns:1fr}
+ .bar::after{width:44px;height:44px;margin:-22px}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="demo">Site de démonstration. L’Atelier Ormeval est une entreprise inventée ; les projets sont des maquettes 3D. Conçu par Haut Parage.</div>
+<div class="rule" aria-hidden="true"><div class="tape" id="tape"></div></div>
+<div class="mark" aria-hidden="true"><b id="read">0,00 m</b></div>
+
+<header class="hero" id="haut">
+  <div class="left">
+    <div class="top">
+      <a class="brand" href="#haut">Atelier Ormeval<small>Menuiserie sur mesure, fabriquée à l’atelier</small></a>
+      <a class="tel" href="tel:+33261910000">02 61 91 00 00</a>
+    </div>
+    <nav aria-label="Nos trois métiers">
+      <ul class="doors" id="doors">
+        <li data-k="escalier"><a class="door" href="#escaliers">Escaliers</a><span>Droits, quart tournant, refaits dans l’existant.</span></li>
+        <li data-k="placard"><a class="door" href="#placards">Placards</a><span>Sous pente, sous escalier, du sol au plafond.</span></li>
+        <li data-k="agencement"><a class="door" href="#agencements">Agencements</a><span>Bibliothèques, banquettes, boutiques.</span></li>
+      </ul>
+    </nav>
+    <div>
+      <p class="lead">Dessiné à vos cotes, fabriqué à l’atelier, posé chez vous. Vous voyez le projet en 3D avant qu’on coupe une planche.</p>
+      <div class="acts"><a class="btn" href="#devis">Demander un devis</a><a href="#plan">Voir comment on travaille</a></div>
+    </div>
+  </div>
+  <div class="shots" id="shots" aria-hidden="true">
+    <img class="on" data-k="escalier" src="img/escalier-bois.webp" alt="">
+    <img data-k="placard" src="img/placard-bois.webp" alt="">
+    <img data-k="agencement" src="img/agencement-bois.webp" alt="">
+    <div class="cap" id="cap">Escalier droit en chêne, garde-corps acier. Posé en deux jours.</div>
+  </div>
+</header>
+
+<main>
+<section class="plan" id="plan">
+  <div class="wrap">
+    <h2>Du plan à la pose.</h2>
+    <p class="intro">Chaque projet est d’abord dessiné en trois dimensions, à vos cotes. Vous validez le plan. Ensuite seulement, on fabrique. Faites glisser le curseur.</p>
+    <div class="cmp" id="cmp">
+      <img id="cmpWood" src="img/placard-bois.webp" alt="Le placard posé : six portes en chêne, penderie ouverte.">
+      <div class="pl"><img id="cmpPlan" src="img/placard-plan.webp" alt="Le même placard en plan : traits blancs sur fond bleu.">
+        <div class="dim h" id="dh"><b></b></div><div class="dim v" id="dv"><b></b></div></div>
+      <span class="tag l">Le plan</span><span class="tag r">Posé</span>
+      <div class="bar"></div>
+      <input type="range" min="0" max="100" value="38" id="rng" aria-label="Curseur : du plan à la pose">
+    </div>
+    <div class="tabs" id="tabs" role="group" aria-label="Choisir le projet">
+      <button data-k="escalier" aria-pressed="false">L’escalier</button>
+      <button data-k="placard" aria-pressed="true">Le placard</button>
+      <button data-k="agencement" aria-pressed="false">La bibliothèque</button>
+    </div>
+  </div>
+</section>
+
+<section id="projets">
+  <div class="wrap">
+    <h2>Trois chantiers, trois fiches.</h2>
+    <p class="intro" style="margin-bottom:44px">Les essences, les cotes, les délais et un prix de départ : ce qu’on vous dirait au téléphone.</p>
+    <article class="job" id="escaliers">
+      <div class="pic"><img src="img/escalier-bois.webp" alt="Escalier droit en chêne avec garde-corps à barreaux d’acier et palier." loading="lazy"></div>
+      <div><h3>L’escalier droit</h3><p>Treize marches en chêne massif sur deux limons, palier et garde-corps à barreaux d’acier.</p>
+        <dl><dt>Essence</dt><dd>Chêne massif, huile dure</dd><dt>Cotes</dt><dd>Hauteur à monter 2,60 m, largeur 95 cm</dd><dt>Atelier</dt><dd>Trois semaines</dd><dt>Pose</dt><dd>Deux jours</dd><dt>À partir de</dt><dd class="p">6 800 €</dd></dl></div>
+    </article>
+    <article class="job" id="placards">
+      <div class="pic"><img src="img/placard-bois.webp" alt="Mur de placards en chêne, six portes, penderie centrale ouverte." loading="lazy"></div>
+      <div><h3>Le mur de placards</h3><p>Six portes du sol au plafond, penderie au centre, niches hautes pour les valises.</p>
+        <dl><dt>Essence</dt><dd>Plaqué chêne, chants massifs</dd><dt>Cotes</dt><dd>3,90 m de large, 2,50 m de haut</dd><dt>Atelier</dt><dd>Deux semaines</dd><dt>Pose</dt><dd>Une journée</dd><dt>À partir de</dt><dd class="p">4 200 €</dd></dl></div>
+    </article>
+    <article class="job" id="agencements">
+      <div class="pic"><img src="img/agencement-bois.webp" alt="Bibliothèque murale en chêne avec banquette, meubles bas bleus et échelle." loading="lazy"></div>
+      <div><h3>La bibliothèque à banquette</h3><p>Cinq travées, des meubles bas laqués, une niche pour s’asseoir et une échelle pour le dernier rayon.</p>
+        <dl><dt>Essence</dt><dd>Chêne, bas laqués bleu nuit</dd><dt>Cotes</dt><dd>4,40 m de large, 2,50 m de haut</dd><dt>Atelier</dt><dd>Quatre semaines</dd><dt>Pose</dt><dd>Deux jours</dd><dt>À partir de</dt><dd class="p">7 500 €</dd></dl></div>
+    </article>
+  </div>
+</section>
+
+<section class="site" id="chantier">
+  <div class="wrap">
+    <h2>Six semaines, du premier mètre au dernier réglage.</h2>
+    <p class="intro">Un chantier courant, semaine par semaine.</p>
+    <div class="weeks">
+      <div class="wk"><small>Semaine 1</small><b>Les cotes</b><p>On vient mesurer chez vous. Une heure, sans engagement.</p></div>
+      <div class="wk"><small>Semaine 2</small><b>Le plan</b><p>Plan 3D et devis détaillé. Vous modifiez, on redessine.</p></div>
+      <div class="wk"><small>Semaines 3 à 5</small><b>L’atelier</b><p>Débit, assemblage, finition. Vous pouvez passer voir.</p></div>
+      <div class="wk"><small>Semaine 6</small><b>La pose</b><p>Un à deux jours. On protège les sols, on repart avec la sciure.</p></div>
+      <div class="wk"><small>Un mois après</small><b>Le réglage</b><p>Le bois travaille : on revient régler portes et tiroirs.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="devis">
+  <div class="wrap">
+    <h2>Un devis en trois questions.</h2>
+    <p class="intro">Réponse sous 48 heures, par la personne qui fabriquera.</p>
+    <div class="quote">
+      <form id="form" novalidate>
+        <fieldset><legend><i>1</i>Quel projet ?</legend><div class="ch">
+          <label><input type="radio" name="p" value="un escalier" checked><span>Un escalier</span></label><label><input type="radio" name="p" value="des placards"><span>Des placards</span></label><label><input type="radio" name="p" value="un agencement"><span>Un agencement</span></label><label><input type="radio" name="p" value="un autre projet"><span>Autre chose</span></label></div></fieldset>
+        <fieldset><legend><i>2</i>Où ?</legend><label class="f" style="max-width:220px">Code postal<input type="text" inputmode="numeric" maxlength="5" id="cp" autocomplete="postal-code"></label></fieldset>
+        <fieldset><legend><i>3</i>Pour quand ?</legend><div class="ch">
+          <label><input type="radio" name="q" value="dès que possible" checked><span>Dès que possible</span></label><label><input type="radio" name="q" value="dans trois mois"><span>Dans trois mois</span></label><label><input type="radio" name="q" value="plus tard"><span>Plus tard, je me renseigne</span></label></div></fieldset>
+        <div class="row"><label class="f">Votre nom<input type="text" id="nm" autocomplete="name"></label><label class="f">Téléphone ou e-mail<input type="text" id="ct"></label></div>
+        <p style="margin:22px 0 0"><button class="btn">Recevoir mon devis sous 48 h</button></p>
+        <p class="note" id="note" role="status"></p>
+      </form>
+      <aside class="trust">
+        <h3>Ce qui est compris</h3>
+        <ul>
+          <li><b>La prise de cotes</b>Chez vous, gratuite.</li>
+          <li><b>Le plan 3D</b>Avec le devis, avant toute commande.</li>
+          <li><b>L’assurance décennale</b>Attestation jointe à chaque devis.</li>
+          <li><b>Le réglage à un mois</b>Compris dans le prix.</li>
+        </ul>
+        <div class="zone"><span>60 km autour<br>de l’atelier</span></div>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <p><b>Atelier Ormeval</b><br>Ouvert du lundi au vendredi, 8 h – 18 h<br>02 61 91 00 00</p>
+  <p>Entreprise, projets, prix et numéro inventés pour la démonstration.<br>Site d’exemple conçu par Haut Parage.</p>
+</footer>
+<div class="dock" id="dock"><a href="#devis">Devis sous 48 h</a><a href="tel:+33261910000">02 61 91 00 00</a></div>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+// trois portes : le survol change l'image
+var CAP={escalier:'Escalier droit en chêne, garde-corps acier. Posé en deux jours.',placard:'Mur de placards en chêne, 3,90 m. Posé en une journée.',agencement:'Bibliothèque à banquette, 4,40 m. Posée en deux jours.'};
+var doors=$('#doors');
+function hot(k){doors.classList.add('hot');$$('#doors li').forEach(function(li){li.classList.toggle('on',li.dataset.k===k)});$$('#shots img').forEach(function(i){i.classList.toggle('on',i.dataset.k===k)});$('#cap').textContent=CAP[k]}
+$$('#doors li').forEach(function(li){var k=li.dataset.k;li.addEventListener('mouseenter',function(){hot(k)});li.querySelector('a').addEventListener('focus',function(){hot(k)})});
+doors.addEventListener('mouseleave',function(){doors.classList.remove('hot');$$('#doors li').forEach(function(li){li.classList.remove('on')})});
+// du plan à la pose
+var cmp=$('#cmp'),rng=$('#rng');
+var DIM={escalier:{h:[22,87,90,'3,40 m'],v:[9,84,18,'2,60 m']},placard:{h:[23,81,85,'3,90 m'],v:[17,79,19,'2,50 m']},agencement:{h:[16.5,77.5,85,'4,40 m'],v:[20,79,13,'2,50 m']}};
+function dims(k){var d=DIM[k],h=$('#dh'),v=$('#dv');h.style.left=d.h[0]+'%';h.style.width=(d.h[1]-d.h[0])+'%';h.style.top=d.h[2]+'%';h.firstChild.textContent=d.h[3];
+ v.style.top=d.v[0]+'%';v.style.height=(d.v[1]-d.v[0])+'%';v.style.left=d.v[2]+'%';v.firstChild.textContent=d.v[3]}
+rng.addEventListener('input',function(){cmp.style.setProperty('--p',rng.value+'%')});
+$$('#tabs button').forEach(function(b){b.onclick=function(){$$('#tabs button').forEach(function(o){o.setAttribute('aria-pressed',o===b)});var k=b.dataset.k;$('#cmpWood').src='img/'+k+'-bois.webp';$('#cmpPlan').src='img/'+k+'-plan.webp';dims(k)}});
+dims('placard');
+// le mètre : 1 pixel = 1 millimètre
+var tape=$('#tape'),read=$('#read'),mark=$('.mark');
+function build(){var H=document.documentElement.scrollHeight+innerHeight;tape.style.height=H+'px';tape.innerHTML='';for(var y=100;y<H;y+=100){var s=document.createElement('span');s.style.top=y+'px';if(y%1000===0){s.className='m';s.textContent=(y/1000)+' m'}else s.textContent=(y/10)%100;tape.appendChild(s)}}
+var busy=false;function tick(){busy=false;var off=mark.getBoundingClientRect().top;tape.style.transform='translateY('+(off-scrollY-off)+'px)';tape.style.transform='translateY('+(-scrollY)+'px)';read.textContent=((scrollY+off)/1000).toFixed(2).replace('.',',')+' m'}
+addEventListener('scroll',function(){if(!busy){busy=true;requestAnimationFrame(tick)}},{passive:true});addEventListener('resize',function(){build();tick()});addEventListener('load',function(){build();tick()});build();tick();
+// le devis
+$('#form').addEventListener('submit',function(e){e.preventDefault();var p=(document.querySelector('input[name=p]:checked')||{}).value,q=(document.querySelector('input[name=q]:checked')||{}).value,cp=$('#cp').value.trim();
+ if(!/^\d{5}$/.test(cp)){$('#note').textContent='Indiquez un code postal à cinq chiffres : il nous dit si nous pouvons poser chez vous.';$('#cp').focus();return}
+ $('#note').textContent='Démonstration : sur un vrai site, votre demande pour '+p+' ('+cp+', '+q+') partirait à l’atelier. Ici, rien n’est envoyé.'});
+// le bouton de devis reste à portée après le premier écran
+if('IntersectionObserver' in window){var seen={haut:true,devis:false},dock=$('#dock'),io=new IntersectionObserver(function(en){en.forEach(function(e){seen[e.target.id]=e.isIntersecting});dock.classList.toggle('on',!seen.haut&&!seen.devis)});io.observe($('#haut'));io.observe($('#devis'))}
+})();
+</script>
+</body>
+</html>

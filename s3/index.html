@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cap Clair — démonstration coach</title>
+<style>
+@font-face{font-family:"Gloock";src:url(fonts/gloock.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Hanken";src:url(fonts/hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--c:0;--ink:#0F2233;--paper:#F4F9FC;--coral:#F2552C;--rail:248px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Hanken",system-ui,sans-serif;font-size:19px;line-height:1.55;color:var(--ink);background:#C9D2D9;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+.demo{position:relative;z-index:5;background:#0b1620;color:#e9f1f6;font-size:13px;text-align:center;padding:6px 14px}
+
+/* ---------- le ciel : du brouillard au clair ---------- */
+.sky{position:fixed;inset:0;z-index:0;overflow:hidden;background:#EAF6FF}
+.sky i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.95;will-change:transform}
+.sky .a{width:62vmax;height:62vmax;left:-18vmax;top:-22vmax;background:#FFD58A;animation:f1 26s ease-in-out infinite alternate}
+.sky .b{width:54vmax;height:54vmax;right:-16vmax;top:8vmax;background:#FF9E7A;animation:f2 32s ease-in-out infinite alternate}
+.sky .c{width:58vmax;height:58vmax;left:10vmax;bottom:-30vmax;background:#9FD8FF;animation:f3 29s ease-in-out infinite alternate}
+.sky .d{width:40vmax;height:40vmax;right:6vmax;bottom:-12vmax;background:#BDEFD6;animation:f1 35s ease-in-out infinite alternate-reverse}
+@keyframes f1{to{transform:translate(9vmax,7vmax) scale(1.12)}}
+@keyframes f2{to{transform:translate(-11vmax,9vmax) scale(.9)}}
+@keyframes f3{to{transform:translate(7vmax,-10vmax) scale(1.08)}}
+.fog{position:fixed;inset:0;z-index:1;background:linear-gradient(180deg,#BFC9D1,#D9DFE4 60%,#C6CFD6);opacity:calc(1 - var(--c)*1.05);pointer-events:none}
+.fog::after{content:"";position:absolute;inset:-20%;background:radial-gradient(closest-side,rgba(255,255,255,.75),rgba(255,255,255,0));animation:f2 22s ease-in-out infinite alternate}
+
+/* ---------- le rail : la route ---------- */
+.rail{position:fixed;z-index:4;left:0;top:31px;bottom:0;width:var(--rail);padding:30px 26px 26px 34px;display:flex;flex-direction:column}
+.logo{font-family:"Gloock",serif;font-size:27px;line-height:1;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo svg{width:26px;height:26px;flex:none}
+.route{position:relative;flex:1;margin:44px 0 30px;min-height:0}
+.route::before,.route b{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:rgba(15,34,51,.2)}
+.route b{bottom:auto;height:calc((100% - 16px)*var(--c));background:var(--ink)}
+.route ol{list-style:none;margin:0;padding:0;height:100%;display:flex;flex-direction:column;justify-content:space-between}
+.route a{position:relative;display:block;padding-left:30px;font-size:15px;font-weight:500;text-decoration:none;opacity:.55;transition:opacity .3s}
+.route a::before{content:"";position:absolute;left:0;top:4px;width:16px;height:16px;border-radius:50%;border:2px solid var(--ink);background:var(--paper);transition:background-color .3s}
+.route a.on{opacity:1;font-weight:700}
+.route a.on::before,.route a.done::before{background:var(--ink)}
+.route a.done{opacity:.85}
+.pill{display:inline-block;border:0;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;padding:14px 22px;text-decoration:none;text-align:center;transition:transform .15s,background-color .2s}
+.pill:hover{transform:translateY(-2px)}
+.pill.coral{background:var(--coral)}
+.rail .pill{font-size:15px;padding:12px 16px}
+.rail small{display:block;margin-top:8px;font-size:13px;opacity:.75}
+
+main,footer{position:relative;z-index:2;margin-left:var(--rail)}
+section{padding:clamp(70px,11vh,150px) clamp(20px,5vw,90px)}
+.col{max-width:860px}
+h1,h2,.q{font-family:"Gloock",serif;font-weight:400;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(46px,7.3vw,124px);line-height:.98}
+h2{font-size:clamp(36px,4.6vw,72px);line-height:1.02;margin-bottom:22px}
+p{margin:0 0 1em;max-width:34em}
+.hero{min-height:calc(100vh - 31px);display:flex;flex-direction:column;justify-content:center}
+.l1{display:block;white-space:nowrap}
+.slot{display:inline-block;border-bottom:.05em solid currentColor;line-height:.98;padding-bottom:.03em;vertical-align:baseline;transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.slot span{display:inline-block;white-space:nowrap;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.slot.out span{transform:translateY(-.22em);opacity:0}
+.slot.in span{transform:translateY(.22em);opacity:0;transition:none}
+.hero h1,.hero p,.hero .acts{filter:blur(calc((1 - var(--lift,0))*14px));opacity:calc(.25 + var(--lift,0)*.75);transition:filter 1.6s ease,opacity 1.6s ease}
+.hero p{font-size:clamp(19px,1.7vw,24px);margin:34px 0 30px;max-width:30em}
+.acts{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.acts a:not(.pill){font-weight:600}
+
+/* ---------- le point de départ ---------- */
+.card{background:rgba(255,255,255,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1.5px solid rgba(15,34,51,.14);border-radius:28px;padding:clamp(24px,4vw,54px);margin-top:36px}
+.step{font-size:14px;font-weight:700;letter-spacing:.02em;display:flex;gap:8px;align-items:center;margin-bottom:18px}
+.step i{width:34px;height:4px;border-radius:2px;background:rgba(15,34,51,.2)}
+.step i.on{background:var(--ink)}
+.q{font-size:clamp(28px,3.4vw,46px);line-height:1.08;margin-bottom:26px}
+.opts{display:flex;flex-wrap:wrap;gap:12px}
+.opts button{border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:13px 22px;font-weight:600;font-size:17px;transition:background-color .2s,color .2s,transform .15s}
+.opts button:hover{background:var(--ink);color:#fff;transform:translateY(-2px)}
+.res h3{font-family:"Gloock",serif;font-weight:400;font-size:clamp(26px,3vw,40px);line-height:1.1;margin:0 0 16px}
+.res p{font-size:19px}
+.res .acts{margin-top:24px}
+.res button.again{border:0;background:transparent;text-decoration:underline;text-underline-offset:4px;font-weight:600;padding:0}
+[hidden]{display:none!important}
+
+/* ---------- les six escales ---------- */
+.voyage{position:relative;margin-top:60px;max-width:900px}
+.voyage svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.voyage path{fill:none;stroke-linecap:round}
+.voyage .bg{stroke:rgba(15,34,51,.16);stroke-width:2.5;stroke-dasharray:3 9}
+.voyage .fg{stroke:var(--ink);stroke-width:3}
+.stop{position:relative;display:grid;grid-template-columns:76px 1fr;gap:20px;width:min(430px,100%);padding:26px 0;opacity:.25;transform:translateY(14px);transition:opacity .6s,transform .6s}
+.stop.on{opacity:1;transform:none}
+.stop:nth-child(odd){margin-left:auto}
+.stop .n{font-family:"Gloock",serif;font-size:74px;line-height:.8}
+.stop h3{margin:0 0 6px;font-size:23px;font-weight:700}
+.stop p{margin:0;font-size:17px}
+.stop em{display:block;margin-top:8px;font-style:normal;font-weight:600;font-size:15px}
+
+/* ---------- tarifs ---------- */
+.fares{margin-top:40px;border-top:2px solid var(--ink)}
+.fare{display:grid;grid-template-columns:1fr auto;gap:10px 30px;align-items:baseline;padding:26px 0;border-bottom:2px solid var(--ink)}
+.fare b{font-family:"Gloock",serif;font-weight:400;font-size:clamp(28px,3.6vw,54px);line-height:1}
+.fare span{font-family:"Gloock",serif;font-size:clamp(28px,3.6vw,54px);line-height:1;white-space:nowrap}
+.fare p{grid-column:1/-1;margin:0;font-size:17px}
+
+/* ---------- un créneau ---------- */
+.week{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:34px}
+.day h3{margin:0 0 10px;font-size:15px;font-weight:700}
+.day h3 span{display:block;font-family:"Gloock",serif;font-weight:400;font-size:34px;line-height:1}
+.day button{display:block;width:100%;margin-bottom:8px;border:1.5px solid var(--ink);background:rgba(255,255,255,.6);border-radius:12px;padding:11px 0;font-weight:600;transition:background-color .2s,color .2s}
+.day button:hover:not(:disabled){background:var(--ink);color:#fff}
+.day button:disabled{border-color:rgba(15,34,51,.2);color:rgba(15,34,51,.38);background:transparent;text-decoration:line-through;cursor:not-allowed}
+.day button[aria-pressed="true"]{background:var(--coral);border-color:var(--coral);color:#fff}
+.mode{display:flex;gap:10px;margin-top:26px}
+.mode button{border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:9px 18px;font-weight:600;font-size:16px}
+.mode button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.book{margin-top:26px;display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
+.book label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.book input{font:inherit;border:1.5px solid var(--ink);border-radius:12px;padding:12px 14px;background:rgba(255,255,255,.75);color:inherit}
+.book .sum{grid-column:1/-1;margin:0;font-weight:600}
+.ok{margin-top:18px;font-weight:600}
+
+/* ---------- le mot ---------- */
+.letter{font-family:"Gloock",serif;font-size:clamp(24px,2.5vw,36px);line-height:1.3;max-width:26em}
+.letter+p{margin-top:26px;font-weight:600}
+.sign{width:150px;height:60px;display:block;margin-top:8px}
+.sign path{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+footer{padding:40px clamp(20px,5vw,90px) 50px;font-size:14px;display:flex;gap:30px;justify-content:space-between;flex-wrap:wrap;border-top:2px solid var(--ink)}
+footer p{margin:0}
+.mbar{display:none}
+
+@media (max-width:920px){
+ .l1{white-space:normal}
+ h1{font-size:clamp(40px,11.5vw,72px)}
+ :root{--rail:0px}
+ .rail{display:none}
+ .mbar{display:flex;position:sticky;top:0;z-index:6;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:rgba(244,249,252,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+ .mbar::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:calc(var(--c)*100%);background:var(--ink)}
+ .mbar .logo{font-size:22px}
+ .mbar .pill{font-size:14px;padding:9px 14px}
+ .hero{min-height:calc(100vh - 100px)}
+ .stop,.stop:nth-child(odd){margin-left:38px;width:auto;grid-template-columns:56px 1fr}
+ .stop .n{font-size:56px}
+ .week{grid-template-columns:repeat(5,minmax(96px,1fr));overflow-x:auto;padding-bottom:6px}
+ .book{grid-template-columns:1fr}
+ .fare span{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.hero h1,.hero p,.hero .acts{filter:none;opacity:1}.stop{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="demo">Site de démonstration. Cap Clair et Maud sont inventés ; aucun rendez-vous n’est réellement pris ici. Conçu par Haut Parage.</div>
+<div class="sky" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
+<div class="fog" aria-hidden="true"></div>
+
+<div class="mbar">
+  <a class="logo" href="#brouillard">Cap Clair</a>
+  <a class="pill coral" href="#creneau">Réserver 45 min</a>
+</div>
+<aside class="rail" aria-label="Sommaire">
+  <a class="logo" href="#brouillard"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 4.5 16 13 13 21.5 10 13Z" fill="currentColor"/></svg>Cap Clair</a>
+  <nav class="route"><b></b><ol>
+    <li><a href="#brouillard">Le brouillard</a></li>
+    <li><a href="#depart">Votre point de départ</a></li>
+    <li><a href="#escales">Six séances, six escales</a></li>
+    <li><a href="#tarifs">Les tarifs</a></li>
+    <li><a href="#creneau">Un créneau</a></li>
+    <li><a href="#maud">Un mot de Maud</a></li>
+  </ol></nav>
+  <a class="pill coral" href="#creneau">Réserver 45 minutes</a>
+  <small>Séance découverte : 60 €, déduite si vous continuez.</small>
+</aside>
+
+<main>
+<section class="hero" id="brouillard">
+  <div class="col">
+    <h1><span class="l1">Changer de <span class="slot" id="slot"><span>poste</span></span>&nbsp;?</span> D’abord, lever le brouillard.</h1>
+    <p>Vous sentez que quelque chose doit bouger, sans savoir quoi. En six séances, on met des mots, on trie, on choisit une direction que vous pouvez tenir.</p>
+    <div class="acts"><a class="pill" href="#depart">Trouver mon point de départ</a><a href="#creneau">Réserver directement une séance</a></div>
+  </div>
+</section>
+
+<section id="depart">
+  <div class="col">
+    <h2>Trois questions pour savoir par où commencer.</h2>
+    <p>Une minute. Rien n’est enregistré.</p>
+    <div class="card" id="quiz" aria-live="polite">
+      <div id="ask">
+        <div class="step" id="dots"><span id="num">Question 1 sur 3</span><i class="on"></i><i></i><i></i></div>
+        <div class="q" id="q"></div>
+        <div class="opts" id="opts"></div>
+      </div>
+      <div class="res" id="res" hidden>
+        <h3 id="r1"></h3>
+        <p id="r2"></p>
+        <p id="r3"></p>
+        <div class="acts"><a class="pill coral" href="#creneau">Choisir un créneau de 45 minutes</a><button class="again" id="again">Recommencer</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="escales">
+  <div class="col">
+    <h2>Six séances, six escales.</h2>
+    <p>Une séance toutes les deux semaines, en visio ou au cabinet. Vous repartez de chacune avec quelque chose d’écrit.</p>
+  </div>
+  <div class="voyage" id="voyage">
+    <svg aria-hidden="true" preserveAspectRatio="none"><path class="bg" id="pbg"/><path class="fg" id="pfg"/></svg>
+    <div class="stop"><div class="n">1</div><div><h3>Le relevé</h3><p>On pose tout : ce qui marche, ce qui use, ce que vous n’osez pas dire au bureau.</p><em>Vous repartez avec une page.</em></div></div>
+    <div class="stop"><div class="n">2</div><div><h3>Les fonds</h3><p>Ce que vous faites bien sans effort. On le vérifie auprès de trois personnes qui vous connaissent.</p><em>Vous repartez avec une liste.</em></div></div>
+    <div class="stop"><div class="n">3</div><div><h3>Les caps possibles</h3><p>Trois directions, pas dix. Pour chacune, un appel à quelqu’un qui y est déjà.</p><em>Vous repartez avec trois noms à appeler.</em></div></div>
+    <div class="stop"><div class="n">4</div><div><h3>Le choix</h3><p>Une direction. Ce qu’elle coûte, ce qu’elle rapporte, ce qu’elle change à la maison.</p><em>Vous repartez avec une décision.</em></div></div>
+    <div class="stop"><div class="n">5</div><div><h3>La route</h3><p>Les étapes, les dates, et le premier pas à faire dans la semaine.</p><em>Vous repartez avec un calendrier.</em></div></div>
+    <div class="stop"><div class="n">6</div><div><h3>Le large</h3><p>Un mois plus tard : ce qui a tenu, ce qu’on ajuste.</p><em>Vous repartez seul, et c’est le but.</em></div></div>
+  </div>
+</section>
+
+<section id="tarifs">
+  <div class="col">
+    <h2>Deux tarifs, écrits en entier.</h2>
+    <div class="fares">
+      <div class="fare"><b>La séance découverte</b><span>60 €</span><p>45 minutes. Vous racontez, je vous dis si je peux vous aider. Déduite du parcours si vous continuez.</p></div>
+      <div class="fare"><b>Le parcours en six séances</b><span>780 €</span><p>Six séances d’une heure et quart, le bilan écrit, un point un mois après. Payable en trois fois.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="creneau">
+  <div class="col">
+    <h2>Choisissez un créneau.</h2>
+    <p id="weekLabel"></p>
+    <div class="mode" role="group" aria-label="Lieu"><button aria-pressed="true" data-m="en visio">En visio</button><button aria-pressed="false" data-m="au cabinet">Au cabinet</button></div>
+    <div class="week" id="week"></div>
+    <form class="book" id="book" hidden>
+      <p class="sum" id="sum"></p>
+      <label>Votre prénom<input type="text" required autocomplete="given-name"></label>
+      <label>Votre e-mail<input type="email" required autocomplete="email"></label>
+      <button class="pill coral">Réserver ce créneau</button>
+    </form>
+    <p class="ok" id="ok" role="status"></p>
+  </div>
+</section>
+
+<section id="maud">
+  <div class="col">
+    <p class="letter">J’ai recruté pendant quinze ans. J’ai vu des gens brillants rester huit ans de trop au même poste, faute d’avoir quelqu’un à qui le dire. Je ne vous dirai pas quoi faire. Je vous aiderai à le voir.</p>
+    <p>Maud, fondatrice de Cap Clair</p>
+    <svg class="sign" viewBox="0 0 150 60" aria-hidden="true"><path d="M6 44C14 20 20 12 24 14s-2 30 2 30 12-32 17-30-3 30 3 30c7 0 10-18 16-18s-6 17 2 17 9-17 14-17c6 0 0 17 6 17s12-30 14-42c-4 20-6 42 2 42 9 0 18-8 40-18"/></svg>
+  </div>
+</section>
+</main>
+<footer>
+  <p>Cap Clair — accompagnement individuel</p>
+  <p>Entreprise et personne inventées pour la démonstration. Site d’exemple conçu par Haut Parage.</p>
+</footer>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+var root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// le brouillard se lève à l’arrivée
+requestAnimationFrame(function(){setTimeout(function(){root.style.setProperty('--lift',1)},250)});
+// le mot qui change
+var words=['poste','métier','rythme','ville','patron'],wi=0,slot=$('#slot'),sp=slot.firstElementChild;
+function setW(){slot.style.width=sp.scrollWidth+'px'}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(setW);setW();
+if(!reduce)setInterval(function(){slot.classList.add('out');setTimeout(function(){wi=(wi+1)%words.length;sp.textContent=words[wi];setW();slot.classList.remove('out');slot.classList.add('in');slot.offsetWidth;slot.classList.remove('in')},300)},2600);
+// défilement : clarté, rail, tracé
+var secs=$$('main section'),links=$$('.route a'),voy=$('#voyage'),pbg=$('#pbg'),pfg=$('#pfg'),stops=$$('.stop'),len=0;
+function layout(){var w=voy.clientWidth,h=voy.clientHeight,svg=voy.querySelector('svg');svg.setAttribute('viewBox','0 0 '+w+' '+h);
+ var d='',narrow=innerWidth<=920;stops.forEach(function(s,i){var y=s.offsetTop+50,x=narrow?14:(i%2===0?w-s.offsetWidth-34:s.offsetWidth+34);
+  if(i===0)d='M'+(narrow?14:w/2)+' 0 C'+(narrow?14:w/2)+' '+(y*.6)+' '+x+' '+(y*.4)+' '+x+' '+y;
+  else{var p=stops[i-1],py=p.offsetTop+50;d+=' S'+x+' '+(py+(y-py)*.45)+' '+x+' '+y}});
+ d+=' S'+(narrow?14:w/2)+' '+(h-30)+' '+(narrow?14:w/2)+' '+h;pbg.setAttribute('d',d);pfg.setAttribute('d',d);len=pfg.getTotalLength();pfg.style.strokeDasharray=len;tick()}
+var busy=false;
+function tick(){busy=false;var max=document.documentElement.scrollHeight-innerHeight,c=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
+ root.style.setProperty('--c',Math.min(1,c*1.9).toFixed(3));$('.route b').style.height='calc((100% - 16px)*'+c.toFixed(3)+')';
+ var mid=innerHeight*.45,cur=0;secs.forEach(function(s,i){if(s.getBoundingClientRect().top<=mid)cur=i});
+ links.forEach(function(a,i){a.classList.toggle('on',i===cur);a.classList.toggle('done',i<cur)});
+ var r=voy.getBoundingClientRect(),k=Math.min(1,Math.max(0,(innerHeight*.62-r.top)/r.height));pfg.style.strokeDashoffset=len*(1-k);
+ stops.forEach(function(s){if(s.getBoundingClientRect().top<innerHeight*.7)s.classList.add('on')})}
+addEventListener('scroll',function(){if(!busy){busy=true;requestAnimationFrame(tick)}},{passive:true});
+addEventListener('resize',layout);addEventListener('load',layout);layout();
+// le point de départ
+var Q=[
+ {q:'Qu’est-ce qui pèse le plus aujourd’hui ?',o:[['Je m’ennuie','l’ennui : vous faites bien un travail qui ne vous apprend plus rien'],['Je m’épuise','la fatigue : le poste prend plus qu’il ne rend'],['Je ne me reconnais plus dans mon poste','le décalage : le métier a changé, ou vous'],['On vient de me pousser dehors','une sortie que vous n’avez pas choisie']]},
+ {q:'Avez-vous déjà une idée de la suite ?',o:[['Une envie précise','On commencerait par vérifier cette envie auprès de gens qui en vivent, avant d’y mettre un euro.'],['Plusieurs pistes','On commencerait par trier : trois pistes au plus, et un critère pour les départager.'],['Aucune, justement','On commencerait par ce que vous faites bien sans effort. Les pistes viennent de là, pas d’une liste de métiers.']]},
+ {q:'Quand faudrait-il que ça ait bougé ?',o:[['Dans trois mois','Trois mois, c’est court : je vous proposerais une séance par semaine.'],['Dans l’année','Un an laisse le temps de tester avant de sauter : une séance toutes les deux semaines suffit.'],['Je ne sais pas','Pas de date, c’est fréquent. On en fixera une à la quatrième séance, pas avant.']]}
+],qi=0,ans=[];
+function ask(){var x=Q[qi];$('#num').textContent='Question '+(qi+1)+' sur 3';$$('#dots i').forEach(function(d,i){d.classList.toggle('on',i<=qi)});$('#q').textContent=x.q;
+ $('#opts').innerHTML='';x.o.forEach(function(o,i){var b=document.createElement('button');b.textContent=o[0];b.onclick=function(){ans[qi]=i;qi++;if(qi<3)ask();else done()};$('#opts').appendChild(b)})}
+function done(){$('#ask').hidden=true;$('#res').hidden=false;$('#r1').textContent='Votre point de départ, c’est '+Q[0].o[ans[0]][1]+'.';$('#r2').textContent=Q[1].o[ans[1]][1];$('#r3').textContent=Q[2].o[ans[2]][1]}
+$('#again').onclick=function(){qi=0;ans=[];$('#res').hidden=true;$('#ask').hidden=false;ask()};ask();
+// un créneau
+var J=['lundi','mardi','mercredi','jeudi','vendredi'],M=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],H=['9 h','11 h','14 h','16 h 30','18 h'],taken=[1,0,0,1,0, 0,1,1,0,0, 1,0,1,0,1, 0,0,1,1,0, 1,1,0,0,1];
+var d0=new Date();d0.setDate(d0.getDate()+((8-d0.getDay())%7||7));var mode='en visio',sel=null,wk=$('#week');
+$('#weekLabel').textContent='Semaine du '+d0.getDate()+(d0.getDate()===1?'er':'')+' '+M[d0.getMonth()]+'. Les créneaux barrés sont pris.';
+J.forEach(function(j,i){var d=new Date(d0);d.setDate(d0.getDate()+i);var col=document.createElement('div');col.className='day';col.innerHTML='<h3>'+j+'<span>'+d.getDate()+'</span></h3>';
+ H.forEach(function(h,k){var b=document.createElement('button');b.type='button';b.textContent=h;b.setAttribute('aria-pressed','false');if(taken[i*5+k]){b.disabled=true;b.setAttribute('aria-label',j+' '+d.getDate()+' à '+h+', déjà pris')}
+  b.onclick=function(){$$('.day button').forEach(function(o){o.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel=j+' '+d.getDate()+' '+M[d.getMonth()]+' à '+h;sum();$('#book').hidden=false;$('#ok').textContent=''};col.appendChild(b)});wk.appendChild(col)});
+function sum(){if(sel)$('#sum').textContent='Séance découverte, '+sel+', '+mode+'. 45 minutes, 60 €.'}
+$$('.mode button').forEach(function(b){b.onclick=function(){$$('.mode button').forEach(function(o){o.setAttribute('aria-pressed',o===b)});mode=b.dataset.m;sum()}});
+$('#book').addEventListener('submit',function(e){e.preventDefault();this.hidden=true;$('#ok').textContent='Démonstration : sur un vrai site, votre créneau du '+sel+' serait réservé et confirmé par e-mail. Ici, rien n’est envoyé.'});
+})();
+</script>
+</body>
+</html>
